@@ -1,5 +1,245 @@
 [
   {
+    "id": "TanStack/router#461801005",
+    "library": "TanStack Router",
+    "repository": "TanStack/router",
+    "version": "release-2026-11-28-1923",
+    "publishedAt": "2026-11-28T19:23:40Z",
+    "url": "https://github.com/TanStack/router/releases/tag/release-2026-11-28-1923",
+    "releaseNotes": "Release 2026-11-28 19:23\n\n## Changes\n\n### Features\n\n- start: run Start's Vite plugin in Vitest test runs (#8965) (611b364f8d) by @schiller-manuel\n\n\n## Packages\n\n- @tanstack/react-start@1.170.0\n- @tanstack/react-start-rsc@0.1.69\n- @tanstack/router-cli@1.168.1\n- @tanstack/router-generator@1.169.0\n- @tanstack/router-plugin@1.170.0\n- @tanstack/router-vite-plugin@1.167.50\n- @tanstack/solid-start@1.170.0\n- @tanstack/start-plugin-core@1.173.0\n- @tanstack/vue-start@1.170.0\n",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "移行手順は不要です。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "8965",
+        "category": "feature",
+        "title": "Vitest実行時におけるStart Viteプラグインの実行",
+        "summary": "Vitestでのテスト実行時にTanStack StartのViteプラグインが適用されるようになりました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/router#461800938",
+    "library": "TanStack Router",
+    "repository": "TanStack/router",
+    "version": "@tanstack/router-plugin@1.170.0",
+    "publishedAt": "2026-11-28T19:23:34Z",
+    "url": "https://github.com/TanStack/router/releases/tag/%40tanstack/router-plugin%401.170.0",
+    "releaseNotes": "### Minor Changes\n\n-   [#8965](https://github.com/TanStack/router/pull/8965) [`611b364`](https://github.com/TanStack/router/commit/611b364f8ddaa42da11f3506c14c5e2521810ba9) - Start's Vite plugin can be used in a Vitest config. When Vitest resolves the config to run tests, the plugin compiles the code as it does in the app (`createServerFn`, `createIsomorphicFn`, `createServerOnlyFn`, `createClientOnlyFn`, the server-only route options), for the client in browser mode and in jsdom or happy-dom, and for the server in the Node environment. It does not set up the app's dev server, preview server or build.\n\n    -   A project needs no router entry and no routes. A package that only uses Start's compile-time APIs used to fail with \"Could not resolve entry for router entry\".\n    -   The route tree is generated once, when Vitest starts, and only for a project with a router entry and a routes directory. It is not regenerated while Vitest watches.\n    -   A test run never writes route files: a route file with an outdated route path and an empty route file are left as they are, with a warning.\n    -   A module that calls `createFileRoute`, `createRootRoute` or `createRootRouteWithContext` loses its `server`, `ssr` and `headers` options in client code even when the route generator does not know the module.\n    -   It needs Vitest 5.1.1 or later. Before, Vitest's translation of the wildcards in `resolve.noExternal` missed a package name with a dash, so in a project that installs Start from the registry, jsdom, happy-dom and Node tests ran `@tanstack/start-client-core` without the Start compiler.\n\n    For this, `Generator` of `@tanstack/router-generator` takes `writeRouteFiles: false`, and `tanstackRouterGenerator` of `@tanstack/router-plugin/vite` takes options for the plugin that embeds it.\n\n### Patch Changes\n\n-   Updated dependencies \\[[`611b364`](https://github.com/TanStack/router/commit/611b364f8ddaa42da11f3506c14c5e2521810ba9)]:\n    -   @tanstack/router-generator@1.169.0\n",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "8965",
+        "category": "feature",
+        "title": "Vitest設定におけるStart Viteプラグインのサポート",
+        "summary": "TanStack StartのViteプラグインがVitestの設定内で使用可能になりました。テスト実行時にクライアント・サーバー両環境で`createServerFn`等のコンパイル処理が適用されます。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/router#461800916",
+    "library": "TanStack Router",
+    "repository": "TanStack/router",
+    "version": "@tanstack/react-start@1.170.0",
+    "publishedAt": "2026-11-28T19:23:31Z",
+    "url": "https://github.com/TanStack/router/releases/tag/%40tanstack/react-start%401.170.0",
+    "releaseNotes": "### Minor Changes\n\n-   [#8965](https://github.com/TanStack/router/pull/8965) [`611b364`](https://github.com/TanStack/router/commit/611b364f8ddaa42da11f3506c14c5e2521810ba9) - Start's Vite plugin can be used in a Vitest config. When Vitest resolves the config to run tests, the plugin compiles the code as it does in the app (`createServerFn`, `createIsomorphicFn`, `createServerOnlyFn`, `createClientOnlyFn`, the server-only route options), for the client in browser mode and in jsdom or happy-dom, and for the server in the Node environment. It does not set up the app's dev server, preview server or build.\n\n    -   A project needs no router entry and no routes. A package that only uses Start's compile-time APIs used to fail with \"Could not resolve entry for router entry\".\n    -   The route tree is generated once, when Vitest starts, and only for a project with a router entry and a routes directory. It is not regenerated while Vitest watches.\n    -   A test run never writes route files: a route file with an outdated route path and an empty route file are left as they are, with a warning.\n    -   A module that calls `createFileRoute`, `createRootRoute` or `createRootRouteWithContext` loses its `server`, `ssr` and `headers` options in client code even when the route generator does not know the module.\n    -   It needs Vitest 5.1.1 or later. Before, Vitest's translation of the wildcards in `resolve.noExternal` missed a package name with a dash, so in a project that installs Start from the registry, jsdom, happy-dom and Node tests ran `@tanstack/start-client-core` without the Start compiler.\n\n    For this, `Generator` of `@tanstack/router-generator` takes `writeRouteFiles: false`, and `tanstackRouterGenerator` of `@tanstack/router-plugin/vite` takes options for the plugin that embeds it.\n\n### Patch Changes\n\n-   [#8965](https://github.com/TanStack/router/pull/8965) [`611b364`](https://github.com/TanStack/router/commit/611b364f8ddaa42da11f3506c14c5e2521810ba9) - fix: Vite pre-bundles `@tanstack/react-store` for a project that depends on `@tanstack/react-start` but not on `@tanstack/react-router` itself. Start named the dependency by a path through `@tanstack/react-router`, which only resolves from a project that depends on the router. In such a project Vite warned \"Failed to resolve dependency: @tanstack/react-router > @tanstack/react-store\", and a browser failed to load the store's CommonJS dependency (`use-sync-external-store`).\n\n-   Updated dependencies \\[[`611b364`](https://github.com/TanStack/router/commit/611b364f8ddaa42da11f3506c14c5e2521810ba9), [`611b364`](https://github.com/TanStack/router/commit/611b364f8ddaa42da11f3506c14c5e2521810ba9)]:\n    -   @tanstack/start-plugin-core@1.173.0\n    -   @tanstack/react-start-rsc@0.1.69\n",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "特別な移行作業は不要です。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "8965-vitest-support",
+        "category": "feature",
+        "title": "Vitest 設定での Vite プラグイン利用サポート",
+        "summary": "Start の Vite プラグインが Vitest 設定で機能するようになり、テスト実行時に createServerFn などのコンパイル時 API が適切に処理されるようになりました。本機能の利用には Vitest 5.1.1 以降が必要です。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "8965-react-store-fix",
+        "category": "bugfix",
+        "title": "@tanstack/react-store の依存関係解決エラーの修正",
+        "summary": "@tanstack/react-router に直接依存していないプロジェクトにおいて、Vite が @tanstack/react-store を事前バンドルする際に発生していた依存関係の解決エラーを修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "deps-update-1-170-0",
+        "category": "other",
+        "title": "依存パッケージの更新",
+        "summary": "@tanstack/start-plugin-core@1.173.0 および @tanstack/react-start-rsc@0.1.69 に更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/router#461800834",
+    "library": "TanStack Router",
+    "repository": "TanStack/router",
+    "version": "@tanstack/router-vite-plugin@1.167.50",
+    "publishedAt": "2026-11-28T19:23:25Z",
+    "url": "https://github.com/TanStack/router/releases/tag/%40tanstack/router-vite-plugin%401.167.50",
+    "releaseNotes": "### Patch Changes\n\n-   Updated dependencies \\[[`611b364`](https://github.com/TanStack/router/commit/611b364f8ddaa42da11f3506c14c5e2521810ba9)]:\n    -   @tanstack/router-plugin@1.170.0\n",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "dep-update-router-plugin-1-170-0",
+        "category": "other",
+        "title": "依存関係の更新 (@tanstack/router-plugin)",
+        "summary": "依存パッケージ @tanstack/router-plugin が 1.170.0 に更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/router#461800800",
+    "library": "TanStack Router",
+    "repository": "TanStack/router",
+    "version": "@tanstack/router-cli@1.168.1",
+    "publishedAt": "2026-11-28T19:23:22Z",
+    "url": "https://github.com/TanStack/router/releases/tag/%40tanstack/router-cli%401.168.1",
+    "releaseNotes": "### Patch Changes\n\n-   Updated dependencies \\[[`611b364`](https://github.com/TanStack/router/commit/611b364f8ddaa42da11f3506c14c5e2521810ba9)]:\n    -   @tanstack/router-generator@1.169.0\n",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "このリリースには移行作業は必要ありません。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "update-dependency-router-generator-1-169-0",
+        "category": "other",
+        "title": "@tanstack/router-generator の依存関係を更新",
+        "summary": "@tanstack/router-generator の依存関係を 1.169.0 に更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/router#461800743",
+    "library": "TanStack Router",
+    "repository": "TanStack/router",
+    "version": "@tanstack/start-plugin-core@1.173.0",
+    "publishedAt": "2026-11-28T19:23:16Z",
+    "url": "https://github.com/TanStack/router/releases/tag/%40tanstack/start-plugin-core%401.173.0",
+    "releaseNotes": "### Minor Changes\n\n-   [#8965](https://github.com/TanStack/router/pull/8965) [`611b364`](https://github.com/TanStack/router/commit/611b364f8ddaa42da11f3506c14c5e2521810ba9) - Start's Vite plugin can be used in a Vitest config. When Vitest resolves the config to run tests, the plugin compiles the code as it does in the app (`createServerFn`, `createIsomorphicFn`, `createServerOnlyFn`, `createClientOnlyFn`, the server-only route options), for the client in browser mode and in jsdom or happy-dom, and for the server in the Node environment. It does not set up the app's dev server, preview server or build.\n\n    -   A project needs no router entry and no routes. A package that only uses Start's compile-time APIs used to fail with \"Could not resolve entry for router entry\".\n    -   The route tree is generated once, when Vitest starts, and only for a project with a router entry and a routes directory. It is not regenerated while Vitest watches.\n    -   A test run never writes route files: a route file with an outdated route path and an empty route file are left as they are, with a warning.\n    -   A module that calls `createFileRoute`, `createRootRoute` or `createRootRouteWithContext` loses its `server`, `ssr` and `headers` options in client code even when the route generator does not know the module.\n    -   It needs Vitest 5.1.1 or later. Before, Vitest's translation of the wildcards in `resolve.noExternal` missed a package name with a dash, so in a project that installs Start from the registry, jsdom, happy-dom and Node tests ran `@tanstack/start-client-core` without the Start compiler.\n\n    For this, `Generator` of `@tanstack/router-generator` takes `writeRouteFiles: false`, and `tanstackRouterGenerator` of `@tanstack/router-plugin/vite` takes options for the plugin that embeds it.\n\n### Patch Changes\n\n-   [#8965](https://github.com/TanStack/router/pull/8965) [`611b364`](https://github.com/TanStack/router/commit/611b364f8ddaa42da11f3506c14c5e2521810ba9) - fix: the Start dev server serves the app when Vite runs in the `test` mode. `vite dev --mode test` answered `404 Cannot GET /`, because the dev server installed no middleware in that mode. A Vitest run does not need that anymore: Start leaves its dev server plugins out of it.\n\n-   Updated dependencies \\[[`611b364`](https://github.com/TanStack/router/commit/611b364f8ddaa42da11f3506c14c5e2521810ba9)]:\n    -   @tanstack/router-plugin@1.170.0\n    -   @tanstack/router-generator@1.169.0\n",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "8965-vitest-support",
+        "category": "feature",
+        "title": "Vitest設定におけるStart Viteプラグインのサポート",
+        "summary": "Vitestの実行時にStartのViteプラグインを利用してcreateServerFnやcreateIsomorphicFnなどのコードコンパイルが可能になりました。利用にはVitest 5.1.1以降が必要です。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "8965-test-mode-dev-server-fix",
+        "category": "bugfix",
+        "title": "Viteのtestモード時の開発サーバー動作の修正",
+        "summary": "vite dev --mode test実行時に404エラーが返されていた不具合を修正し、開発サーバーが正常に動作するようにしました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/router#461800717",
+    "library": "TanStack Router",
+    "repository": "TanStack/router",
+    "version": "@tanstack/router-generator@1.169.0",
+    "publishedAt": "2026-11-28T19:23:13Z",
+    "url": "https://github.com/TanStack/router/releases/tag/%40tanstack/router-generator%401.169.0",
+    "releaseNotes": "### Minor Changes\n\n-   [#8965](https://github.com/TanStack/router/pull/8965) [`611b364`](https://github.com/TanStack/router/commit/611b364f8ddaa42da11f3506c14c5e2521810ba9) - Start's Vite plugin can be used in a Vitest config. When Vitest resolves the config to run tests, the plugin compiles the code as it does in the app (`createServerFn`, `createIsomorphicFn`, `createServerOnlyFn`, `createClientOnlyFn`, the server-only route options), for the client in browser mode and in jsdom or happy-dom, and for the server in the Node environment. It does not set up the app's dev server, preview server or build.\n\n    -   A project needs no router entry and no routes. A package that only uses Start's compile-time APIs used to fail with \"Could not resolve entry for router entry\".\n    -   The route tree is generated once, when Vitest starts, and only for a project with a router entry and a routes directory. It is not regenerated while Vitest watches.\n    -   A test run never writes route files: a route file with an outdated route path and an empty route file are left as they are, with a warning.\n    -   A module that calls `createFileRoute`, `createRootRoute` or `createRootRouteWithContext` loses its `server`, `ssr` and `headers` options in client code even when the route generator does not know the module.\n    -   It needs Vitest 5.1.1 or later. Before, Vitest's translation of the wildcards in `resolve.noExternal` missed a package name with a dash, so in a project that installs Start from the registry, jsdom, happy-dom and Node tests ran `@tanstack/start-client-core` without the Start compiler.\n\n    For this, `Generator` of `@tanstack/router-generator` takes `writeRouteFiles: false`, and `tanstackRouterGenerator` of `@tanstack/router-plugin/vite` takes options for the plugin that embeds it.\n",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "特別なマイグレーション手順は必要ありません。必要に応じてVitest 5.1.1以降へのアップデートをご検討ください。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "8965-vitest-support",
+        "category": "feature",
+        "title": "Vitest設定におけるStart Viteプラグインのサポート",
+        "summary": "Vitest実行時にStartのViteプラグインを使用してコード（createServerFnやcreateIsomorphicFnなど）をアプリ同様にコンパイルできるよう対応しました。これに伴い@tanstack/router-generatorのGeneratorにwriteRouteFiles: falseオプションが追加されています。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/router#461800686",
+    "library": "TanStack Router",
+    "repository": "TanStack/router",
+    "version": "@tanstack/react-start-rsc@0.1.69",
+    "publishedAt": "2026-11-28T19:23:10Z",
+    "url": "https://github.com/TanStack/router/releases/tag/%40tanstack/react-start-rsc%400.1.69",
+    "releaseNotes": "### Patch Changes\n\n-   Updated dependencies \\[[`611b364`](https://github.com/TanStack/router/commit/611b364f8ddaa42da11f3506c14c5e2521810ba9), [`611b364`](https://github.com/TanStack/router/commit/611b364f8ddaa42da11f3506c14c5e2521810ba9)]:\n    -   @tanstack/start-plugin-core@1.173.0\n",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "dep-update-611b364",
+        "category": "other",
+        "title": "依存関係の更新",
+        "summary": "@tanstack/start-plugin-coreをバージョン1.173.0に更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
     "id": "eslint/eslint#460829710",
     "library": "ESLint",
     "repository": "eslint/eslint",
@@ -3308,10 +3548,20 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "移行作業は必要ありません。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "dep-update-start-plugin-core-1-171-57",
+        "category": "other",
+        "title": "依存関係の更新",
+        "summary": "@tanstack/start-plugin-core を 1.171.57 に更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "remix-run/react-router#450329400",
@@ -3961,10 +4211,20 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "移行作業は不要です。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "patch-5fc9a3e-query-core",
+        "category": "other",
+        "title": "依存関係の更新: @tanstack/query-core",
+        "summary": "@tanstack/query-core がバージョン 5.108.0 に更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/query#448507480",
