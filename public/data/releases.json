@@ -4238,10 +4238,20 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "特別なお申し送り事項や移行手順はありません。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "release-5-0-0-packages",
+        "category": "other",
+        "title": "Angular Query v5.0.0 パッケージの更新",
+        "summary": "@tanstack/angular-query 関連パッケージのバージョン 5.0.0 がリリースされました。詳細な変更履歴の記載はありません。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/query#448473799",
@@ -4258,7 +4268,41 @@
       "summary": "",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "12587",
+        "category": "other",
+        "title": "クエリエクスポートの明示化",
+        "summary": "クエリ関連のエクスポート定義を明示的な記述に変更しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "12555",
+        "category": "other",
+        "title": "lintおよびフォーマット設定の更新",
+        "summary": "@tanstack/oxlint-config と @tanstack/oxfmt-config を採用し、新たに検出されたリントエラーを修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "12596",
+        "category": "other",
+        "title": "vue-query のテスト並列実行設定の調整",
+        "summary": "vue-demi-switch と vue サンプルのタスク競合を防ぐため、test:lib と test:types に parallelism: false を設定しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "12582",
+        "category": "other",
+        "title": "pnpm バージョンおよび設定の更新",
+        "summary": "pnpm を v12.18.0 に更新し、autoDedupe などの各種リゾリューション設定を有効化しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/query#448473411",
@@ -4272,10 +4316,28 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "このリリースに伴う移行作業は不要です。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "12587",
+        "category": "other",
+        "title": "スターエクスポートを明示的なエクスポートへ変更",
+        "summary": "公開APIの互換性を維持したまま、スターエクスポート（export *）を明示的なエクスポートに置き換えました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "dep-update-5-107-2",
+        "category": "other",
+        "title": "依存ライブラリの更新",
+        "summary": "@tanstack/query-persist-client-core および @tanstack/react-query を 5.107.2 に更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/query#448473347",
@@ -4289,10 +4351,20 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "特別な移行作業は不要です。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "dep-update-react-query-5-107-2",
+        "category": "other",
+        "title": "@tanstack/react-query の依存関係を更新",
+        "summary": "依存パッケージである @tanstack/react-query を 5.107.2 に更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/query#448472762",
@@ -4306,10 +4378,28 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "移行作業は不要です。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "12587",
+        "category": "other",
+        "title": "スターエクスポートから明示的なエクスポートへの変更",
+        "summary": "パブリックAPIを維持したまま、スターエクスポートを明示的なエクスポートに置き換えました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "dep-query-core-5-107-2",
+        "category": "other",
+        "title": "@tanstack/query-coreの依存関係更新",
+        "summary": "依存ライブラリである@tanstack/query-coreをバージョン5.107.2に更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "vitejs/vite#446714601",
@@ -16163,10 +16253,28 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "特別な移行作業は必要ありません。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "11711",
+        "category": "other",
+        "title": "Preact v11 を peerDependencies に追加",
+        "summary": "peerDependencies に Preact v11 が追加されました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "dep-query-core-5-104-2",
+        "category": "other",
+        "title": "@tanstack/query-core の更新",
+        "summary": "依存ライブラリ @tanstack/query-core が 5.104.2 に更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/query#409877527",
@@ -16180,10 +16288,20 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "特別な移行作業は必要ありません。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "dep-update-query-core-5-104-2",
+        "category": "other",
+        "title": "依存関係の更新",
+        "summary": "@tanstack/query-core が 5.104.2 に更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/query#409877506",
@@ -16197,10 +16315,20 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "移行作業は不要です。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "11679",
+        "category": "bugfix",
+        "title": "ウィンドウ非フォーカス時におけるキューされたスコープ付きミューテーションの開始を修正",
+        "summary": "ウィンドウがフォーカスされていない状態でも、キューに追加されたスコープ付きミューテーションが正常に開始されるように修正されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/query#409877485",
@@ -16214,10 +16342,11 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "このリリースには変更が含まれていないため、移行作業は必要ありません。",
       "steps": []
     },
-    "changes": []
+    "changes": [],
+    "aiAnalyzed": true
   },
   {
     "id": "colinhacks/zod#409778798",
@@ -16231,10 +16360,44 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "破壊的変更はないため、特別な移行作業は不要です。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "fix-size-bounds-check",
+        "category": "bugfix",
+        "title": "配列・Set・Mapのサイズ境界の事前チェック",
+        "summary": "要素のパース処理を行う前に、Array、Set、Mapのサイズ制限チェックを実施するように修正されました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "fix-record-types",
+        "category": "bugfix",
+        "title": "Record型のoutputおよびinput宣言の改善",
+        "summary": "Recordの型定義において、outputおよびinputをベース型の引数ではなくメンバーとして宣言するように修正されました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "bugfixes-and-performance",
+        "category": "performance",
+        "title": "バグ修正とパフォーマンス改善",
+        "summary": "内部のバグ修正および処理パフォーマンスの向上が行われました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "docs-and-ci-updates",
+        "category": "other",
+        "title": "ドキュメントおよびCI設定の更新",
+        "summary": "ロケール記述の改善やスポンサー情報の更新、CIリリースフローの修正が行われました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/router#408770640",
