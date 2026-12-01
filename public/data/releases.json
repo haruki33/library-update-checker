@@ -1,5 +1,22 @@
 [
   {
+    "id": "vitest-dev/vitest#463747361",
+    "library": "Vitest",
+    "repository": "vitest-dev/vitest",
+    "version": "v5.2.0-beta.1",
+    "publishedAt": "2026-11-30T18:01:55Z",
+    "url": "https://github.com/vitest-dev/vitest/releases/tag/v5.2.0-beta.1",
+    "releaseNotes": "### &nbsp;&nbsp;&nbsp;🚀 Features\n\n- Track the current task with AsyncLocalStorage &nbsp;-&nbsp; by @hi-ogawa and **Claude Opus 5.5 (1M context)** in https://github.com/vitest-dev/vitest/issues/11887 [<samp>(d1f7e)</samp>](https://github.com/vitest-dev/vitest/commit/d1f7ed481)\n- Support `tickMode` option in fake timers &nbsp;-&nbsp; by @sheremet-va in https://github.com/vitest-dev/vitest/issues/12111 [<samp>(ed890)</samp>](https://github.com/vitest-dev/vitest/commit/ed890b4c8)\n- **experimental**:\n  - Add `seed` option and `context.random` &nbsp;-&nbsp; by @sheremet-va in https://github.com/vitest-dev/vitest/issues/11930 [<samp>(57175)</samp>](https://github.com/vitest-dev/vitest/commit/57175a4f8)\n  - Add `vi.useFakeRandom` and `restoreRandom` &nbsp;-&nbsp; by @sheremet-va in https://github.com/vitest-dev/vitest/issues/11933 [<samp>(bd476)</samp>](https://github.com/vitest-dev/vitest/commit/bd476b8da)\n  - Seed repeats and add `--replay-seed` &nbsp;-&nbsp; by @sheremet-va in https://github.com/vitest-dev/vitest/issues/11940 [<samp>(261a2)</samp>](https://github.com/vitest-dev/vitest/commit/261a2a151)\n  - Show seeds in reports and the UI &nbsp;-&nbsp; by @sheremet-va in https://github.com/vitest-dev/vitest/issues/11943 [<samp>(b9b9d)</samp>](https://github.com/vitest-dev/vitest/commit/b9b9dade4)\n\n### &nbsp;&nbsp;&nbsp;🐞 Bug Fixes\n\n- **deps**: Update all non-major dependencies &nbsp;-&nbsp; in https://github.com/vitest-dev/vitest/issues/12139 [<samp>(1715f)</samp>](https://github.com/vitest-dev/vitest/commit/1715fb546)\n- **jsdom**: Restore `Request` and `URL` on teardown &nbsp;-&nbsp; by @magurotuna in https://github.com/vitest-dev/vitest/issues/12134 [<samp>(d2108)</samp>](https://github.com/vitest-dev/vitest/commit/d2108acc5)\n\n### &nbsp;&nbsp;&nbsp;🏎 Performance\n\n- Parse inlined modules once &nbsp;-&nbsp; by @sheremet-va in https://github.com/vitest-dev/vitest/issues/12117 [<samp>(c08e4)</samp>](https://github.com/vitest-dev/vitest/commit/c08e4db58)\n\n##### &nbsp;&nbsp;&nbsp;&nbsp;[View changes on GitHub](https://github.com/vitest-dev/vitest/compare/v5.1.2...v5.2.0-beta.1)",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
     "id": "TanStack/router#461801005",
     "library": "TanStack Router",
     "repository": "TanStack/router",
@@ -16842,10 +16859,20 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "移行作業は不要です。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "deps-update-1.168.43",
+        "category": "other",
+        "title": "依存関係の更新",
+        "summary": "@tanstack/router-core、@tanstack/react-router、および@tanstack/router-generatorを最新のパッチバージョンに更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/router#408770108",
@@ -16879,7 +16906,17 @@
       "summary": "",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "dep-update-1.169.40",
+        "category": "other",
+        "title": "依存関係の更新",
+        "summary": "@tanstack/history、@tanstack/router-core、@tanstack/start-client-core、@tanstack/start-storage-context などの内部依存パッケージが更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/router#408770066",
