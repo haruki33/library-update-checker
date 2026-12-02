@@ -1,5 +1,286 @@
 [
   {
+    "id": "axios/axios#465957424",
+    "library": "Axios",
+    "repository": "axios/axios",
+    "version": "v1.22.0",
+    "publishedAt": "2026-12-02T07:35:55Z",
+    "url": "https://github.com/axios/axios/releases/tag/v1.22.0",
+    "releaseNotes": "## v1.22.0 (December 2, 2026)\r\n\r\nThis release fixes several request-validation and adapter edge cases (nullish URLs, negative timeouts, fetch stream cleanup), ports five recent v0.x fixes to v1.x, removes `proxy-from-env` as a runtime dependency, and includes documentation updates and routine dependency bumps.\r\n\r\n## 🐛 Bug Fixes\r\n\r\n* **Nullish Request URL:** Built-in adapters now reject a request whose `url` is `null` or `undefined` with `AxiosError` / `ERR_INVALID_URL` before anything is sent. Previously `axios.get(null, { params })` built a query-only URL that browsers resolved against the current page, XHR requested `./null`, and the Node HTTP adapter threw a native `TypeError`. `axios.getUri()` now applies the same check and throws for configs the request would reject. A `baseURL`, a `socketPath`, a custom adapter, or an empty-string URL behave as before. (__#11237__, __#11453__)\r\n* **Node HTTP Adapter, Negative Timeouts:** A negative `timeout` (including fractional values such as `-0.5`) now fails as a standard timeout error (`ECONNABORTED`, or `ETIMEDOUT` with `clarifyTimeoutError`) before a connection is opened. Previously it could throw an uncaught `ERR_OUT_OF_RANGE` that crashed the process. The timeout is converted once, and a value that overflows to `Infinity` now rejects with `ERR_BAD_OPTION_VALUE`. (__#11246__)\r\n* **Fetch Adapter, Stream Cleanup:** Size-limit errors (`maxBodyLength` / `maxContentLength`) now cancel the source stream instead of leaving it open until garbage collection. The response-stream capability probe also cancels its throwaway body, which removes async-leak reports on Node.js 22 and older (for example from Vitest's `--detect-async-leaks`). (__#11239__, __#11241__)\r\n* **Header Encoding Shortcuts:** `setContentEncoding`, `getContentEncoding`, and `hasContentEncoding` now exist at runtime, as already documented and typed. The existing `Accept-Encoding` shortcuts are now declared in `index.d.ts` and `index.d.cts`. TypeScript users may need to adjust code that relied on the old, incorrect `getContentEncoding()` return type. (__#11436__)\r\n* **Ported v0.x Fixes:** Five fixes from v0.x are now in v1.x. Interceptor `synchronous` / `runWhen` options inherited only from `Object.prototype` are ignored. A slash-only `baseURL` (such as `'/'`) always gives a root path on the current origin. Proxy environment lookup ignores names inherited from `Object.prototype`. With `allowedSocketPaths` set, the adapter connects to the same normalized `socketPath` it checked. `follow-redirects` gets explicit values for the redirect options it reads. The proxy lookup now lives in `lib/helpers/proxyFromEnv.js`, so `proxy-from-env` is no longer a runtime dependency. (__#11517__)\r\n\r\n## 🔧 Maintenance & Chores\r\n\r\n* **Documentation:** Explained which timeout error code each adapter reports (`fetch` always uses `ETIMEDOUT`) and what fetch adapter progress support depends on. Added vlt to the install instructions, added `@hyper-fetch/axios` to `ECOSYSTEM.md`, removed SAP from the README sponsors, and pointed the MDN CORS link to the canonical English URL. (__#11507__, __#11504__, __#11500__, __#11488__, __#11478__)\r\n* **Contributor Guidance:** In `AGENTS.md`, the `validator` rule now covers only option type and shape checks in `Axios#request`. Checks that need the final config or the selected adapter belong on the request path. (__#11439__)\r\n* **Dependencies:** Bumped the runtime dependency `follow-redirects` to 1.16.3. Updated `vitest`, `@vitest/browser`, `@vitest/browser-playwright`, `eslint`, `globals`, `rollup`, `@babel/core`, `@babel/preset-env`, `playwright`, `prettier`, and `lint-staged` in development dependencies, plus `zizmorcore/zizmor-action` and `peter-evans/create-pull-request` in GitHub Actions. (__#11467__, __#11437__, __#11438__, __#11469__, __#11468__, __#11502__, __#11503__)\r\n* **Release Preparation:** Bumped the version metadata for 1.22.0. (__#11520__)\r\n\r\n## 🌟 New Contributors\r\n\r\nWe are thrilled to welcome our new contributors. Thank you for helping improve axios:\r\n\r\n* __@PerryLink__ (__#11436__)\r\n* __@OMD-123__ (__#11237__)\r\n* __@pentaoa__ (__#11239__)\r\n* __@bdcarr__ (__#11241__)\r\n* __@koreahghg__ (__#11246__)\r\n* __@prc5__ (__#11500__)\r\n* __@Dani-Google__ (__#11488__)\r\n* __@ruyadorno__ (__#11504__)\r\n* __@ZainnQureshii__ (__#11507__)\r\n* __@prateeknitcse__ (__#11478__)\r\n\r\n[Full Changelog](https://github.com/axios/axios/compare/v1.21.1...v1.22.0)",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "特別な移行手順は不要です。TypeScriptを使用している場合はgetContentEncodingの型定義修正に伴うコードの確認を推奨します。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "nullish-request-url",
+        "category": "bugfix",
+        "title": "NullおよびUndefinedのリクエストURLの即時検証",
+        "summary": "リクエストのURLがnullまたはundefinedの場合、リクエストを送信する前にAxiosError (ERR_INVALID_URL) で即時拒否するように修正されました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "negative-timeouts-node-http",
+        "category": "bugfix",
+        "title": "Node HTTPアダプターにおける負のタイムアウト値の適切な処理",
+        "summary": "負のtimeout値が指定された場合に、接続を開始する前に標準的なタイムアウトエラーとして拒否されるように修正されました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "fetch-adapter-stream-cleanup",
+        "category": "bugfix",
+        "title": "Fetchアダプターでのストリームクリーンアップの改善",
+        "summary": "サイズ制限エラー発生時にストリームをキャンセルするように修正し、Node.jsにおける非同期リーク報告を修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "header-encoding-shortcuts",
+        "category": "bugfix",
+        "title": "ヘッダーエンコーディングメソッドの実装と型定義の修正",
+        "summary": "setContentEncodingなどのメソッドがランタイムに追加され、TypeScriptの型定義および戻り値の型が正しく修正されました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "ported-v0x-fixes",
+        "category": "bugfix",
+        "title": "v0.xからの修正移植およびproxy-from-env依存関係の削除",
+        "summary": "Object.prototypeからのプロトタイプ汚染対策などv0.xの修正5件をv1.xに移植し、proxy-from-envパッケージへの依存を削除しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "maintenance-and-deps",
+        "category": "other",
+        "title": "ドキュメントの更新および依存関係の更新",
+        "summary": "タイムアウトエラーに関する詳細ドキュメントの追加、コントリビューターガイドの更新、および各種依存関係の更新を行いました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "axios/axios#465952996",
+    "library": "Axios",
+    "repository": "axios/axios",
+    "version": "v0.36.0",
+    "publishedAt": "2026-12-02T07:31:25Z",
+    "url": "https://github.com/axios/axios/releases/tag/v0.36.0",
+    "releaseNotes": "## v0.36.0 - December 2, 2026\r\n\r\nThis release updates the `follow-redirects` and `form-data` runtime dependencies and fixes how the Node HTTP adapter handles proxy environment variables, redirect options and socket path allowlists, along with fixes for interceptor options and slash-only `baseURL` values.\r\n\r\n## 🐛 Bug Fixes\r\n\r\n* **Interceptor Options:** `InterceptorManager.use()` now reads `synchronous` and `runWhen` only when they are set on the options object itself. Otherwise the defaults (`false` and `null`) apply. Before this, inherited values could run an async request interceptor on the synchronous path or skip it. Registering with no options or with explicit values works as before. (__#11474__)\r\n* **Proxy Environment Variables:** The Node HTTP adapter and `shouldBypassProxy` now ignore proxy variables (`http_proxy`, `https_proxy`, `no_proxy` and the `npm_config_*` forms) that are not set on `process.env` itself. Lookup order, scheme defaulting and `no_proxy` matching are unchanged. Proxy resolution now lives in an internal helper, so `proxy-from-env` is no longer a runtime dependency. (__#11472__)\r\n* **Redirect Options:** With redirects enabled, the HTTP adapter now gives `follow-redirects` explicit values for the options it reads (`host`, `hostname`, `port`, `pathname`, `search`, `hash`, `query`, `auth`, `followRedirects`, `trackRedirects`, `sensitiveHeaders`), including on every redirect hop. Inherited values can no longer change how redirects are resolved or followed. Requests with `maxRedirects: 0` and custom transports are unchanged. (__#11473__)\r\n* **Socket Paths:** When `allowedSocketPaths` is set, the adapter now connects to the same normalized path it checked against the allowlist. Windows named pipes and Linux abstract socket names are compared and connected to exactly as given. Behaviour change: a `socketPath` or allowlist entry that uses `..` after a symlinked directory now connects to the lexically resolved path, not the one the kernel would follow. (__#11475__)\r\n* **Slash-only baseURL:** When `baseURL` is only slashes (`/`, `//`, `///`), `combineURLs()` now always produces a root path on the current origin. It drops leading `/`, `\\`, tab and newline characters from the relative URL, including with `allowAbsoluteUrls: false`. Bases that contain a path or origin are joined as before. (__#11476__)\r\n\r\n## 🔧 Maintenance & Chores\r\n\r\n* **Dependencies:** Bumped `follow-redirects` to `^1.16.2`, which picks up the fix for CVE-2026-116689 ([GHSA-mrwp-f3q8-3g9p](https://github.com/advisories/GHSA-mrwp-f3q8-3g9p)), and `form-data` to `^4.0.6`. Dev dependencies were refreshed to the latest releases that still run on Node 12. `npm audit --omit=dev` now reports no vulnerabilities. (__#11427__)\r\n* **Release:** Prepared the v0.36.0 release. (__#11512__)\r\n\r\n[Full Changelog](https://github.com/axios/axios/compare/v0.35.0...v0.36.0)",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "特別な移行手順は不要です。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "11474",
+        "category": "bugfix",
+        "title": "インターセプターオプションの継承プロパティ参照の修正",
+        "summary": "InterceptorManager.use() が options オブジェクト自身に直接定義された synchronous および runWhen オプションのみを参照するように修正されました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "11472",
+        "category": "bugfix",
+        "title": "プロキシ環境変数のプロパティ参照方法の修正",
+        "summary": "process.env 自身に直接設定されていないプロキシ環境変数を無視するよう修正され、proxy-from-env 依存関係が削除されました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "11473",
+        "category": "bugfix",
+        "title": "リダイレクトオプションの明示的伝播",
+        "summary": "follow-redirects に各オプションの明示的な値を渡すよう修正され、継承されたプロパティがリダイレクト処理に影響を与えないようになりました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "11475",
+        "category": "bugfix",
+        "title": "ソケットパスの正規化処理の修正",
+        "summary": "allowedSocketPaths 使用時に正規化されたパスへ接続するよう変更されました。シンボリックリンク後の相対パスにおける解決挙動が一部変更されています。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "11476",
+        "category": "bugfix",
+        "title": "スラッシュのみで構成された baseURL の処理修正",
+        "summary": "baseURL がスラッシュのみの場合、combineURLs() が不要な文字を除去した上で常に現在のオリジンのルートパスを生成するよう修正されました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "11427",
+        "category": "other",
+        "title": "依存パッケージの更新と脆弱性修正",
+        "summary": "CVE-2026-116689 の修正を含む follow-redirects (^1.16.2) および form-data (^4.0.6) への更新が行われました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "vitejs/vite#465770066",
+    "library": "Vite",
+    "repository": "vitejs/vite",
+    "version": "v8.4.1",
+    "publishedAt": "2026-12-02T03:21:59Z",
+    "url": "https://github.com/vitejs/vite/releases/tag/v8.4.1",
+    "releaseNotes": "### Features\n\n* **css:** declare style module sizes to Rolldown ([#24230](https://github.com/vitejs/vite/issues/24230)) ([b7462b4](https://github.com/vitejs/vite/commit/b7462b45d30e0059334324febcc4ff01d7ccd190))\n* **types:** expose `ResolvedEnvironmentOptions` ([#24285](https://github.com/vitejs/vite/issues/24285)) ([e0954f2](https://github.com/vitejs/vite/commit/e0954f2a6aa2c93562e53f84df5b9838d23ceb3d))\n\n### Bug Fixes\n\n* **deps:** update @polka/compression to 1.0.0-next.28 ([#24267](https://github.com/vitejs/vite/issues/24267)) ([14c7399](https://github.com/vitejs/vite/commit/14c73999a67cf498c028ef169f3f5345ddb4ec6c))\n* **deps:** update all non-major dependencies ([#24252](https://github.com/vitejs/vite/issues/24252)) ([781d558](https://github.com/vitejs/vite/commit/781d55843e9a51d324a844b66c6e485d14a9a22c))\n* **deps:** update rolldown-related dependencies ([#24191](https://github.com/vitejs/vite/issues/24191)) ([bd60bef](https://github.com/vitejs/vite/commit/bd60bef4932adf497c477fcb208f30fbcb58dc69))\n* **dev:** set `external: false` by default for `this.resolve` ([#24246](https://github.com/vitejs/vite/issues/24246)) ([a19c577](https://github.com/vitejs/vite/commit/a19c5779496c953a14c2631333ce6342c65323c2))\n* fallback to non-wasm es-module-lexer if wasm simd is not available ([#24234](https://github.com/vitejs/vite/issues/24234)) ([fe22a73](https://github.com/vitejs/vite/commit/fe22a738265a85ca063572b4159a4d4b7c2c125b))\n* merge environment level configs properly in `mergeConfig` ([#24229](https://github.com/vitejs/vite/issues/24229)) ([10889fa](https://github.com/vitejs/vite/commit/10889fad8973de24900212c2c487de433aa66763))\n* treat `bun` as a runtime builtin, not a node builtin ([#24228](https://github.com/vitejs/vite/issues/24228)) ([6761388](https://github.com/vitejs/vite/commit/6761388d0d19d2389ad13470053f1915649b833f))\n\n### Performance Improvements\n\n* **build:** avoid the descriptor round-trip when injecting the `ssr` flag ([#24239](https://github.com/vitejs/vite/issues/24239)) ([181a3a7](https://github.com/vitejs/vite/commit/181a3a747347a22ceb30491b38e9f58ea26a5efc))\n\n### Miscellaneous Chores\n\n* follow up on es-module-lexer wasm SIMD fallback ([#24271](https://github.com/vitejs/vite/issues/24271)) ([b0fee68](https://github.com/vitejs/vite/commit/b0fee6802283b2d06e700103f41d68635ec2a29a))\n* remove stale notes about unsupported rolldown options ([#24253](https://github.com/vitejs/vite/issues/24253)) ([1738d4f](https://github.com/vitejs/vite/commit/1738d4fe7a34e242202d35d51c79a981bde896b0))\n\n### Code Refactoring\n\n* **dev:** options for hooks always exist ([#24257](https://github.com/vitejs/vite/issues/24257)) ([19d86c3](https://github.com/vitejs/vite/commit/19d86c3ce630949e2db456cced912d61a35f2ec8))\n* **utils:** replace find with some ([#24220](https://github.com/vitejs/vite/issues/24220)) ([f6c7ba4](https://github.com/vitejs/vite/commit/f6c7ba4286439727aac6d00fdb4d3c923b3e0fbc))\n\n### Tests\n\n* close environment properly after tests ([#24260](https://github.com/vitejs/vite/issues/24260)) ([3e902cf](https://github.com/vitejs/vite/commit/3e902cfaf7eb4788c1878efbc95dc05c661e776e))\n\n### Build System\n\n* remove dead and redundant externals from build config ([#24249](https://github.com/vitejs/vite/issues/24249)) ([3df5295](https://github.com/vitejs/vite/commit/3df52958e7fb8f60b54981a56e0e7e2aa87a8ea0))\n",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "破壊的変更はないため、特別な移行作業は不要です。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "24230",
+        "category": "feature",
+        "title": "Rolldownにスタイルモジュールのサイズを宣言",
+        "summary": "Rolldownに対してCSS/スタイルモジュールのサイズ情報を通知するように変更しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "24285",
+        "category": "feature",
+        "title": "ResolvedEnvironmentOptions型の公開",
+        "summary": "ResolvedEnvironmentOptions型が外部へ公開されました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "24267",
+        "category": "bugfix",
+        "title": "@polka/compressionの更新",
+        "summary": "@polka/compressionを1.0.0-next.28へ更新しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "24252",
+        "category": "bugfix",
+        "title": "メジャー以外の依存関係の更新",
+        "summary": "マイナー・パッチバージョンの依存関係をまとめて更新しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "24191",
+        "category": "bugfix",
+        "title": "Rolldown関連依存関係の更新",
+        "summary": "Rolldownに関連する依存パッケージを更新しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "24246",
+        "category": "bugfix",
+        "title": "this.resolveのデフォルトexternal設定をfalseに変更",
+        "summary": "開発時におけるthis.resolve呼び出しのデフォルトexternal引数をfalseに設定しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "24234",
+        "category": "bugfix",
+        "title": "WASM SIMD非対応環境でのes-module-lexerフォールバック処理を追加",
+        "summary": "WASM SIMDが利用できない場合に非WASM版es-module-lexerへフォールバックする機能を追加しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "24229",
+        "category": "bugfix",
+        "title": "mergeConfigにおける環境レベル設定の適切なマージ処理",
+        "summary": "mergeConfig関数で環境レベルの設定が適切にマージされるように修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "24228",
+        "category": "bugfix",
+        "title": "BunをNode組み込みではなくランタイム組み込みとして修正",
+        "summary": "bunをNode.jsの組み込みモジュールではなくランタイム独自の組み込みモジュールとして扱うよう変更しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "24239",
+        "category": "performance",
+        "title": "ssrフラグ注入時の記述子ラウンドトリップの回避",
+        "summary": "ビルド時にssrフラグを注入する際の余分な記述子アクセスを削除し、パフォーマンスを改善しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "24271",
+        "category": "other",
+        "title": "es-module-lexerのWASM SIMDフォールバックに関するフォローアップ",
+        "summary": "es-module-lexerのWASM SIMDフォールバック処理に関するコードの調整を行いました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "24253",
+        "category": "other",
+        "title": "未サポートのRolldownオプションに関する古い記述の削除",
+        "summary": "非サポートとされていたRolldownのオプションに関する古いドキュメントや注釈を削除しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "24257",
+        "category": "other",
+        "title": "フック用オプションオブジェクトの保証",
+        "summary": "開発サーバーのプラグインフックにおいてoptionsオブジェクトが常に存在するよう変更しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "24220",
+        "category": "other",
+        "title": "utilsでのfindからsomeへの置き換え",
+        "summary": "内部ユーティリティコードでArray.prototype.findをArray.prototype.someへ置き換えて最適化しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "24260",
+        "category": "other",
+        "title": "テスト終了後の環境クローズ処理の追加",
+        "summary": "テスト実行終了後にテスト環境が適切に終了されるよう修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "24249",
+        "category": "other",
+        "title": "ビルド設定からの不要なexternal指定の削除",
+        "summary": "ビルド設定に含まれていた使用されていない冗長なexternal項目を削除しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
     "id": "vitest-dev/vitest#463747361",
     "library": "Vitest",
     "repository": "vitest-dev/vitest",
@@ -11,10 +292,84 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "このバージョンでは破壊的変更が含まれていないため、特別な移行作業は必要ありません。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "change-d1f7e",
+        "category": "feature",
+        "title": "AsyncLocalStorageによる現在のタスクの追跡",
+        "summary": "AsyncLocalStorageを使用して実行中の現在のタスクを追跡できるようになりました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "change-ed890",
+        "category": "feature",
+        "title": "フェイクタイマーにおけるtickModeオプションのサポート",
+        "summary": "フェイクタイマー機能でtickModeオプションが指定できるようになりました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "change-57175",
+        "category": "feature",
+        "title": "実験的機能: seedオプションとcontext.randomの追加",
+        "summary": "ランダムネスの制御のため、seedオプションおよびcontext.randomが追加されました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "change-bd476",
+        "category": "feature",
+        "title": "実験的機能: vi.useFakeRandomとrestoreRandomの追加",
+        "summary": "乱数生成器のモックと復元を行うvi.useFakeRandomおよびrestoreRandom APIが追加されました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "change-261a2",
+        "category": "feature",
+        "title": "実験的機能: 繰り返しテストのシード固定と--replay-seedの追加",
+        "summary": "リピート実行時のシード適用および--replay-seedオプションが追加されました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "change-b9b9d",
+        "category": "feature",
+        "title": "実験的機能: レポートおよびUIへのシード値の表示",
+        "summary": "テストレポートおよびUI上に使用されたシード値が表示されるようになりました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "change-1715f",
+        "category": "bugfix",
+        "title": "依存関係の更新",
+        "summary": "すべての非メジャー依存関係パッケージが最新バージョンに更新されました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "change-d2108",
+        "category": "bugfix",
+        "title": "jsdom: テアダウン時のRequestおよびURLの復元",
+        "summary": "jsdom環境のテアダウン処理においてRequestおよびURLが正しく復元されるように修正されました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "change-c08e4",
+        "category": "performance",
+        "title": "インラインモジュールの解析最適化",
+        "summary": "インライン化されたモジュールの解析が1回のみ行われるように改善され、パフォーマンスが向上しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/router#461801005",
@@ -16886,10 +17241,20 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "マイグレーション作業は不要です。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "deps-update-1-170-35",
+        "category": "other",
+        "title": "依存パッケージの更新",
+        "summary": "@tanstack/router-coreおよび@tanstack/start-storage-contextが更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/router#408770086",
@@ -16981,10 +17346,20 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "このリリースに伴う必要な移行作業はありません。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "PR-6629",
+        "category": "bugfix",
+        "title": "Preact 11におけるuseRefの型チェック対応",
+        "summary": "Preact 11でuseRefに初期値が必要となった仕様変更に合わせて型チェックの修正を行いました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/table#408638647",
