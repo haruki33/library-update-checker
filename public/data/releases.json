@@ -17329,10 +17329,20 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "移行作業は不要です。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "router-cli-dep-update-1-167-41",
+        "category": "other",
+        "title": "依存関係の更新",
+        "summary": "@tanstack/router-generatorをバージョン1.167.41に更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/table#408638678",
@@ -17373,10 +17383,20 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "特別の移行作業は不要です。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "6629",
+        "category": "other",
+        "title": "@tanstack/preact-store 依存関係の更新",
+        "summary": "Preact 11 を許可する @tanstack/preact-store ^0.13.5 を要求するように変更されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/table#408638587",
@@ -17387,13 +17407,26 @@
     "url": "https://github.com/TanStack/table/releases/tag/%40tanstack/octane-table%409.3.0",
     "releaseNotes": "### Minor Changes\n\n- [#6627](https://github.com/TanStack/table/pull/6627) [`47733cb`](https://github.com/TanStack/table/commit/47733cb2ca56398486d43d8d4724f8ac795666fb) - Require octane `>=0.12.0` and depend on `@tanstack/octane-store` `^0.13.0`. `AppTable`, `AppCell` and `AppHeader` now render their contexts directly as providers, since octane removed `Context.Provider`.",
     "breaking": false,
-    "impact": "low",
+    "impact": "medium",
     "migration": {
-      "required": false,
-      "summary": "",
-      "steps": []
+      "required": true,
+      "summary": "octane および @tanstack/octane-store の依存バージョンを更新する必要があります。",
+      "steps": [
+        "octane を 0.12.0 以上にアップデートします。",
+        "@tanstack/octane-store を ^0.13.0 にアップデートします。"
+      ]
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "6627",
+        "category": "other",
+        "title": "依存関係の更新とコンテキストプロバイダーの直接描画",
+        "summary": "octane `>=0.12.0` および @tanstack/octane-store `^0.13.0` の依存関係が必要になりました。また、octane で Context.Provider が削除されたため、AppTable、AppCell、AppHeader がコンテキストを直接プロバイダーとしてレンダリングするように変更されました。",
+        "impact": "medium",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "react-hook-form/react-hook-form#408559918",
@@ -17407,10 +17440,164 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "このバージョンには破壊的変更は含まれていないため、移行手順は不要です。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "fix-object-prototype-fields",
+        "category": "bugfix",
+        "title": "Object.prototypeのメンバー名フィールドのハンドリング修正",
+        "summary": "blurやsetValue実行時にObject.prototypeのメンバーと同じ名前を持つフィールドが誤ってtouchedと判定される問題を修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "fix-sparse-array-clone",
+        "category": "bugfix",
+        "title": "cloneObjectにおける疎な配列の長維持修正",
+        "summary": "cloneObject処理で疎な配列（sparse array）の長さが正しく保持されるように修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "fix-has-own-property-dirty",
+        "category": "bugfix",
+        "title": "hasOwnProperty名のフィールドのdirty状態抽出修正",
+        "summary": "hasOwnPropertyという名前のフィールドに対するdirty値の抽出ロジックを修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "fix-useform-removed-props",
+        "category": "bugfix",
+        "title": "useFormの削除されたオプション保持バグの修正",
+        "summary": "再レンダリング時にpropsから削除されたオプションをuseFormが保持し続けてしまう問題を修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "fix-usefieldarray-remove-duplicate-index",
+        "category": "bugfix",
+        "title": "useFieldArrayのremoveにおける重複インデックス処理の修正",
+        "summary": "remove()メソッド内で重複したインデックスを処理する際、渡されたインデックス配列をミューテートせずに処理するよう修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "fix-usefieldarray-reindex-unregister",
+        "category": "bugfix",
+        "title": "親配列の再インデックス時のフィールド解除不具合の修正",
+        "summary": "親配列の再インデックス中にuseFieldArrayがフィールドを誤って登録解除してしまう問題を修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "fix-input-value-before-ready",
+        "category": "bugfix",
+        "title": "フォーム準備完了前の入力値紛失バグの修正",
+        "summary": "フォームの準備が完了する前に編集された入力値が失われる問題を修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "fix-usewatch-activity-reconnect",
+        "category": "bugfix",
+        "title": "Activityサブツリー再接続後のuseWatch更新修正",
+        "summary": "Activityサブツリーが再接続された後にuseWatchが監視対象オブジェクトを更新しない不具合を修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "fix-reset-isdirty-keepdefaultvalues",
+        "category": "bugfix",
+        "title": "valuesなしのkeepDefaultValues使用時におけるresetのisDirty修正",
+        "summary": "valuesを指定せずにkeepDefaultValuesを使用してreset()を呼び出した際、isDirtyが誤って設定される問題を修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "fix-controller-blur-validation-after-reset",
+        "category": "bugfix",
+        "title": "reset後のController blurバリデーション修正",
+        "summary": "reset()実行後にControllerのblurバリデーションが機能しなくなる問題を修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "fix-watch-stale-shouldunregister",
+        "category": "bugfix",
+        "title": "watch登録時の古いshouldUnregisterオプション利用の修正",
+        "summary": "フィールド登録時にwatchが古いshouldUnregisterオプションを使用してしまう問題を修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "fix-ref-field-comparison",
+        "category": "bugfix",
+        "title": "ref名のフィールドの値比較修正",
+        "summary": "refという名前のフィールドに対するフォーム値の比較ロジックを修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "fix-native-validation-stale-option",
+        "category": "bugfix",
+        "title": "ネイティブバリデーションの古いオプション利用の修正",
+        "summary": "ネイティブバリデーションが古いshouldUseNativeValidationオプションを参照していた問題を修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "fix-cloneobject-null-prototype",
+        "category": "bugfix",
+        "title": "nullプロトタイプオブジェクトの複製修正",
+        "summary": "cloneObjectがプロトタイプがnullのオブジェクトを適切に複製できない問題を修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "fix-usewatch-array-names-defaultvalues",
+        "category": "bugfix",
+        "title": "useWatchの配列名におけるdefaultValues優先順位の修正",
+        "summary": "useWatchの配列名指定時にフォームのdefaultValuesが優先されない不具合を修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "fix-errors-reference-update",
+        "category": "bugfix",
+        "title": "errorsオブジェクトの参照更新に関する修正",
+        "summary": "エラー更新時、およびsetError/clearErrors実行時に新しいerrorsオブジェクトの参照が生成されない問題を修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "perf-improvements",
+        "category": "performance",
+        "title": "パフォーマンスとサブスクリプション処理の改善",
+        "summary": "dirtyフィールドのチェック、watch API、サブスクリプション処理、アロケーション削減など、パフォーマンス全般を改善しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "refactor-bundle-size",
+        "category": "other",
+        "title": "バンドルサイズの削減とリファクタリング",
+        "summary": "コードリファクタリングによりバンドルサイズを削減し、テストのクリーンアップを実施しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "deps-updates",
+        "category": "other",
+        "title": "依存ライブラリの更新",
+        "summary": "fast-uriおよびjoiの依存バージョンを更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "mswjs/msw#408497378",
@@ -17427,7 +17614,25 @@
       "summary": "",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "fix-handlers-controller-dispose-reset-handlers",
+        "category": "bugfix",
+        "title": "HandlersControllerにおけるリセットハンドラーの破棄処理を修正",
+        "summary": "HandlersControllerにおいて、ハンドラーリセット時にリセット対象のハンドラーが正しく破棄（dispose）されるように修正されました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "expose-network-context-on-enable",
+        "category": "bugfix",
+        "title": "ネットワークソースのenable実行時にネットワークコンテキストを公開",
+        "summary": "ネットワークソースのenable呼び出しにおいて、ネットワークコンテキストがアクセス可能になるよう修正されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "mui/material-ui#407743701",
