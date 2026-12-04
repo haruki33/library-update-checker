@@ -17200,7 +17200,49 @@
       "summary": "",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "8594-reduce-component-nesting",
+        "category": "performance",
+        "title": "ルートマッチごとのコンポーネントネストの削減",
+        "summary": "ルートマッチごとのコンポーネントネストレベルを削減し構造を最適化しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "8602-link-location-derivation",
+        "category": "bugfix",
+        "title": "保留中の遷移に伴うLink処理およびbuildLocationの修正",
+        "summary": "離脱するルートのLinkにおける遷移先ロケーション派生処理をスキップし、クリックやプリロードが表示中のhrefに従うよう修正しました。またbuildLocationにおいてmaskおよびrouteMasksを同一の_fromLocationから構築するように変更しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "8602-route-mask-reuse-and-link-props",
+        "category": "bugfix",
+        "title": "ルートマスク解決済みLinkの再利用およびLinkプロパティ変更の同期",
+        "summary": "ルートマスクに解決されるLink destinationsの再利用、マウント済みLinkのhrefおよびreloadDocumentプロパティ変更への追従、React Linkにおけるハイドレーションフラグサブスクリプションの整理を行いました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "8579-cancel-preload-timers",
+        "category": "performance",
+        "title": "ナビゲーション開始時の不要なプリロードタイマーのキャンセル",
+        "summary": "ナビゲーション開始時に保留中のリンクプリロードタイマーをキャンセルし、遷移中の冗長なプリロードを回避するようにしました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "deps-update-1-170-42",
+        "category": "other",
+        "title": "依存ライブラリの更新",
+        "summary": "@tanstack/historyおよび@tanstack/router-coreの依存バージョンを更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/router#408770130",
@@ -17295,10 +17337,20 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "移行作業は不要です。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "dep-update-1.167.47",
+        "category": "other",
+        "title": "依存関係の更新",
+        "summary": "@tanstack/router-core、@tanstack/react-router、@tanstack/start-server-coreの依存関係バージョンを更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/router#408770007",
@@ -17312,10 +17364,28 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "移行作業は必要ありません。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "7830",
+        "category": "bugfix",
+        "title": "開発環境におけるSSRスタイルの収集とVite互換性の改善",
+        "summary": "開発SSR時のスタイル収集処理を修正し、インポートされたスタイルの重複を防ぎつつCSSの順序を保持するようにしました。また、新しいViteの環境APIおよび bundled dev バージョンへの対応を行いました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "deps-update",
+        "category": "other",
+        "title": "依存関係の更新",
+        "summary": "@tanstack/router-core, @tanstack/start-server-core などの関連パッケージ依存関係を更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/router#408769969",
@@ -18015,10 +18085,164 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "特別な移行手順はありません。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "change-23463",
+        "category": "feature",
+        "title": "bundled-dev: import.meta.hot.acceptExports のサポート",
+        "summary": "bundled-dev 環境において import.meta.hot.acceptExports をサポートしました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "change-23576",
+        "category": "bugfix",
+        "title": "HMR のデフォルト設定の変異を回避",
+        "summary": "HMR のデフォルト値が意図せず変更される問題を修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "change-23698",
+        "category": "bugfix",
+        "title": "build: chunkImportMap 有効化時かつ base がルート以外の場合のプリロードを修正",
+        "summary": "chunkImportMap が有効でルート以外の base が指定された場合のプリロード処理を修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "change-23662",
+        "category": "bugfix",
+        "title": "build: プリロードヘルパーでロード中のスタイルシートを待機",
+        "summary": "プリロードヘルパー内で読み込み中のスタイルシートの完了を待機するよう改善しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "change-23664",
+        "category": "bugfix",
+        "title": "bundled-dev: /@vite/client の配信と @vite/env のスタブ化",
+        "summary": "bundled-dev で /@vite/client を配信し、@vite/env をスタブ化しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "change-23697",
+        "category": "bugfix",
+        "title": "client: 変更のない adopted styles の書き換えをスキップ",
+        "summary": "変更のない adopted styles の書き換え処理をスキップして効率化しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "change-23688",
+        "category": "bugfix",
+        "title": "css: lightningcss 使用時にインポートされたプリプロセッサのファイルパス解決を修正",
+        "summary": "lightningcss 使用時にインポートされたプリプロセッサを正確なファイルパスから解決するよう修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "change-23648",
+        "category": "bugfix",
+        "title": "deps: 非メジャー依存関係の更新",
+        "summary": "メジャーバージョン以外の全依存関係を最新に更新しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "change-23649",
+        "category": "bugfix",
+        "title": "deps: rolldown 関連の依存関係の更新",
+        "summary": "rolldown に関連する依存パッケージを更新しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "change-23484",
+        "category": "bugfix",
+        "title": "dev: 再起動中に要求されたサーバー再起動が破棄される不具合を修正",
+        "summary": "開発サーバーの再起動処理中に再度請求された再起動リクエストが無視されていた問題を修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "change-23687",
+        "category": "bugfix",
+        "title": "JS風のクエリ文字列を持つモジュールをJSとして処理しないよう修正",
+        "summary": "末尾が JS 風のクエリ文字列になっているモジュールを誤って JS として処理しないよう修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "change-23689",
+        "category": "bugfix",
+        "title": "html: ウォッチャーへのファイルシステムルートの追加を防止",
+        "summary": "HTML 処理時にファイルシステムのルートがウォッチャーに追加される不具合を修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "change-23636",
+        "category": "bugfix",
+        "title": "html: 循環参照チャンクの CSS キャッシュをスキップ",
+        "summary": "循環参照に含まれるチャンクの CSS キャッシュ処理をスキップするように修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "change-23678",
+        "category": "bugfix",
+        "title": "optimizer: カスタム拡張子を持つディープインポートのスキャン対応",
+        "summary": "依存関係オプティマイザでカスタム拡張子を持つディープインポートを適切にスキャンできるよう修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "change-23694",
+        "category": "bugfix",
+        "title": "input オプションのアンスケープ処理の一時削除",
+        "summary": "input オプションに対して行われていたアンスケープ処理を一旦削除しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "change-23643",
+        "category": "bugfix",
+        "title": "server: 静的エイリアスのパス境界におけるマッチング修正",
+        "summary": "サーバー処理で静的エイリアスがパス境界で正確に一致するよう修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "change-23673",
+        "category": "bugfix",
+        "title": "watcher: ensureWatchedFile 内のルートチェック前にパスを正規化",
+        "summary": "ensureWatchedFile 内でルートチェックを行う前にファイルパスを正規化するよう修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "change-23646",
+        "category": "performance",
+        "title": "module-runner: ソースマップのないコールサイトの複製処理をスキップ",
+        "summary": "ソースマップが存在しないコールサイトのクローン処理をスキップし、パフォーマンスを改善しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "change-23674",
+        "category": "other",
+        "title": "bundled-dev: CSS HMR ヘルパーのインポート先を /@vite/client に変更",
+        "summary": "bundled-dev 内の CSS HMR ヘルパーを /@vite/client からインポートするようリファクタリングしました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "vitejs/vite#404359241",
@@ -31797,7 +32021,17 @@
       "summary": "",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "deps-update-5.102.3",
+        "category": "other",
+        "title": "依存関係の更新",
+        "summary": "@tanstack/preact-query および @tanstack/query-persist-client-core をバージョン 5.102.3 に更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/query#375936625",
@@ -31814,7 +32048,17 @@
       "summary": "",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "dep-update-5.102.3",
+        "category": "other",
+        "title": "依存関係の更新",
+        "summary": "@tanstack/query-core および @tanstack/query-persist-client-core をバージョン 5.102.3 に更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/query#375936602",
@@ -31828,10 +32072,11 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "変更点に関する記載がないため、移行作業は不要です。",
       "steps": []
     },
-    "changes": []
+    "changes": [],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/query#375936577",
@@ -31848,7 +32093,17 @@
       "summary": "",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "dep-update-query-core-5.102.3",
+        "category": "other",
+        "title": "依存関係の更新",
+        "summary": "@tanstack/query-coreが5.102.3に更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/query#375936547",
@@ -31862,10 +32117,11 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "変更内容が記載されていないため、移行作業は必要ありません。",
       "steps": []
     },
-    "changes": []
+    "changes": [],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/query#375936518",
@@ -31879,10 +32135,20 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "移行作業は不要です。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "11274",
+        "category": "bugfix",
+        "title": "usePrefetchQueryにおける非推奨メソッドの置き換え",
+        "summary": "usePrefetchQuery内部で呼び出されていた非推奨の queryClient.fetchQuery を queryClient.query へ置き換えました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "eslint/eslint#375900914",
