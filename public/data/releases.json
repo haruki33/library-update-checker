@@ -1,5 +1,59 @@
 [
   {
+    "id": "mswjs/msw#469910736",
+    "library": "MSW",
+    "repository": "mswjs/msw",
+    "version": "v3.0.9",
+    "publishedAt": "2026-12-05T01:12:39Z",
+    "url": "https://github.com/mswjs/msw/releases/tag/v3.0.9",
+    "releaseNotes": "## v3.0.9 (2026-12-05)\n\n### Bug Fixes\n\n- update dependencies (#2845) (4c3d3265304e01d4d8817f3b8100f8a09727ba90) @kettanaito",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "特別移行作業は不要です。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "fix-update-dependencies",
+        "category": "bugfix",
+        "title": "依存関係の更新",
+        "summary": "内部の依存パッケージを更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "microsoft/TypeScript#469552734",
+    "library": "TypeScript",
+    "repository": "microsoft/TypeScript",
+    "version": "v7.1-rc",
+    "publishedAt": "2026-12-04T18:25:42Z",
+    "url": "https://github.com/microsoft/TypeScript/releases/tag/v7.1-rc",
+    "releaseNotes": "Downloads are available on [npm](https://www.npmjs.com/package/typescript/v/7.1.1-rc).",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "特別移行作業は不要です。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "ts-7-1-rc-npm-release",
+        "category": "other",
+        "title": "npmでのパッケージ配信",
+        "summary": "TypeScript v7.1-rcがnpmからダウンロード可能になりました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
     "id": "axios/axios#465957424",
     "library": "Axios",
     "repository": "axios/axios",
@@ -32162,10 +32216,36 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "このリリースにおける移行作業は不要です。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "1e641c9",
+        "category": "bugfix",
+        "title": "no-loss-of-precision ルールの偽陽性を修正",
+        "summary": "末尾に小数点が含まれる数値において no-loss-of-precision ルールが誤検知する不具合を修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "ad74a8d",
+        "category": "other",
+        "title": "EOLパッケージバージョンの非推奨化手順をドキュメントに追加",
+        "summary": "サポート終了（EOL）を迎えたパッケージバージョンに対する非推奨化の手順をドキュメントに追加しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "3c3ae53",
+        "category": "other",
+        "title": "エコシステムプラグインの更新",
+        "summary": "エコシステムプラグインのバージョン更新を行いました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "axios/axios#373179415",
@@ -32179,10 +32259,78 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
-      "steps": []
+      "summary": "コードの変更は必須ではありませんが、非推奨となったステータスコードエイリアスを使用している場合は新しいエイリアスへの更新が推奨されます。",
+      "steps": [
+        "PayloadTooLarge および UnprocessableEntity の使用箇所を、新しい ContentTooLarge および UnprocessableContent に置き換えます。"
+      ]
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "http-status-naming-aliases",
+        "category": "feature",
+        "title": "HTTPステータスコードエイリアスの追加と非推奨化",
+        "summary": "RFC 9110に準拠した ContentTooLarge (413) と UnprocessableContent (422) を追加し、旧名称を非推奨の後方互換エイリアスとしました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "runtime-option-security-hardening",
+        "category": "bugfix",
+        "title": "プロトタイプ汚染対策とオプション処理のセキュリティ強化",
+        "summary": "設定読み取り時のプロトタイプ汚染対策の強化、不正なインターセプター置換の正規化、および各種プロトコルやプロキシ設定の動作を明確化しました。",
+        "impact": "medium",
+        "breaking": false
+      },
+      {
+        "id": "interceptor-lifecycle-fixes",
+        "category": "bugfix",
+        "title": "インターセプター配列の肥大化防止と安全性の向上",
+        "summary": "削除されたインターセプターの配列肥大化を防止し、handlersフィールドが空の場合でも安全に動作するよう改善しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "request-error-preservation",
+        "category": "bugfix",
+        "title": "カスタムError.prepareStackTrace使用時のエラー保持修正",
+        "summary": "文字列以外を返す prepareStackTrace 実装により元のエラーが TypeError に置き換わってしまう不具合を修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "xhr-reliability-improvements",
+        "category": "bugfix",
+        "title": "XHRリクエストのキャンセル処理とプログレス通知の修正",
+        "summary": "ナビゲーションキャンセル時にステータス0で解決せず ECONNABORTED で拒否するようにし、ダウンロード完了時の最終進捗コールバック呼び出しを修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "node-socket-memory-leak-fix",
+        "category": "performance",
+        "title": "Node.js キープアライブソケットでのメモリ保持の改善",
+        "summary": "ソケットエラーリスナーからリクエストコンテキストの参照を削除し、完了済みレスポンスデータのメモリ保持を解消しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "core-methods-and-http-errors",
+        "category": "bugfix",
+        "title": "コアメソッドとHTTPエラー処理の標準化",
+        "summary": "ヘッダー情報の漏洩防止、無効なDNS検索やhttpVersionエラーのエラーコード統一、timeoutErrorMessage のマージロジック修正を行いました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "maintenance-and-tooling-updates",
+        "category": "other",
+        "title": "依存関係・ドキュメント・CIの保守更新",
+        "summary": "各種依存ライブラリの更新、ドキュメントの不備修正と検索機能の追加、CI環境の同期を行いました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/query#375715435",
@@ -32199,7 +32347,33 @@
       "summary": "",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "change-10892",
+        "category": "bugfix",
+        "title": "svelte-query: createRawRef配列の複数要素縮小処理の修正",
+        "summary": "createRawRefの配列が一度に複数の要素分縮小された際の不具合を修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "change-11127",
+        "category": "bugfix",
+        "title": "svelte-query: 空配列で初期化されたcreateQueriesのアクティベート修正",
+        "summary": "空の配列で初期化されたcreateQueriesが正常にアクティベートされるよう修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "change-11153",
+        "category": "bugfix",
+        "title": "svelte-query: useMutationState結果の縮小修正",
+        "summary": "useMutationStateの出力結果配列が正しく縮小されるよう修正しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "vitejs/vite#375456367",
@@ -32213,10 +32387,60 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "移行作業は不要です。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "23019",
+        "category": "feature",
+        "title": "nubパッケージマネージャーのサポート追加",
+        "summary": "create-viteにおいてnubパッケージマネージャーのサポートが追加されました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "23284",
+        "category": "bugfix",
+        "title": "生成README内のeslint-reactプラグインリンク修正",
+        "summary": "生成されるREADME内のeslint-reactプラグインのリンクを最新URLに更新しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "23136",
+        "category": "bugfix",
+        "title": "依存関係の更新",
+        "summary": "非メジャーバージョンの依存関係を最新に更新しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "23070",
+        "category": "bugfix",
+        "title": "rolldown関連依存関係の更新",
+        "summary": "rolldown関連の依存関係を更新しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "23306",
+        "category": "other",
+        "title": "実験的React Compilerサポートの記述追加",
+        "summary": "create-viteで実験的なReact Compilerサポートに関する記載を追加しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "23318",
+        "category": "other",
+        "title": "内部フォーマッタのoxfmt移行",
+        "summary": "Prettierコメントの置換およびoxfmtのsortImports機能の適用を行いました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/query#375284592",
@@ -32373,10 +32597,20 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "移行作業は不要です。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "deps-update-5-102-2",
+        "category": "other",
+        "title": "依存パッケージの更新",
+        "summary": "@tanstack/query-devtools および @tanstack/react-query をバージョン 5.102.2 に更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/query#375284328",
@@ -32390,10 +32624,20 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "特別な移行手順は不要です。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "80fbf73",
+        "category": "other",
+        "title": "@tanstack/query-core の依存関係を更新",
+        "summary": "依存パッケージ @tanstack/query-core がバージョン 5.102.2 に更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/query#375185951",
@@ -32407,10 +32651,20 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "このリリースには破壊的変更が含まれていないため、移行作業は不要です。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "fix-query-core-accept-partial-dehydrated-state",
+        "category": "bugfix",
+        "title": "query-core: 部分的なハイドレーション状態の許容",
+        "summary": "query-coreにおいて、部分的なハイドレーション状態（dehydrated state）を受け入れられるように修正されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/query#375185892",
@@ -32424,10 +32678,20 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "移行作業は不要です。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "dependency-update-5.102.1",
+        "category": "other",
+        "title": "依存関係の更新",
+        "summary": "@tanstack/query-persist-client-core および @tanstack/react-query をバージョン 5.102.1 に更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/query#375185842",
