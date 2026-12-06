@@ -1,5 +1,814 @@
 [
   {
+    "id": "react-hook-form/react-hook-form#470742874",
+    "library": "React Hook Form",
+    "repository": "react-hook-form/react-hook-form",
+    "version": "v7.93.0",
+    "publishedAt": "2026-12-05T23:39:56Z",
+    "url": "https://github.com/react-hook-form/react-hook-form/releases/tag/v7.93.0",
+    "releaseNotes": "## 🚀 New Feature: Built-in DevTools\r\n\r\nIntroducing a new lightweight, built-in DevTool for inspecting and debugging your forms, without installing an additional package. (#13909)\r\n\r\nDevTools are available through a separate entry point, keeping them out of your core bundle when unused.\r\n\r\n```tsx\r\nimport { useForm } from 'react-hook-form';\r\nimport { DevTool } from 'react-hook-form/devtools';\r\n\r\nfunction App() {\r\n  const { register, control } = useForm();\r\n\r\n  return (\r\n    <>\r\n      <input {...register('firstName')} />\r\n      <DevTool control={control} />\r\n    </>\r\n  );\r\n}\r\n```\r\n\r\n## 🐞 Fixes\r\n\r\n- Fix `register` not recording disabled state on first registration (#14029)\r\n- Fix `handleSubmit` not stopping at the first invalid nested field with native validation (#14026)\r\n- Fix native validation reporting on disabled group inputs (#14031)\r\n- Fix `useForm` not preserving options from an existing `formControl` (#14046)\r\n- Fix `useWatch` unnecessarily recomputing values during cleanup (#14045)\r\n- Fix `isValid` not stopping at the first invalid nested field (#14043)\r\n- Fix pending asynchronous validation overwriting reset state (#14042)\r\n- Fix `reset` failing when a form control is named `reset` (#14037)\r\n- Fix stale validation results after nested value changes (#14053)\r\n- Fix `useFieldArray` displaying resolver errors for untouched rows in `onTouched` mode (#14054)\r\n- Fix `trigger` not awaiting form-level validation before validating named fields (#14055)\r\n- Fix `Controller` required validation passing for empty file inputs (#14061)\r\n- Fix `register` retaining removed validation dependencies (#14062)\r\n- Fix resolver-based `isValid` checks triggering native validation messages (#14064)\r\n- Fix `useFieldArray` losing per-row dirty state when validation rules are provided (#14065)\r\n- Fix `reset` and `resetField` retaining native validation messages (#14067)\r\n- Fix `setValue` not preserving registered object fields when setting parent values (#14068)\r\n- Fix `clearErrors` retaining native validation messages (#14071)\r\n- Fix `getValues` filtering values when `dirtyFields` or `touchedFields` is false (#14083)\r\n- Fix object-valued registered fields not being tracked as a single dirty field (#14074)\r\n- Fix `setValue` not clearing multiple select options for nullish values (#14075)\r\n- Fix `reset` not preserving mounted form state with `keepValues` (#14087)\r\n- Fix `reset` not applying values with `keepDefaultValues` and `shouldUnregister` (#14086)\r\n- Fix `useController` dirty state becoming inconsistent when a `shouldUnregister` field remounts (#14081)\r\n- Fix `resetField` not discarding pending asynchronous validation results (#14091)\r\n- Fix `useFieldArray` losing remaining row registrations after removal when validation rules are provided (#14094)\r\n- Fix field array dirty state when updating values from a parent field (#14095)\r\n\r\n## ⚡ Performance Improvements\r\n\r\n- Optimize `cloneObject` by iterating over own object keys (#14051)\r\n\r\n## 🧹 Refactors\r\n\r\n- Remove redundant promise validation guard (#14057)\r\n- Consolidate `FileList` checks across internal utilities (#14063)\r\n\r\n## 🧪 Tests\r\n\r\n- Expand regression coverage for asynchronous validation, native validation, field arrays, dirty state, and reset behaviour\r\n- Add unit and end-to-end tests for the new DevTools\r\n- Fix Jest coverage configuration (#14058)\r\n\r\n## 📦 Dependencies\r\n\r\n- Bump `terser` from 5.48.0 to 5.51.4 (#14093)\r\n- Bump `cross-spawn` from 7.0.6 to 7.1.2 (#14092)\r\n\r\n## ❤️ Thank You\r\n\r\nThanks to @Sophran-fbj, @dfedoryshchev, @yuxino, @ninglinLiu, @h00ns, @itisrmk, @charan-rathore, @CharoenwitKunna, @wozhenbang2004, @g4lb, @candymask0712, @oyobbeb, @sagarrsharmaa, @phatstraws, @Chen1098, @turalbabayev, @ErickGCA, @smcqueen-sudo and @bluebill1049 for their contributions! 🎉\r\n\r\nSpecial thanks to the **Acquisity** and **Limetec Biotechnologies** teams for their incredible support! ❤️",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "移行作業は不要です。DevTools機能を利用したい場合は、`react-hook-form/devtools`からインポートして利用できます。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "feat-devtools",
+        "category": "feature",
+        "title": "組み込みDevToolsの追加",
+        "summary": "追加パッケージをインストールすることなく、フォームの検査やデバッグを行える軽量なDevToolが追加されました。メインバンドルに影響を与えない別エントリーポイントから利用可能です。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "fix-validation-and-handlesubmit",
+        "category": "bugfix",
+        "title": "バリデーションとhandleSubmitの不具合修正",
+        "summary": "handleSubmitやisValid、trigger、Controllerにおけるネイティブバリデーション、非同期バリデーションの制御およびネストされたフィールドのエラー検知に関する不具合を修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "fix-reset-and-setvalue",
+        "category": "bugfix",
+        "title": "resetおよびsetValueの不具合修正",
+        "summary": "reset、resetField、setValue実行時における状態保持、ダーティ状態の判定、オプション保持に関する複数の不具合を修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "fix-usefieldarray-hooks",
+        "category": "bugfix",
+        "title": "useFieldArrayおよび各種フックの不具合修正",
+        "summary": "useFieldArrayで行削除時やバリデーションルール指定時にダーティ状態や登録状態が失われる問題、useWatchやuseControllerの再計算および非活性状態の記録に関する不具合を修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "perf-cloneobject",
+        "category": "performance",
+        "title": "cloneObjectの最適化",
+        "summary": "オブジェクト自身のキーイテレーションを最適化することでパフォーマンスを向上させました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/router#470580350",
+    "library": "TanStack Router",
+    "repository": "TanStack/router",
+    "version": "release-2026-12-05-1858",
+    "publishedAt": "2026-12-05T18:59:00Z",
+    "url": "https://github.com/TanStack/router/releases/tag/release-2026-12-05-1858",
+    "releaseNotes": "Release 2026-12-05 18:58\n\n## Changes\n\n### Features\n\n- react-router: add structuralSharing option to useRouteContext and clarify docs (#9081) (53169f5942) by @schiller-manuel\n- eslint-plugin-router: add type-aware prefer-structural-sharing rule (#9080) (69491384ce) by @schiller-manuel\n- eslint-plugin-router: add React-only no-unselected-router-state rule and React configs (#9077) (430068e494) by @schiller-manuel\n\n### Fix\n\n- react-router: guard React.use lookup with an `in` check (#9011) (75f1d84f17) by @hai-x\n- router-devtools: lay out the embedded panel in a fixed-height container (#9028) (982e626333) by @schiller-manuel\n\n### Refactor\n\n- router: remove the unimplemented preloadIntentProximity options (#9031) (7d3d3cac8c) by @schiller-manuel\n\n### Chore\n\n- upgrade @tanstack/vite-config to 0.7.1 (#9030) (a47dc36d03) by @schiller-manuel\n\n\n## Packages\n\n- @tanstack/eslint-plugin-router@1.163.0\n- @tanstack/react-router@1.171.0\n- @tanstack/react-router-devtools@1.167.5\n- @tanstack/react-start@1.170.1\n- @tanstack/react-start-client@1.168.46\n- @tanstack/react-start-rsc@0.1.70\n- @tanstack/react-start-server@1.167.53\n- @tanstack/router-cli@1.168.2\n- @tanstack/router-core@1.172.0\n- @tanstack/router-devtools@1.167.5\n- @tanstack/router-devtools-core@1.168.5\n- @tanstack/router-generator@1.169.1\n- @tanstack/router-plugin@1.170.1\n- @tanstack/router-vite-plugin@1.167.51\n- @tanstack/solid-router@1.170.44\n- @tanstack/solid-router-devtools@1.167.5\n- @tanstack/solid-start@1.170.1\n- @tanstack/solid-start-client@1.168.43\n- @tanstack/solid-start-server@1.167.51\n- @tanstack/start-client-core@1.170.40\n- @tanstack/start-plugin-core@1.173.1\n- @tanstack/start-server-core@1.169.46\n- @tanstack/start-static-server-functions@1.167.45\n- @tanstack/start-storage-context@1.167.42\n- @tanstack/vue-router@1.170.43\n- @tanstack/vue-router-devtools@1.167.5\n- @tanstack/vue-start@1.170.1\n- @tanstack/vue-start-client@1.167.46\n- @tanstack/vue-start-server@1.167.51\n",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "移行作業は必要ありません。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "9081",
+        "category": "feature",
+        "title": "useRouteContext への structuralSharing オプション追加",
+        "summary": "react-router の useRouteContext に structuralSharing オプションを追加し、ドキュメントを明確化しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "9080",
+        "category": "feature",
+        "title": "ESLint プラグインへの prefer-structural-sharing ルール追加",
+        "summary": "eslint-plugin-router に型情報を考慮した prefer-structural-sharing ルールを追加しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "9077",
+        "category": "feature",
+        "title": "ESLint プラグインへの no-unselected-router-state ルール追加",
+        "summary": "eslint-plugin-router に React 用の no-unselected-router-state ルールおよび React 向け設定を追加しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "9011",
+        "category": "bugfix",
+        "title": "React.use 参照の安全性向上",
+        "summary": "react-router において React.use の取得処理を in チェックで保護しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "9028",
+        "category": "bugfix",
+        "title": "router-devtools 埋め込みパネルのレイアウト修正",
+        "summary": "埋め込みパネルが固定高コンテナ内にレイアウトされるように変更しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "9031",
+        "category": "other",
+        "title": "未実装オプション preloadIntentProximity の削除",
+        "summary": "router から未実装の preloadIntentProximity オプションを削除しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "9030",
+        "category": "other",
+        "title": "@tanstack/vite-config の更新",
+        "summary": "@tanstack/vite-config を 0.7.1 にバージョンアップしました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/router#470580299",
+    "library": "TanStack Router",
+    "repository": "TanStack/router",
+    "version": "@tanstack/react-start-server@1.167.53",
+    "publishedAt": "2026-12-05T18:58:54Z",
+    "url": "https://github.com/TanStack/router/releases/tag/%40tanstack/react-start-server%401.167.53",
+    "releaseNotes": "### Patch Changes\n\n-   Updated dependencies \\[[`53169f5`](https://github.com/TanStack/router/commit/53169f5942f6b8d4461a95dd34d0f4a73851d078), [`75f1d84`](https://github.com/TanStack/router/commit/75f1d84f17c92f275cc7c16e9a4c004e1229edc6), [`7d3d3ca`](https://github.com/TanStack/router/commit/7d3d3cac8c8d89a117a2c9eb879593e0b73c3fbe)]:\n    -   @tanstack/react-router@1.171.0\n    -   @tanstack/router-core@1.172.0\n    -   @tanstack/start-server-core@1.169.46\n",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "移行作業は不要です。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "dep-update-1-167-53",
+        "category": "other",
+        "title": "依存ライブラリの更新",
+        "summary": "@tanstack/react-router、@tanstack/router-core、@tanstack/start-server-core への依存関係を更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/router#470580273",
+    "library": "TanStack Router",
+    "repository": "TanStack/router",
+    "version": "@tanstack/router-devtools@1.167.5",
+    "publishedAt": "2026-12-05T18:58:51Z",
+    "url": "https://github.com/TanStack/router/releases/tag/%40tanstack/router-devtools%401.167.5",
+    "releaseNotes": "### Patch Changes\n\n-   Updated dependencies \\[[`53169f5`](https://github.com/TanStack/router/commit/53169f5942f6b8d4461a95dd34d0f4a73851d078), [`75f1d84`](https://github.com/TanStack/router/commit/75f1d84f17c92f275cc7c16e9a4c004e1229edc6), [`7d3d3ca`](https://github.com/TanStack/router/commit/7d3d3cac8c8d89a117a2c9eb879593e0b73c3fbe), [`982e626`](https://github.com/TanStack/router/commit/982e6263335f362d53d21d86116553e9b22c0589)]:\n    -   @tanstack/react-router@1.171.0\n    -   @tanstack/react-router-devtools@1.167.5\n",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "移行作業は不要です。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "dep-update-1-167-5",
+        "category": "other",
+        "title": "依存ライブラリの更新",
+        "summary": "@tanstack/react-router (1.171.0) および @tanstack/react-router-devtools (1.167.5) への依存関係が更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/router#470580220",
+    "library": "TanStack Router",
+    "repository": "TanStack/router",
+    "version": "@tanstack/router-plugin@1.170.1",
+    "publishedAt": "2026-12-05T18:58:45Z",
+    "url": "https://github.com/TanStack/router/releases/tag/%40tanstack/router-plugin%401.170.1",
+    "releaseNotes": "### Patch Changes\n\n-   Updated dependencies \\[[`53169f5`](https://github.com/TanStack/router/commit/53169f5942f6b8d4461a95dd34d0f4a73851d078), [`75f1d84`](https://github.com/TanStack/router/commit/75f1d84f17c92f275cc7c16e9a4c004e1229edc6), [`7d3d3ca`](https://github.com/TanStack/router/commit/7d3d3cac8c8d89a117a2c9eb879593e0b73c3fbe)]:\n    -   @tanstack/react-router@1.171.0\n    -   @tanstack/router-core@1.172.0\n    -   @tanstack/router-generator@1.169.1\n",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "dependency-update-1.170.1",
+        "category": "other",
+        "title": "依存関係の更新",
+        "summary": "@tanstack/react-router、@tanstack/router-core、@tanstack/router-generator の依存ライブラリバージョンを更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/router#470580195",
+    "library": "TanStack Router",
+    "repository": "TanStack/router",
+    "version": "@tanstack/react-start-client@1.168.46",
+    "publishedAt": "2026-12-05T18:58:42Z",
+    "url": "https://github.com/TanStack/router/releases/tag/%40tanstack/react-start-client%401.168.46",
+    "releaseNotes": "### Patch Changes\n\n-   Updated dependencies \\[[`53169f5`](https://github.com/TanStack/router/commit/53169f5942f6b8d4461a95dd34d0f4a73851d078), [`75f1d84`](https://github.com/TanStack/router/commit/75f1d84f17c92f275cc7c16e9a4c004e1229edc6), [`7d3d3ca`](https://github.com/TanStack/router/commit/7d3d3cac8c8d89a117a2c9eb879593e0b73c3fbe)]:\n    -   @tanstack/react-router@1.171.0\n    -   @tanstack/router-core@1.172.0\n    -   @tanstack/start-client-core@1.170.40\n",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "dep-update-1.168.46",
+        "category": "other",
+        "title": "依存ライブラリの更新",
+        "summary": "@tanstack/react-router (@1.171.0)、@tanstack/router-core (@1.172.0)、および @tanstack/start-client-core (@1.170.40) への依存関係が更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/router#470580168",
+    "library": "TanStack Router",
+    "repository": "TanStack/router",
+    "version": "@tanstack/start-plugin-core@1.173.1",
+    "publishedAt": "2026-12-05T18:58:39Z",
+    "url": "https://github.com/TanStack/router/releases/tag/%40tanstack/start-plugin-core%401.173.1",
+    "releaseNotes": "### Patch Changes\n\n-   Updated dependencies \\[[`53169f5`](https://github.com/TanStack/router/commit/53169f5942f6b8d4461a95dd34d0f4a73851d078), [`7d3d3ca`](https://github.com/TanStack/router/commit/7d3d3cac8c8d89a117a2c9eb879593e0b73c3fbe)]:\n    -   @tanstack/router-core@1.172.0\n    -   @tanstack/router-generator@1.169.1\n    -   @tanstack/router-plugin@1.170.1\n    -   @tanstack/start-server-core@1.169.46\n",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "dep-update-1-173-1",
+        "category": "other",
+        "title": "依存パッケージの更新",
+        "summary": "@tanstack/router-core、@tanstack/router-generator、@tanstack/router-plugin、@tanstack/start-server-coreの依存関係が最新バージョンに更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/router#470580104",
+    "library": "TanStack Router",
+    "repository": "TanStack/router",
+    "version": "@tanstack/router-cli@1.168.2",
+    "publishedAt": "2026-12-05T18:58:33Z",
+    "url": "https://github.com/TanStack/router/releases/tag/%40tanstack/router-cli%401.168.2",
+    "releaseNotes": "### Patch Changes\n\n-   Updated dependencies \\[]:\n    -   @tanstack/router-generator@1.169.1\n",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "移行作業は不要です。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "dep-update-router-generator-1-169-1",
+        "category": "other",
+        "title": "依存関係の更新",
+        "summary": "@tanstack/router-generatorのバージョンが1.169.1に更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/router#470580073",
+    "library": "TanStack Router",
+    "repository": "TanStack/router",
+    "version": "@tanstack/react-start@1.170.1",
+    "publishedAt": "2026-12-05T18:58:30Z",
+    "url": "https://github.com/TanStack/router/releases/tag/%40tanstack/react-start%401.170.1",
+    "releaseNotes": "### Patch Changes\n\n-   Updated dependencies \\[[`53169f5`](https://github.com/TanStack/router/commit/53169f5942f6b8d4461a95dd34d0f4a73851d078), [`a47dc36`](https://github.com/TanStack/router/commit/a47dc36d03103e3868b97005bab0905c993875ab), [`75f1d84`](https://github.com/TanStack/router/commit/75f1d84f17c92f275cc7c16e9a4c004e1229edc6), [`7d3d3ca`](https://github.com/TanStack/router/commit/7d3d3cac8c8d89a117a2c9eb879593e0b73c3fbe)]:\n    -   @tanstack/react-router@1.171.0\n    -   @tanstack/react-start-rsc@0.1.70\n    -   @tanstack/react-start-client@1.168.46\n    -   @tanstack/react-start-server@1.167.53\n    -   @tanstack/start-client-core@1.170.40\n    -   @tanstack/start-plugin-core@1.173.1\n    -   @tanstack/start-server-core@1.169.46\n",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "dep-update-1-170-1",
+        "category": "other",
+        "title": "依存パッケージの更新",
+        "summary": "内部および関連する @tanstack パッケージ（react-router, start-client, start-server など）の依存関係が更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/router#470580042",
+    "library": "TanStack Router",
+    "repository": "TanStack/router",
+    "version": "@tanstack/start-server-core@1.169.46",
+    "publishedAt": "2026-12-05T18:58:27Z",
+    "url": "https://github.com/TanStack/router/releases/tag/%40tanstack/start-server-core%401.169.46",
+    "releaseNotes": "### Patch Changes\n\n-   Updated dependencies \\[[`53169f5`](https://github.com/TanStack/router/commit/53169f5942f6b8d4461a95dd34d0f4a73851d078), [`7d3d3ca`](https://github.com/TanStack/router/commit/7d3d3cac8c8d89a117a2c9eb879593e0b73c3fbe)]:\n    -   @tanstack/router-core@1.172.0\n    -   @tanstack/start-client-core@1.170.40\n    -   @tanstack/start-storage-context@1.167.42\n",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "依存関係の更新のみのため、必要なマイグレーション手順はありません。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "dep-update-1-169-46",
+        "category": "other",
+        "title": "依存関係の更新",
+        "summary": "@tanstack/router-core、@tanstack/start-client-core、@tanstack/start-storage-context が最新バージョンに更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/router#470579992",
+    "library": "TanStack Router",
+    "repository": "TanStack/router",
+    "version": "@tanstack/react-router@1.171.0",
+    "publishedAt": "2026-12-05T18:58:21Z",
+    "url": "https://github.com/TanStack/router/releases/tag/%40tanstack/react-router%401.171.0",
+    "releaseNotes": "### Minor Changes\n\n-   [#9081](https://github.com/TanStack/router/pull/9081) [`53169f5`](https://github.com/TanStack/router/commit/53169f5942f6b8d4461a95dd34d0f4a73851d078) - Add the typed `structuralSharing` option and `ValidateSelected` support to `useRouteContext` (including `Route.useRouteContext`, `RootRoute.useRouteContext`, `RouteApi.useRouteContext`, and `LazyRoute.useRouteContext`) in `@tanstack/react-router`, matching `useMatch`, `useSearch`, `useParams`, `useLoaderData`, and `useLoaderDeps`.\n\n    Also re-export the `ResolveUseRouteContext` helper type from `@tanstack/router-core`.\n\n    Note for apps with `defaultStructuralSharing: true`: TypeScript now validates `useRouteContext` `select` return types with `ValidateSelected`, matching the other React hooks. Call sites whose `select` returns a function or an object with methods (such as `QueryClient` or an auth client) must pass `structuralSharing: false` to opt out (previously `structuralSharing` was not accepted on `useRouteContext`).\n\n### Patch Changes\n\n-   [#9011](https://github.com/TanStack/router/pull/9011) [`75f1d84`](https://github.com/TanStack/router/commit/75f1d84f17c92f275cc7c16e9a4c004e1229edc6) - Fix `export 'use' was not found in 'react'` errors in React 18 production builds with Rspack and webpack.\n\n-   [#9031](https://github.com/TanStack/router/pull/9031) [`7d3d3ca`](https://github.com/TanStack/router/commit/7d3d3cac8c8d89a117a2c9eb879593e0b73c3fbe) - Remove the `preloadIntentProximity` link option and the `defaultPreloadIntentProximity` router option, which were never implemented.\n\n-   Updated dependencies \\[[`53169f5`](https://github.com/TanStack/router/commit/53169f5942f6b8d4461a95dd34d0f4a73851d078), [`7d3d3ca`](https://github.com/TanStack/router/commit/7d3d3cac8c8d89a117a2c9eb879593e0b73c3fbe)]:\n    -   @tanstack/router-core@1.172.0\n",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "TanStack/router#470579948",
+    "library": "TanStack Router",
+    "repository": "TanStack/router",
+    "version": "@tanstack/react-start-rsc@0.1.70",
+    "publishedAt": "2026-12-05T18:58:18Z",
+    "url": "https://github.com/TanStack/router/releases/tag/%40tanstack/react-start-rsc%400.1.70",
+    "releaseNotes": "### Patch Changes\n\n-   [#9030](https://github.com/TanStack/router/pull/9030) [`a47dc36`](https://github.com/TanStack/router/commit/a47dc36d03103e3868b97005bab0905c993875ab) - Declaration files are now emitted to `dist/esm`, next to the JavaScript, instead of `dist/esm/src`. Imports through the package's `exports` resolve as before. Only deep imports of `dist/esm/src/*` are affected.\n\n-   Updated dependencies \\[[`53169f5`](https://github.com/TanStack/router/commit/53169f5942f6b8d4461a95dd34d0f4a73851d078), [`75f1d84`](https://github.com/TanStack/router/commit/75f1d84f17c92f275cc7c16e9a4c004e1229edc6), [`7d3d3ca`](https://github.com/TanStack/router/commit/7d3d3cac8c8d89a117a2c9eb879593e0b73c3fbe)]:\n    -   @tanstack/react-router@1.171.0\n    -   @tanstack/router-core@1.172.0\n    -   @tanstack/start-client-core@1.170.40\n    -   @tanstack/start-plugin-core@1.173.1\n    -   @tanstack/start-storage-context@1.167.42\n",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "TanStack/router#470579918",
+    "library": "TanStack Router",
+    "repository": "TanStack/router",
+    "version": "@tanstack/router-vite-plugin@1.167.51",
+    "publishedAt": "2026-12-05T18:58:15Z",
+    "url": "https://github.com/TanStack/router/releases/tag/%40tanstack/router-vite-plugin%401.167.51",
+    "releaseNotes": "### Patch Changes\n\n-   Updated dependencies \\[]:\n    -   @tanstack/router-plugin@1.170.1\n",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "TanStack/router#470579881",
+    "library": "TanStack Router",
+    "repository": "TanStack/router",
+    "version": "@tanstack/react-router-devtools@1.167.5",
+    "publishedAt": "2026-12-05T18:58:12Z",
+    "url": "https://github.com/TanStack/router/releases/tag/%40tanstack/react-router-devtools%401.167.5",
+    "releaseNotes": "### Patch Changes\n\n-   [#9028](https://github.com/TanStack/router/pull/9028) [`982e626`](https://github.com/TanStack/router/commit/982e6263335f362d53d21d86116553e9b22c0589) - Fix the layout of `TanStackRouterDevtoolsPanel` in a fixed-height container. The panel now fills its container, so each column scrolls on its own. Long match IDs, such as cached matches with large `loaderDeps`, wrap instead of overflowing under the age column. The embedded panel no longer shows the floating devtools' close tab above itself, and the search params copy button no longer shows the browser's default button background. At narrow widths, the stacked sections share the panel's height instead of overflowing it. The logo, which closes the panel, now has an accessible name.\n\n-   Updated dependencies \\[[`53169f5`](https://github.com/TanStack/router/commit/53169f5942f6b8d4461a95dd34d0f4a73851d078), [`75f1d84`](https://github.com/TanStack/router/commit/75f1d84f17c92f275cc7c16e9a4c004e1229edc6), [`7d3d3ca`](https://github.com/TanStack/router/commit/7d3d3cac8c8d89a117a2c9eb879593e0b73c3fbe), [`982e626`](https://github.com/TanStack/router/commit/982e6263335f362d53d21d86116553e9b22c0589)]:\n    -   @tanstack/react-router@1.171.0\n    -   @tanstack/router-core@1.172.0\n    -   @tanstack/router-devtools-core@1.168.5\n",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "TanStack/router#470579815",
+    "library": "TanStack Router",
+    "repository": "TanStack/router",
+    "version": "@tanstack/start-storage-context@1.167.42",
+    "publishedAt": "2026-12-05T18:58:06Z",
+    "url": "https://github.com/TanStack/router/releases/tag/%40tanstack/start-storage-context%401.167.42",
+    "releaseNotes": "### Patch Changes\n\n-   Updated dependencies \\[[`53169f5`](https://github.com/TanStack/router/commit/53169f5942f6b8d4461a95dd34d0f4a73851d078), [`7d3d3ca`](https://github.com/TanStack/router/commit/7d3d3cac8c8d89a117a2c9eb879593e0b73c3fbe)]:\n    -   @tanstack/router-core@1.172.0\n",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "TanStack/router#470579767",
+    "library": "TanStack Router",
+    "repository": "TanStack/router",
+    "version": "@tanstack/router-core@1.172.0",
+    "publishedAt": "2026-12-05T18:58:00Z",
+    "url": "https://github.com/TanStack/router/releases/tag/%40tanstack/router-core%401.172.0",
+    "releaseNotes": "### Minor Changes\n\n-   [#9081](https://github.com/TanStack/router/pull/9081) [`53169f5`](https://github.com/TanStack/router/commit/53169f5942f6b8d4461a95dd34d0f4a73851d078) - Add the typed `structuralSharing` option and `ValidateSelected` support to `useRouteContext` (including `Route.useRouteContext`, `RootRoute.useRouteContext`, `RouteApi.useRouteContext`, and `LazyRoute.useRouteContext`) in `@tanstack/react-router`, matching `useMatch`, `useSearch`, `useParams`, `useLoaderData`, and `useLoaderDeps`.\n\n    Also re-export the `ResolveUseRouteContext` helper type from `@tanstack/router-core`.\n\n    Note for apps with `defaultStructuralSharing: true`: TypeScript now validates `useRouteContext` `select` return types with `ValidateSelected`, matching the other React hooks. Call sites whose `select` returns a function or an object with methods (such as `QueryClient` or an auth client) must pass `structuralSharing: false` to opt out (previously `structuralSharing` was not accepted on `useRouteContext`).\n\n### Patch Changes\n\n-   [#9031](https://github.com/TanStack/router/pull/9031) [`7d3d3ca`](https://github.com/TanStack/router/commit/7d3d3cac8c8d89a117a2c9eb879593e0b73c3fbe) - Remove the `preloadIntentProximity` link option and the `defaultPreloadIntentProximity` router option, which were never implemented.\n",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "TanStack/router#470579738",
+    "library": "TanStack Router",
+    "repository": "TanStack/router",
+    "version": "@tanstack/start-static-server-functions@1.167.45",
+    "publishedAt": "2026-12-05T18:57:57Z",
+    "url": "https://github.com/TanStack/router/releases/tag/%40tanstack/start-static-server-functions%401.167.45",
+    "releaseNotes": "### Patch Changes\n\n-   Updated dependencies \\[]:\n    -   @tanstack/react-start@1.170.1\n    -   @tanstack/start-client-core@1.170.40\n    -   @tanstack/solid-start@1.170.1\n",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "TanStack/router#470579680",
+    "library": "TanStack Router",
+    "repository": "TanStack/router",
+    "version": "@tanstack/router-devtools-core@1.168.5",
+    "publishedAt": "2026-12-05T18:57:51Z",
+    "url": "https://github.com/TanStack/router/releases/tag/%40tanstack/router-devtools-core%401.168.5",
+    "releaseNotes": "### Patch Changes\n\n-   [#9028](https://github.com/TanStack/router/pull/9028) [`982e626`](https://github.com/TanStack/router/commit/982e6263335f362d53d21d86116553e9b22c0589) - Fix the layout of `TanStackRouterDevtoolsPanel` in a fixed-height container. The panel now fills its container, so each column scrolls on its own. Long match IDs, such as cached matches with large `loaderDeps`, wrap instead of overflowing under the age column. The embedded panel no longer shows the floating devtools' close tab above itself, and the search params copy button no longer shows the browser's default button background. At narrow widths, the stacked sections share the panel's height instead of overflowing it. The logo, which closes the panel, now has an accessible name.\n\n-   Updated dependencies \\[[`53169f5`](https://github.com/TanStack/router/commit/53169f5942f6b8d4461a95dd34d0f4a73851d078), [`7d3d3ca`](https://github.com/TanStack/router/commit/7d3d3cac8c8d89a117a2c9eb879593e0b73c3fbe)]:\n    -   @tanstack/router-core@1.172.0\n",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "TanStack/router#470579573",
+    "library": "TanStack Router",
+    "repository": "TanStack/router",
+    "version": "@tanstack/start-client-core@1.170.40",
+    "publishedAt": "2026-12-05T18:57:39Z",
+    "url": "https://github.com/TanStack/router/releases/tag/%40tanstack/start-client-core%401.170.40",
+    "releaseNotes": "### Patch Changes\n\n-   Updated dependencies \\[[`53169f5`](https://github.com/TanStack/router/commit/53169f5942f6b8d4461a95dd34d0f4a73851d078), [`7d3d3ca`](https://github.com/TanStack/router/commit/7d3d3cac8c8d89a117a2c9eb879593e0b73c3fbe)]:\n    -   @tanstack/router-core@1.172.0\n    -   @tanstack/start-storage-context@1.167.42\n",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "TanStack/router#470579545",
+    "library": "TanStack Router",
+    "repository": "TanStack/router",
+    "version": "@tanstack/router-generator@1.169.1",
+    "publishedAt": "2026-12-05T18:57:36Z",
+    "url": "https://github.com/TanStack/router/releases/tag/%40tanstack/router-generator%401.169.1",
+    "releaseNotes": "### Patch Changes\n\n-   Updated dependencies \\[[`53169f5`](https://github.com/TanStack/router/commit/53169f5942f6b8d4461a95dd34d0f4a73851d078), [`7d3d3ca`](https://github.com/TanStack/router/commit/7d3d3cac8c8d89a117a2c9eb879593e0b73c3fbe)]:\n    -   @tanstack/router-core@1.172.0\n",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "TanStack/router#470579493",
+    "library": "TanStack Router",
+    "repository": "TanStack/router",
+    "version": "@tanstack/eslint-plugin-router@1.163.0",
+    "publishedAt": "2026-12-05T18:57:30Z",
+    "url": "https://github.com/TanStack/router/releases/tag/%40tanstack/eslint-plugin-router%401.163.0",
+    "releaseNotes": "### Minor Changes\n\n-   [#9077](https://github.com/TanStack/router/pull/9077) [`430068e`](https://github.com/TanStack/router/commit/430068e494b44e5289d40523455f29e2fbd9bd6f) - Add the React-only TanStack Router ESLint rule (`no-unselected-router-state`) and dedicated `flat/react-recommended` and `react-recommended` configs while keeping `flat/recommended` and `recommended` framework-agnostic. Also fix `create-route-property-order` crashing on non-identifier spread elements or dropping non-identifier and computed properties, and withhold autofix when reordering crosses a spread, computed key, or quoted checked property.\n\n-   [#9080](https://github.com/TanStack/router/pull/9080) [`6949138`](https://github.com/TanStack/router/commit/69491384cecd76047854a8c4d30299a5a45efd20) - Add the type-aware React TanStack Router ESLint rule (`prefer-structural-sharing`) and dedicated `flat/react-recommended-type-checked` and `react-recommended-type-checked` configs while keeping AST-only configs usable without type information.\n",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "TanStack/query#470284303",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "release-2026-12-05-1159",
+    "publishedAt": "2026-12-05T11:59:32Z",
+    "url": "https://github.com/TanStack/query/releases/tag/release-2026-12-05-1159",
+    "releaseNotes": "Release 2026-12-05 11:59\n\n## Changes\n\n### Fix\n\n- query-persist-client-core: use setTimeout instead of notifyManager.schedule (#12749) (d36ae98f2) by @schiller-manuel\n- query-core: skip observerOptionsUpdated on MutationObserver construction (#12743) (331f45a2d) by @schiller-manuel\n- query-devtools: coalesce query and mutation cache events per microtask so 'clear' and 'removeQueries' update the lists once (#12706) (72bd5125b) by @sukvvon\n- query-core/queriesObserver: notify listeners when a query with 'throwOnError' fails even if the combined result does not change (#12598) (bee5eb04c) by @sukvvon\n- query-devtools: wrap query cache clear in 'batch' to update the list once instead of once per removed query (#12699) (18b1aded3) by @sukvvon\n\n### Performance\n\n- Coalesce cache snapshot reads (#12757) (c7a77c623) by @TkDodo\n\n### Chore\n\n- *: replace the 'eslint-plugin-react-hooks' JS plugin with Oxlint's native 'react' rules in the react package oxlint configs (#12707) (e7916a9e2) by @sukvvon\n- oxlint.config: update 'oxlint' to v1.95.0 and replace 'vitest-js/valid-expect' with the native 'vitest/valid-expect' (#12693) (7e97304c0) by @sukvvon\n- knip: rename 'knip.ts' to 'knip.config.ts' to match the other root config files (#12694) (115fdefa1) by @sukvvon\n- angular: bump Angular to 22.3.0 for patched vite (#12688) (9784d86d3) by @DogPawHat\n\n\n## Packages\n\n- @tanstack/angular-query@5.108.5\n- @tanstack/angular-query-devtools@5.108.5\n- @tanstack/angular-query-persist-client@5.108.5\n- @tanstack/eslint-plugin-query@5.108.5\n- @tanstack/lit-query@0.2.45\n- @tanstack/preact-query@5.108.5\n- @tanstack/preact-query-devtools@5.108.5\n- @tanstack/preact-query-persist-client@5.108.5\n- @tanstack/query-async-storage-persister@5.108.5\n- @tanstack/query-broadcast-client-experimental@5.108.5\n- @tanstack/query-core@5.108.5\n- @tanstack/query-devtools@5.108.5\n- @tanstack/query-persist-client-core@5.108.5\n- @tanstack/query-sync-storage-persister@5.108.5\n- @tanstack/react-query@5.108.5\n- @tanstack/react-query-devtools@5.108.5\n- @tanstack/react-query-next-experimental@5.108.5\n- @tanstack/react-query-persist-client@5.108.5\n- @tanstack/solid-query@5.108.5\n- @tanstack/solid-query-devtools@5.108.5\n- @tanstack/solid-query-persist-client@5.108.5\n- @tanstack/svelte-query@6.4.8\n- @tanstack/svelte-query-devtools@6.4.8\n- @tanstack/svelte-query-persist-client@6.4.8\n- @tanstack/vue-query@5.108.5\n- @tanstack/vue-query-devtools@6.4.8\n",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "TanStack/query#470284049",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/react-query-persist-client@5.108.5",
+    "publishedAt": "2026-12-05T11:59:10Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/react-query-persist-client%405.108.5",
+    "releaseNotes": "### Patch Changes\n\n- Updated dependencies [[`c7a77c6`](https://github.com/TanStack/query/commit/c7a77c62393d1287326cf2302443094d02805453), [`d36ae98`](https://github.com/TanStack/query/commit/d36ae98f2081f38540f7dcb2e8782ae4bcee5623)]:\n  - @tanstack/react-query@5.108.5\n  - @tanstack/query-persist-client-core@5.108.5",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "TanStack/query#470284017",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/react-query-next-experimental@5.108.5",
+    "publishedAt": "2026-12-05T11:59:07Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/react-query-next-experimental%405.108.5",
+    "releaseNotes": "### Patch Changes\n\n- Updated dependencies [[`c7a77c6`](https://github.com/TanStack/query/commit/c7a77c62393d1287326cf2302443094d02805453)]:\n  - @tanstack/react-query@5.108.5",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "TanStack/query#470283976",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/react-query-devtools@5.108.5",
+    "publishedAt": "2026-12-05T11:59:04Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/react-query-devtools%405.108.5",
+    "releaseNotes": "### Patch Changes\n\n- Updated dependencies [[`18b1ade`](https://github.com/TanStack/query/commit/18b1aded329058c074cda6b1c1a08aba73fdc914), [`c7a77c6`](https://github.com/TanStack/query/commit/c7a77c62393d1287326cf2302443094d02805453), [`72bd512`](https://github.com/TanStack/query/commit/72bd5125b12707d4d1061ec06c66fb4576f2e08e)]:\n  - @tanstack/query-devtools@5.108.5\n  - @tanstack/react-query@5.108.5",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "TanStack/query#470283942",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/query-sync-storage-persister@5.108.5",
+    "publishedAt": "2026-12-05T11:59:01Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/query-sync-storage-persister%405.108.5",
+    "releaseNotes": "### Patch Changes\n\n- Updated dependencies [[`c7a77c6`](https://github.com/TanStack/query/commit/c7a77c62393d1287326cf2302443094d02805453), [`331f45a`](https://github.com/TanStack/query/commit/331f45a2dedc8d9ba3661e86bacf86cf518facee), [`bee5eb0`](https://github.com/TanStack/query/commit/bee5eb04c355f623b8b66986cf4eace737567249), [`d36ae98`](https://github.com/TanStack/query/commit/d36ae98f2081f38540f7dcb2e8782ae4bcee5623)]:\n  - @tanstack/query-core@5.108.5\n  - @tanstack/query-persist-client-core@5.108.5",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "TanStack/query#470283873",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/query-async-storage-persister@5.108.5",
+    "publishedAt": "2026-12-05T11:58:58Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/query-async-storage-persister%405.108.5",
+    "releaseNotes": "### Patch Changes\n\n- Updated dependencies [[`c7a77c6`](https://github.com/TanStack/query/commit/c7a77c62393d1287326cf2302443094d02805453), [`331f45a`](https://github.com/TanStack/query/commit/331f45a2dedc8d9ba3661e86bacf86cf518facee), [`bee5eb0`](https://github.com/TanStack/query/commit/bee5eb04c355f623b8b66986cf4eace737567249), [`d36ae98`](https://github.com/TanStack/query/commit/d36ae98f2081f38540f7dcb2e8782ae4bcee5623)]:\n  - @tanstack/query-core@5.108.5\n  - @tanstack/query-persist-client-core@5.108.5",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "TanStack/query#470283856",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/preact-query-persist-client@5.108.5",
+    "publishedAt": "2026-12-05T11:58:55Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/preact-query-persist-client%405.108.5",
+    "releaseNotes": "### Patch Changes\n\n- Updated dependencies [[`c7a77c6`](https://github.com/TanStack/query/commit/c7a77c62393d1287326cf2302443094d02805453), [`d36ae98`](https://github.com/TanStack/query/commit/d36ae98f2081f38540f7dcb2e8782ae4bcee5623)]:\n  - @tanstack/preact-query@5.108.5\n  - @tanstack/query-persist-client-core@5.108.5",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "TanStack/query#470283828",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/preact-query-devtools@5.108.5",
+    "publishedAt": "2026-12-05T11:58:52Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/preact-query-devtools%405.108.5",
+    "releaseNotes": "### Patch Changes\n\n- Updated dependencies [[`18b1ade`](https://github.com/TanStack/query/commit/18b1aded329058c074cda6b1c1a08aba73fdc914), [`c7a77c6`](https://github.com/TanStack/query/commit/c7a77c62393d1287326cf2302443094d02805453), [`72bd512`](https://github.com/TanStack/query/commit/72bd5125b12707d4d1061ec06c66fb4576f2e08e)]:\n  - @tanstack/query-devtools@5.108.5\n  - @tanstack/preact-query@5.108.5",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "TanStack/query#470283613",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/react-query@5.108.5",
+    "publishedAt": "2026-12-05T11:58:34Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/react-query%405.108.5",
+    "releaseNotes": "### Patch Changes\n\n- [#12757](https://github.com/TanStack/query/pull/12757) [`c7a77c6`](https://github.com/TanStack/query/commit/c7a77c62393d1287326cf2302443094d02805453) - Coalesce cache notifications for fetching counts and mutation state so each React or Preact subscription reads the latest snapshot once per burst.\n- Updated dependencies [[`c7a77c6`](https://github.com/TanStack/query/commit/c7a77c62393d1287326cf2302443094d02805453), [`331f45a`](https://github.com/TanStack/query/commit/331f45a2dedc8d9ba3661e86bacf86cf518facee), [`bee5eb0`](https://github.com/TanStack/query/commit/bee5eb04c355f623b8b66986cf4eace737567249)]:\n  - @tanstack/query-core@5.108.5",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "TanStack/query#470283585",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/query-persist-client-core@5.108.5",
+    "publishedAt": "2026-12-05T11:58:31Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/query-persist-client-core%405.108.5",
+    "releaseNotes": "### Patch Changes\n\n- [#12749](https://github.com/TanStack/query/pull/12749) [`d36ae98`](https://github.com/TanStack/query/commit/d36ae98f2081f38540f7dcb2e8782ae4bcee5623) - Use `setTimeout(..., 0)` instead of `notifyManager.schedule` in `experimental_createQueryPersister` so restored and fetched query state is applied before persisting or running post-restore callbacks, even when a microtask scheduler is configured.\n- Updated dependencies [[`c7a77c6`](https://github.com/TanStack/query/commit/c7a77c62393d1287326cf2302443094d02805453), [`331f45a`](https://github.com/TanStack/query/commit/331f45a2dedc8d9ba3661e86bacf86cf518facee), [`bee5eb0`](https://github.com/TanStack/query/commit/bee5eb04c355f623b8b66986cf4eace737567249)]:\n  - @tanstack/query-core@5.108.5",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "TanStack/query#470283555",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/query-devtools@5.108.5",
+    "publishedAt": "2026-12-05T11:58:28Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/query-devtools%405.108.5",
+    "releaseNotes": "### Patch Changes\n\n- [#12699](https://github.com/TanStack/query/pull/12699) [`18b1ade`](https://github.com/TanStack/query/commit/18b1aded329058c074cda6b1c1a08aba73fdc914) - fix(query-devtools): wrap query cache clear in 'batch' to update the list once instead of once per removed query\n\n- [#12706](https://github.com/TanStack/query/pull/12706) [`72bd512`](https://github.com/TanStack/query/commit/72bd5125b12707d4d1061ec06c66fb4576f2e08e) - fix(query-devtools): coalesce query and mutation cache events per microtask so 'clear' and 'removeQueries' update the lists once\n- Updated dependencies [[`c7a77c6`](https://github.com/TanStack/query/commit/c7a77c62393d1287326cf2302443094d02805453), [`331f45a`](https://github.com/TanStack/query/commit/331f45a2dedc8d9ba3661e86bacf86cf518facee), [`bee5eb0`](https://github.com/TanStack/query/commit/bee5eb04c355f623b8b66986cf4eace737567249)]:\n  - @tanstack/query-core@5.108.5",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "TanStack/query#470283521",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/query-broadcast-client-experimental@5.108.5",
+    "publishedAt": "2026-12-05T11:58:25Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/query-broadcast-client-experimental%405.108.5",
+    "releaseNotes": "### Patch Changes\n\n- Updated dependencies [[`c7a77c6`](https://github.com/TanStack/query/commit/c7a77c62393d1287326cf2302443094d02805453), [`331f45a`](https://github.com/TanStack/query/commit/331f45a2dedc8d9ba3661e86bacf86cf518facee), [`bee5eb0`](https://github.com/TanStack/query/commit/bee5eb04c355f623b8b66986cf4eace737567249)]:\n  - @tanstack/query-core@5.108.5",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "TanStack/query#470283498",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/preact-query@5.108.5",
+    "publishedAt": "2026-12-05T11:58:22Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/preact-query%405.108.5",
+    "releaseNotes": "### Patch Changes\n\n- [#12757](https://github.com/TanStack/query/pull/12757) [`c7a77c6`](https://github.com/TanStack/query/commit/c7a77c62393d1287326cf2302443094d02805453) - Coalesce cache notifications for fetching counts and mutation state so each React or Preact subscription reads the latest snapshot once per burst.\n- Updated dependencies [[`c7a77c6`](https://github.com/TanStack/query/commit/c7a77c62393d1287326cf2302443094d02805453), [`331f45a`](https://github.com/TanStack/query/commit/331f45a2dedc8d9ba3661e86bacf86cf518facee), [`bee5eb0`](https://github.com/TanStack/query/commit/bee5eb04c355f623b8b66986cf4eace737567249)]:\n  - @tanstack/query-core@5.108.5",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "TanStack/query#470283465",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/lit-query@0.2.45",
+    "publishedAt": "2026-12-05T11:58:19Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/lit-query%400.2.45",
+    "releaseNotes": "### Patch Changes\n\n- Updated dependencies [[`c7a77c6`](https://github.com/TanStack/query/commit/c7a77c62393d1287326cf2302443094d02805453), [`331f45a`](https://github.com/TanStack/query/commit/331f45a2dedc8d9ba3661e86bacf86cf518facee), [`bee5eb0`](https://github.com/TanStack/query/commit/bee5eb04c355f623b8b66986cf4eace737567249)]:\n  - @tanstack/query-core@5.108.5",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "TanStack/query#470283391",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/query-core@5.108.5",
+    "publishedAt": "2026-12-05T11:58:13Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/query-core%405.108.5",
+    "releaseNotes": "### Patch Changes\n\n- [#12757](https://github.com/TanStack/query/pull/12757) [`c7a77c6`](https://github.com/TanStack/query/commit/c7a77c62393d1287326cf2302443094d02805453) - Coalesce cache notifications for fetching counts and mutation state so each React or Preact subscription reads the latest snapshot once per burst.\n\n- [#12743](https://github.com/TanStack/query/pull/12743) [`331f45a`](https://github.com/TanStack/query/commit/331f45a2dedc8d9ba3661e86bacf86cf518facee) - `MutationObserver` no longer emits `observerOptionsUpdated` during construction.\n\n- [#12598](https://github.com/TanStack/query/pull/12598) [`bee5eb0`](https://github.com/TanStack/query/commit/bee5eb04c355f623b8b66986cf4eace737567249) - fix(query-core/queriesObserver): notify listeners when a query with 'throwOnError' fails even if the combined result does not change",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "TanStack/query#470283363",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/eslint-plugin-query@5.108.5",
+    "publishedAt": "2026-12-05T11:58:10Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/eslint-plugin-query%405.108.5",
+    "releaseNotes": "No changes in this release.",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
     "id": "mswjs/msw#469910736",
     "library": "MSW",
     "repository": "mswjs/msw",
