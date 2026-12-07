@@ -1,5 +1,417 @@
 [
   {
+    "id": "TanStack/query#471090823",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "release-2026-12-06-1028",
+    "publishedAt": "2026-12-06T10:28:10Z",
+    "url": "https://github.com/TanStack/query/releases/tag/release-2026-12-06-1028",
+    "releaseNotes": "Release 2026-12-06 10:28\n\n## Changes\n\n### Fix\n\n- query-core: accept object literals for nullable query data (#12778) (196186315) by @TkDodo\n\n### Chore\n\n- oxlint.config: restore 'jsdoc-js/no-defaults' since native rule skips '@default' values (#12775) (bdfe48452) by @sukvvon\n- oxlint.config: switch remaining padding and 15 jsdoc rules to native in 'oxlint' v1.96.0 (#12774) (e515fb8e1) by @sukvvon\n- oxlint.config: use native beforeEach padding for Vitest tests (#12753) (47bd4ff83) by @manudeli\n- oxlint: use native Vitest beforeEach padding rule (#12754) (081b78a23) by @manudeli\n- measure the typical React Query bundle size (#12768) (2b7c9a586) by @TkDodo\n\n\n## Packages\n\n- @tanstack/angular-query@5.108.6\n- @tanstack/angular-query-devtools@5.108.6\n- @tanstack/angular-query-persist-client@5.108.6\n- @tanstack/eslint-plugin-query@5.108.6\n- @tanstack/lit-query@0.2.46\n- @tanstack/preact-query@5.108.6\n- @tanstack/preact-query-devtools@5.108.6\n- @tanstack/preact-query-persist-client@5.108.6\n- @tanstack/query-async-storage-persister@5.108.6\n- @tanstack/query-broadcast-client-experimental@5.108.6\n- @tanstack/query-core@5.108.6\n- @tanstack/query-devtools@5.108.6\n- @tanstack/query-persist-client-core@5.108.6\n- @tanstack/query-sync-storage-persister@5.108.6\n- @tanstack/react-query@5.108.6\n- @tanstack/react-query-devtools@5.108.6\n- @tanstack/react-query-next-experimental@5.108.6\n- @tanstack/react-query-persist-client@5.108.6\n- @tanstack/solid-query@5.108.6\n- @tanstack/solid-query-devtools@5.108.6\n- @tanstack/solid-query-persist-client@5.108.6\n- @tanstack/svelte-query@6.4.9\n- @tanstack/svelte-query-devtools@6.4.9\n- @tanstack/svelte-query-persist-client@6.4.9\n- @tanstack/vue-query@5.108.6\n- @tanstack/vue-query-devtools@6.4.9\n",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "このリリースによる影響はなく、移行手順は不要です。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "12778",
+        "category": "bugfix",
+        "title": "query-core: Nullableなクエリデータに対するオブジェクトリテラルの許容",
+        "summary": "query-coreにおいて、Nullableなクエリデータにオブジェクトリテラルを受け入れられるように修復されました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "12768",
+        "category": "other",
+        "title": "React Queryの標準的なバンドルサイズの計測",
+        "summary": "React Queryの典型的なバンドルサイズを計測する仕組みが追加されました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "12775",
+        "category": "other",
+        "title": "oxlint: JSDocルールの復元",
+        "summary": "ネイティブルールが@default値をスキップするため、'jsdoc-js/no-defaults'ルールを復元しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "12774",
+        "category": "other",
+        "title": "oxlint: ネイティブルールへの移行",
+        "summary": "oxlint v1.96.0において、残りのパディングルールおよび15のJSDocルールをネイティブ処理へ切り替えました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "12753",
+        "category": "other",
+        "title": "oxlint: VitestのbeforeEachパディング設定",
+        "summary": "Vitestテスト用のネイティブbeforeEachパディングルールを使用するように設定を修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "12754",
+        "category": "other",
+        "title": "oxlint: Vitest beforeEachパディングルールの適用",
+        "summary": "VitestのbeforeEachパディングルールにおいてネイティブルールを使用するように更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/query#471090597",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/react-query-persist-client@5.108.6",
+    "publishedAt": "2026-12-06T10:27:50Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/react-query-persist-client%405.108.6",
+    "releaseNotes": "### Patch Changes\n\n- Updated dependencies []:\n  - @tanstack/query-persist-client-core@5.108.6\n  - @tanstack/react-query@5.108.6",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "移行作業は不要です。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "deps-update-5-108-6",
+        "category": "other",
+        "title": "依存関係の更新",
+        "summary": "@tanstack/query-persist-client-core および @tanstack/react-query をバージョン 5.108.6 に更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/query#471090563",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/react-query-next-experimental@5.108.6",
+    "publishedAt": "2026-12-06T10:27:47Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/react-query-next-experimental%405.108.6",
+    "releaseNotes": "### Patch Changes\n\n- Updated dependencies []:\n  - @tanstack/react-query@5.108.6",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "移行作業は不要です。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "dep-update-react-query-5-108-6",
+        "category": "other",
+        "title": "@tanstack/react-query の依存関係更新",
+        "summary": "@tanstack/react-query への依存関係が 5.108.6 に更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/query#471090522",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/react-query-devtools@5.108.6",
+    "publishedAt": "2026-12-06T10:27:44Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/react-query-devtools%405.108.6",
+    "releaseNotes": "### Patch Changes\n\n- Updated dependencies []:\n  - @tanstack/query-devtools@5.108.6\n  - @tanstack/react-query@5.108.6",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "dep-update-5-108-6",
+        "category": "other",
+        "title": "依存関係の更新",
+        "summary": "@tanstack/query-devtools および @tanstack/react-query を 5.108.6 に更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/query#471090471",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/query-sync-storage-persister@5.108.6",
+    "publishedAt": "2026-12-06T10:27:41Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/query-sync-storage-persister%405.108.6",
+    "releaseNotes": "### Patch Changes\n\n- Updated dependencies [[`1961863`](https://github.com/TanStack/query/commit/196186315e6df976e4e4b532b9598372faab8f09)]:\n  - @tanstack/query-core@5.108.6\n  - @tanstack/query-persist-client-core@5.108.6",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "移行作業は必要ありません。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "deps-update-5-108-6",
+        "category": "other",
+        "title": "依存関係の更新",
+        "summary": "@tanstack/query-core および @tanstack/query-persist-client-core が 5.108.6 に更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/query#471090427",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/query-async-storage-persister@5.108.6",
+    "publishedAt": "2026-12-06T10:27:38Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/query-async-storage-persister%405.108.6",
+    "releaseNotes": "### Patch Changes\n\n- Updated dependencies [[`1961863`](https://github.com/TanStack/query/commit/196186315e6df976e4e4b532b9598372faab8f09)]:\n  - @tanstack/query-core@5.108.6\n  - @tanstack/query-persist-client-core@5.108.6",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "dep-update-5-108-6",
+        "category": "other",
+        "title": "依存関係の更新",
+        "summary": "@tanstack/query-core および @tanstack/query-persist-client-core をバージョン 5.108.6 に更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/query#471090394",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/preact-query-persist-client@5.108.6",
+    "publishedAt": "2026-12-06T10:27:35Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/preact-query-persist-client%405.108.6",
+    "releaseNotes": "### Patch Changes\n\n- Updated dependencies []:\n  - @tanstack/preact-query@5.108.6\n  - @tanstack/query-persist-client-core@5.108.6",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "dep-update-5-108-6",
+        "category": "other",
+        "title": "依存関係の更新",
+        "summary": "@tanstack/preact-query および @tanstack/query-persist-client-core を 5.108.6 に更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/query#471090360",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/preact-query-devtools@5.108.6",
+    "publishedAt": "2026-12-06T10:27:32Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/preact-query-devtools%405.108.6",
+    "releaseNotes": "### Patch Changes\n\n- Updated dependencies []:\n  - @tanstack/preact-query@5.108.6\n  - @tanstack/query-devtools@5.108.6",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "移行手順は不要です。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "dep-update-5-108-6",
+        "category": "other",
+        "title": "依存関係の更新",
+        "summary": "@tanstack/preact-query および @tanstack/query-devtools をバージョン 5.108.6 に更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/query#471090161",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/react-query@5.108.6",
+    "publishedAt": "2026-12-06T10:27:14Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/react-query%405.108.6",
+    "releaseNotes": "### Patch Changes\n\n- Updated dependencies [[`1961863`](https://github.com/TanStack/query/commit/196186315e6df976e4e4b532b9598372faab8f09)]:\n  - @tanstack/query-core@5.108.6",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "このリリースによる移行作業は不要です。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "react-query-5-108-6-dep-update",
+        "category": "other",
+        "title": "依存関係の更新",
+        "summary": "@tanstack/query-core が 5.108.6 に更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/query#471090117",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/query-persist-client-core@5.108.6",
+    "publishedAt": "2026-12-06T10:27:11Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/query-persist-client-core%405.108.6",
+    "releaseNotes": "### Patch Changes\n\n- Updated dependencies [[`1961863`](https://github.com/TanStack/query/commit/196186315e6df976e4e4b532b9598372faab8f09)]:\n  - @tanstack/query-core@5.108.6",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "dep-update-query-core-5-108-6",
+        "category": "other",
+        "title": "依存関係の更新",
+        "summary": "@tanstack/query-core をバージョン 5.108.6 に更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/query#471090092",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/query-devtools@5.108.6",
+    "publishedAt": "2026-12-06T10:27:08Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/query-devtools%405.108.6",
+    "releaseNotes": "### Patch Changes\n\n- Updated dependencies [[`1961863`](https://github.com/TanStack/query/commit/196186315e6df976e4e4b532b9598372faab8f09)]:\n  - @tanstack/query-core@5.108.6",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "TanStack/query#471090054",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/query-broadcast-client-experimental@5.108.6",
+    "publishedAt": "2026-12-06T10:27:05Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/query-broadcast-client-experimental%405.108.6",
+    "releaseNotes": "### Patch Changes\n\n- Updated dependencies [[`1961863`](https://github.com/TanStack/query/commit/196186315e6df976e4e4b532b9598372faab8f09)]:\n  - @tanstack/query-core@5.108.6",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "TanStack/query#471090018",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/preact-query@5.108.6",
+    "publishedAt": "2026-12-06T10:27:02Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/preact-query%405.108.6",
+    "releaseNotes": "### Patch Changes\n\n- Updated dependencies [[`1961863`](https://github.com/TanStack/query/commit/196186315e6df976e4e4b532b9598372faab8f09)]:\n  - @tanstack/query-core@5.108.6",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "TanStack/query#471089984",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/lit-query@0.2.46",
+    "publishedAt": "2026-12-06T10:26:59Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/lit-query%400.2.46",
+    "releaseNotes": "### Patch Changes\n\n- Updated dependencies [[`1961863`](https://github.com/TanStack/query/commit/196186315e6df976e4e4b532b9598372faab8f09)]:\n  - @tanstack/query-core@5.108.6",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "TanStack/query#471089911",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/query-core@5.108.6",
+    "publishedAt": "2026-12-06T10:26:53Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/query-core%405.108.6",
+    "releaseNotes": "### Patch Changes\n\n- [#12778](https://github.com/TanStack/query/pull/12778) [`1961863`](https://github.com/TanStack/query/commit/196186315e6df976e4e4b532b9598372faab8f09) - Fix a TypeScript error when passing an object literal to `setQueryData` for a query whose data type includes `null`.",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "TanStack/query#471089874",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/eslint-plugin-query@5.108.6",
+    "publishedAt": "2026-12-06T10:26:50Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/eslint-plugin-query%405.108.6",
+    "releaseNotes": "No changes in this release.",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
     "id": "react-hook-form/react-hook-form#470742874",
     "library": "React Hook Form",
     "repository": "react-hook-form/react-hook-form",
