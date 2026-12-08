@@ -1,5 +1,59 @@
 [
   {
+    "id": "mswjs/msw#473101551",
+    "library": "MSW",
+    "repository": "mswjs/msw",
+    "version": "v3.0.10",
+    "publishedAt": "2026-12-08T01:13:21Z",
+    "url": "https://github.com/mswjs/msw/releases/tag/v3.0.10",
+    "releaseNotes": "## v3.0.10 (2026-12-08)\n\n### Bug Fixes\n\n- **worker:** improve navigation and `_blank` links handling (#2847) (85be60753488365450920b0e780e707b6e3a6734) @kettanaito",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "bugfix-worker-navigation-blank-links-2847",
+        "category": "bugfix",
+        "title": "Workerにおけるナビゲーションおよび_blankリンク処理の改善",
+        "summary": "Worker環境におけるナビゲーション処理およびtarget=\"_blank\"が指定されたリンクのハンドリングが改善されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "petyosi/react-virtuoso#472313441",
+    "library": "React Virtuoso",
+    "repository": "petyosi/react-virtuoso",
+    "version": "@virtuoso.dev/data-table@0.6.6",
+    "publishedAt": "2026-12-07T13:08:17Z",
+    "url": "https://github.com/petyosi/react-virtuoso/releases/tag/%40virtuoso.dev/data-table%400.6.6",
+    "releaseNotes": "### Patch Changes\n\n- [#1596](https://github.com/petyosi/react-virtuoso/pull/1596) [`364d573`](https://github.com/petyosi/react-virtuoso/commit/364d573d781c0226872b1f3ff975ac0555e85336) Thanks [@petyosi](https://github.com/petyosi)! - Store the measured height of a row that first renders at the estimated height of the unmeasured rows. Before, the table skipped that measurement, and a later measurement of the row above could move an older, smaller height onto the row. The next row then overlapped it until the data changed.",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "移行作業は不要です。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "1596",
+        "category": "bugfix",
+        "title": "推定高さで初回描画された行の計測高さの保存処理を修正",
+        "summary": "未計測行の推定高さで最初に描画された行の計測された高さを適切に保存するよう修正しました。以前は計測がスキップされることがあり、次の行と重なって表示される不具合が発生していました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
     "id": "TanStack/query#471090823",
     "library": "TanStack Query",
     "repository": "TanStack/query",
@@ -321,10 +375,20 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "移行作業は必要ありません。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "update-dep-query-core-5-108-6",
+        "category": "other",
+        "title": "依存関係の更新 (@tanstack/query-core)",
+        "summary": "@tanstack/query-core がバージョン 5.108.6 に更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/query#471090054",
@@ -338,10 +402,20 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "このリリースには移行作業は必要ありません。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "dep-update-query-core-5-108-6",
+        "category": "other",
+        "title": "@tanstack/query-core の依存関係更新",
+        "summary": "依存パッケージである @tanstack/query-core がバージョン 5.108.6 に更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/query#471090018",
@@ -355,10 +429,20 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "この変更に伴う移行作業はありません。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "196186315e6df976e4e4b532b9598372faab8f09",
+        "category": "other",
+        "title": "依存関係の更新",
+        "summary": "@tanstack/query-coreがバージョン5.108.6に更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/query#471089984",
@@ -372,10 +456,20 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "この更新に伴う移行作業は不要です。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "dep-update-query-core-5.108.6",
+        "category": "other",
+        "title": "@tanstack/query-coreの依存関係更新",
+        "summary": "依存パッケージ @tanstack/query-core がバージョン 5.108.6 に更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/query#471089911",
@@ -392,7 +486,17 @@
       "summary": "",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "12778",
+        "category": "bugfix",
+        "title": "setQueryDataにおけるTypeScript型の不具合修正",
+        "summary": "データ型にnullが含まれるクエリに対し、setQueryDataにオブジェクトリテラルを渡した際に発生するTypeScript型エラーを修正しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/query#471089874",
@@ -406,10 +510,11 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "このリリースには変更が含まれていないため、移行作業は不要です。",
       "steps": []
     },
-    "changes": []
+    "changes": [],
+    "aiAnalyzed": true
   },
   {
     "id": "react-hook-form/react-hook-form#470742874",
@@ -770,13 +875,39 @@
     "url": "https://github.com/TanStack/router/releases/tag/%40tanstack/react-router%401.171.0",
     "releaseNotes": "### Minor Changes\n\n-   [#9081](https://github.com/TanStack/router/pull/9081) [`53169f5`](https://github.com/TanStack/router/commit/53169f5942f6b8d4461a95dd34d0f4a73851d078) - Add the typed `structuralSharing` option and `ValidateSelected` support to `useRouteContext` (including `Route.useRouteContext`, `RootRoute.useRouteContext`, `RouteApi.useRouteContext`, and `LazyRoute.useRouteContext`) in `@tanstack/react-router`, matching `useMatch`, `useSearch`, `useParams`, `useLoaderData`, and `useLoaderDeps`.\n\n    Also re-export the `ResolveUseRouteContext` helper type from `@tanstack/router-core`.\n\n    Note for apps with `defaultStructuralSharing: true`: TypeScript now validates `useRouteContext` `select` return types with `ValidateSelected`, matching the other React hooks. Call sites whose `select` returns a function or an object with methods (such as `QueryClient` or an auth client) must pass `structuralSharing: false` to opt out (previously `structuralSharing` was not accepted on `useRouteContext`).\n\n### Patch Changes\n\n-   [#9011](https://github.com/TanStack/router/pull/9011) [`75f1d84`](https://github.com/TanStack/router/commit/75f1d84f17c92f275cc7c16e9a4c004e1229edc6) - Fix `export 'use' was not found in 'react'` errors in React 18 production builds with Rspack and webpack.\n\n-   [#9031](https://github.com/TanStack/router/pull/9031) [`7d3d3ca`](https://github.com/TanStack/router/commit/7d3d3cac8c8d89a117a2c9eb879593e0b73c3fbe) - Remove the `preloadIntentProximity` link option and the `defaultPreloadIntentProximity` router option, which were never implemented.\n\n-   Updated dependencies \\[[`53169f5`](https://github.com/TanStack/router/commit/53169f5942f6b8d4461a95dd34d0f4a73851d078), [`7d3d3ca`](https://github.com/TanStack/router/commit/7d3d3cac8c8d89a117a2c9eb879593e0b73c3fbe)]:\n    -   @tanstack/router-core@1.172.0\n",
     "breaking": false,
-    "impact": "low",
+    "impact": "medium",
     "migration": {
       "required": false,
       "summary": "",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "9081",
+        "category": "feature",
+        "title": "useRouteContext への structuralSharing オプションと ValidateSelected サポートの追加",
+        "summary": "useRouteContext および関連フックに型付き structuralSharing オプションと ValidateSelected サポートを追加しました。また、@tanstack/router-core から ResolveUseRouteContext ヘルパー型を再エクスポートします。",
+        "impact": "medium",
+        "breaking": false
+      },
+      {
+        "id": "9011",
+        "category": "bugfix",
+        "title": "React 18 プロダクションビルドでの export 'use' エラーの修正",
+        "summary": "Rspack および webpack を使用した React 18 プロダクションビルドで発生していた export 'use' was not found in 'react' エラーを修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "9031",
+        "category": "other",
+        "title": "未実装の preloadIntentProximity オプションの削除",
+        "summary": "これまで実装されていなかった preloadIntentProximity リンクオプションおよび defaultPreloadIntentProximity ルーターオプションを削除しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/router#470579948",
@@ -790,10 +921,28 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "特別移行作業は不要です。ディープインポートを行っている場合のみインポートパスの変更が必要です。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "9030",
+        "category": "other",
+        "title": "型定義ファイルの出力パス変更",
+        "summary": "型定義ファイルが dist/esm/src ではなく dist/esm に出力されるようになりました。通常の exports 経由のインポートに影響はありませんが、dist/esm/src/* からのディープインポートを行っている場合に影響します。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "dep-update-0170",
+        "category": "other",
+        "title": "内部依存関係の更新",
+        "summary": "@tanstack/react-router や @tanstack/router-core などの関連パッケージの依存関係が更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/router#470579918",
