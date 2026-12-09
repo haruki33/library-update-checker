@@ -1,5 +1,394 @@
 [
   {
+    "id": "TanStack/query#473433369",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "release-2026-12-08-0832",
+    "publishedAt": "2026-12-08T08:32:29Z",
+    "url": "https://github.com/TanStack/query/releases/tag/release-2026-12-08-0832",
+    "releaseNotes": "Release 2026-12-08 08:32\n\n## Changes\n\n### Fix\n\n- query-core: schedule snapshot notifications with notifyManager (v5 backport of #12782) (#12787) (ff9d9f96d) by @schiller-manuel\n\n\n## Packages\n\n- @tanstack/angular-query@5.108.7\n- @tanstack/angular-query-devtools@5.108.7\n- @tanstack/angular-query-persist-client@5.108.7\n- @tanstack/eslint-plugin-query@5.108.7\n- @tanstack/lit-query@0.2.47\n- @tanstack/preact-query@5.108.7\n- @tanstack/preact-query-devtools@5.108.7\n- @tanstack/preact-query-persist-client@5.108.7\n- @tanstack/query-async-storage-persister@5.108.7\n- @tanstack/query-broadcast-client-experimental@5.108.7\n- @tanstack/query-core@5.108.7\n- @tanstack/query-devtools@5.108.7\n- @tanstack/query-persist-client-core@5.108.7\n- @tanstack/query-sync-storage-persister@5.108.7\n- @tanstack/react-query@5.108.7\n- @tanstack/react-query-devtools@5.108.7\n- @tanstack/react-query-next-experimental@5.108.7\n- @tanstack/react-query-persist-client@5.108.7\n- @tanstack/solid-query@5.108.7\n- @tanstack/solid-query-devtools@5.108.7\n- @tanstack/solid-query-persist-client@5.108.7\n- @tanstack/svelte-query@6.4.10\n- @tanstack/svelte-query-devtools@6.4.10\n- @tanstack/svelte-query-persist-client@6.4.10\n- @tanstack/vue-query@5.108.7\n- @tanstack/vue-query-devtools@6.4.10\n",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "このリリースには破壊的変更が含まれていないため、移行手順はありません。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "query-core-snapshot-notifications-12787",
+        "category": "bugfix",
+        "title": "query-core: notifyManagerによるスナップショット通知のスケジューリング",
+        "summary": "query-coreにおいて、スナップショット通知がnotifyManagerを通じてスケジューリングされるよう修正されました（#12782のv5向けバックポート）。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/query#473433040",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/react-query-persist-client@5.108.7",
+    "publishedAt": "2026-12-08T08:32:09Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/react-query-persist-client%405.108.7",
+    "releaseNotes": "### Patch Changes\n\n- Updated dependencies []:\n  - @tanstack/query-persist-client-core@5.108.7\n  - @tanstack/react-query@5.108.7",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "移行手続きは不要です。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "update-dependencies-5-108-7",
+        "category": "other",
+        "title": "依存パッケージの更新",
+        "summary": "@tanstack/query-persist-client-core および @tanstack/react-query をバージョン 5.108.7 に更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/query#473432985",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/react-query-next-experimental@5.108.7",
+    "publishedAt": "2026-12-08T08:32:06Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/react-query-next-experimental%405.108.7",
+    "releaseNotes": "### Patch Changes\n\n- Updated dependencies []:\n  - @tanstack/react-query@5.108.7",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "dep-update-react-query-5.108.7",
+        "category": "other",
+        "title": "@tanstack/react-query の依存関係更新",
+        "summary": "依存パッケージである @tanstack/react-query をバージョン 5.108.7 に更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/query#473432930",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/react-query-devtools@5.108.7",
+    "publishedAt": "2026-12-08T08:32:03Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/react-query-devtools%405.108.7",
+    "releaseNotes": "### Patch Changes\n\n- Updated dependencies []:\n  - @tanstack/query-devtools@5.108.7\n  - @tanstack/react-query@5.108.7",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "移行手順はありません。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "patch-deps-5-108-7",
+        "category": "other",
+        "title": "依存関係の更新",
+        "summary": "@tanstack/query-devtools および @tanstack/react-query をバージョン 5.108.7 に更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/query#473432875",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/query-sync-storage-persister@5.108.7",
+    "publishedAt": "2026-12-08T08:32:00Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/query-sync-storage-persister%405.108.7",
+    "releaseNotes": "### Patch Changes\n\n- Updated dependencies [[`ff9d9f9`](https://github.com/TanStack/query/commit/ff9d9f96dd6b5ea2605d26b087a55d602823f003)]:\n  - @tanstack/query-core@5.108.7\n  - @tanstack/query-persist-client-core@5.108.7",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "ff9d9f9-update-dependencies",
+        "category": "other",
+        "title": "依存ライブラリの更新",
+        "summary": "@tanstack/query-core および @tanstack/query-persist-client-core がバージョン 5.108.7 に更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/query#473432833",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/query-async-storage-persister@5.108.7",
+    "publishedAt": "2026-12-08T08:31:57Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/query-async-storage-persister%405.108.7",
+    "releaseNotes": "### Patch Changes\n\n- Updated dependencies [[`ff9d9f9`](https://github.com/TanStack/query/commit/ff9d9f96dd6b5ea2605d26b087a55d602823f003)]:\n  - @tanstack/query-core@5.108.7\n  - @tanstack/query-persist-client-core@5.108.7",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "移行作業は不要です。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "dep-update-5-108-7",
+        "category": "other",
+        "title": "依存関係の更新",
+        "summary": "@tanstack/query-core および @tanstack/query-persist-client-core をバージョン 5.108.7 に更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/query#473432784",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/preact-query-persist-client@5.108.7",
+    "publishedAt": "2026-12-08T08:31:54Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/preact-query-persist-client%405.108.7",
+    "releaseNotes": "### Patch Changes\n\n- Updated dependencies []:\n  - @tanstack/preact-query@5.108.7\n  - @tanstack/query-persist-client-core@5.108.7",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "依存関係の更新のみであるため、特別な移行手順は不要です。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "update-dependencies-5-108-7",
+        "category": "other",
+        "title": "依存パッケージの更新",
+        "summary": "@tanstack/preact-query および @tanstack/query-persist-client-core をバージョン 5.108.7 に更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/query#473432745",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/preact-query-devtools@5.108.7",
+    "publishedAt": "2026-12-08T08:31:51Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/preact-query-devtools%405.108.7",
+    "releaseNotes": "### Patch Changes\n\n- Updated dependencies []:\n  - @tanstack/preact-query@5.108.7\n  - @tanstack/query-devtools@5.108.7",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "移行作業は不要です。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "dep-update-5-108-7",
+        "category": "other",
+        "title": "依存関係の更新",
+        "summary": "@tanstack/preact-query および @tanstack/query-devtools をバージョン 5.108.7 に更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/query#473432454",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/react-query@5.108.7",
+    "publishedAt": "2026-12-08T08:31:33Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/react-query%405.108.7",
+    "releaseNotes": "### Patch Changes\n\n- Updated dependencies [[`ff9d9f9`](https://github.com/TanStack/query/commit/ff9d9f96dd6b5ea2605d26b087a55d602823f003)]:\n  - @tanstack/query-core@5.108.7",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "このリリースによる移行作業は不要です。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "ff9d9f96dd6b5ea2605d26b087a55d602823f003",
+        "category": "other",
+        "title": "依存パッケージの更新",
+        "summary": "@tanstack/query-core をバージョン 5.108.7 に更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/query#473432402",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/query-persist-client-core@5.108.7",
+    "publishedAt": "2026-12-08T08:31:30Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/query-persist-client-core%405.108.7",
+    "releaseNotes": "### Patch Changes\n\n- Updated dependencies [[`ff9d9f9`](https://github.com/TanStack/query/commit/ff9d9f96dd6b5ea2605d26b087a55d602823f003)]:\n  - @tanstack/query-core@5.108.7",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "dep-update-query-core-5-108-7",
+        "category": "other",
+        "title": "依存関係の更新 (@tanstack/query-core)",
+        "summary": "@tanstack/query-core がバージョン 5.108.7 に更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/query#473432355",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/query-devtools@5.108.7",
+    "publishedAt": "2026-12-08T08:31:27Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/query-devtools%405.108.7",
+    "releaseNotes": "### Patch Changes\n\n- Updated dependencies [[`ff9d9f9`](https://github.com/TanStack/query/commit/ff9d9f96dd6b5ea2605d26b087a55d602823f003)]:\n  - @tanstack/query-core@5.108.7",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "TanStack/query#473432292",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/query-broadcast-client-experimental@5.108.7",
+    "publishedAt": "2026-12-08T08:31:24Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/query-broadcast-client-experimental%405.108.7",
+    "releaseNotes": "### Patch Changes\n\n- Updated dependencies [[`ff9d9f9`](https://github.com/TanStack/query/commit/ff9d9f96dd6b5ea2605d26b087a55d602823f003)]:\n  - @tanstack/query-core@5.108.7",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "TanStack/query#473432247",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/preact-query@5.108.7",
+    "publishedAt": "2026-12-08T08:31:21Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/preact-query%405.108.7",
+    "releaseNotes": "### Patch Changes\n\n- Updated dependencies [[`ff9d9f9`](https://github.com/TanStack/query/commit/ff9d9f96dd6b5ea2605d26b087a55d602823f003)]:\n  - @tanstack/query-core@5.108.7",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "TanStack/query#473432206",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/lit-query@0.2.47",
+    "publishedAt": "2026-12-08T08:31:18Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/lit-query%400.2.47",
+    "releaseNotes": "### Patch Changes\n\n- Updated dependencies [[`ff9d9f9`](https://github.com/TanStack/query/commit/ff9d9f96dd6b5ea2605d26b087a55d602823f003)]:\n  - @tanstack/query-core@5.108.7",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "TanStack/query#473432114",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/query-core@5.108.7",
+    "publishedAt": "2026-12-08T08:31:12Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/query-core%405.108.7",
+    "releaseNotes": "### Patch Changes\n\n- [#12787](https://github.com/TanStack/query/pull/12787) [`ff9d9f9`](https://github.com/TanStack/query/commit/ff9d9f96dd6b5ea2605d26b087a55d602823f003) - `useIsFetching`, `useIsMutating` and `useMutationState` schedule their coalesced notification with `notifyManager` again, so they follow `notifyManager.setScheduler` and re-render in the same batch as `useQuery` and `useMutation`. Since 5.108.5, they re-rendered in a microtask before the other hooks, so an optimistic item read with `useMutationState` could disappear one render before the query data that replaces it.",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "TanStack/query#473432053",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/eslint-plugin-query@5.108.7",
+    "publishedAt": "2026-12-08T08:31:09Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/eslint-plugin-query%405.108.7",
+    "releaseNotes": "No changes in this release.",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "vitejs/vite#473400771",
+    "library": "Vite",
+    "repository": "vitejs/vite",
+    "version": "v8.4.2",
+    "publishedAt": "2026-12-08T07:59:37Z",
+    "url": "https://github.com/vitejs/vite/releases/tag/v8.4.2",
+    "releaseNotes": "### Features\n\n* allow `@vitejs/devtools` 0.9 as peer deps ([#24289](https://github.com/vitejs/vite/issues/24289)) ([54307dd](https://github.com/vitejs/vite/commit/54307dd110ffbeb56efd1738ef6afef0184836f1))\n* **cli:** plugin name on cli startup errors ([#24309](https://github.com/vitejs/vite/issues/24309)) ([f728a5f](https://github.com/vitejs/vite/commit/f728a5f3d3b50f4bbd6392c61a6067d8b488b3a0))\n\n### Bug Fixes\n\n* **deps:** update all non-major dependencies ([#24335](https://github.com/vitejs/vite/issues/24335)) ([98c7103](https://github.com/vitejs/vite/commit/98c71031821fe664ba8de27f24c2277d0e689c4e))\n* **deps:** update rolldown-related dependencies ([#24341](https://github.com/vitejs/vite/issues/24341)) ([4d017ed](https://github.com/vitejs/vite/commit/4d017ed3ff294b07718a0450f6c29e9ef3110ca8))\n* **scanner:** scan imports in Svelte components with `#snippet` ([#24287](https://github.com/vitejs/vite/issues/24287)) ([c126c33](https://github.com/vitejs/vite/commit/c126c33a8bf9d7b7ad0adce2a37d8b434c6a76c3))\n\n### Performance Improvements\n\n* **build:** skip native transform sourcemaps when `build.sourcemap` is false ([#24337](https://github.com/vitejs/vite/issues/24337)) ([1aaf22b](https://github.com/vitejs/vite/commit/1aaf22b72eac22f9234dd83ecb907beaabe0ab41))\n\n### Miscellaneous Chores\n\n* **optimizer:** update outdated esbuild references in scan comments ([#24292](https://github.com/vitejs/vite/issues/24292)) ([ce120fb](https://github.com/vitejs/vite/commit/ce120fb5fb9b00155f9e1746d5a92905ef295d79))\n* update virtual modules convention link ([#24323](https://github.com/vitejs/vite/issues/24323)) ([8b76065](https://github.com/vitejs/vite/commit/8b7606553a7d612079e02cd84858e60263f3aa3f))\n\n### Code Refactoring\n\n* **scanner:** reset `scriptRE` lastIndex before matching HTML scripts ([#24304](https://github.com/vitejs/vite/issues/24304)) ([1bec96e](https://github.com/vitejs/vite/commit/1bec96efa7279f8730e8c210076f2b0db8a1d076))\n\n### Tests\n\n* **dev:** add test for ModuleInfo.meta ([#24342](https://github.com/vitejs/vite/issues/24342)) ([9faa0e9](https://github.com/vitejs/vite/commit/9faa0e913ebff23f38cd42e89251d4d2aceeebb8))\n* use for-loop consistently over `test.for` and `test.each` ([#24344](https://github.com/vitejs/vite/issues/24344)) ([2b88f0c](https://github.com/vitejs/vite/commit/2b88f0c5c82699e8d600a6b39d5cd8bebe49d2d8))\n",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
     "id": "mswjs/msw#473101551",
     "library": "MSW",
     "repository": "mswjs/msw",
