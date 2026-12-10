@@ -1,5 +1,50 @@
 [
   {
+    "id": "petyosi/react-virtuoso#476365826",
+    "library": "React Virtuoso",
+    "repository": "petyosi/react-virtuoso",
+    "version": "react-virtuoso@4.18.25",
+    "publishedAt": "2026-12-10T08:29:17Z",
+    "url": "https://github.com/petyosi/react-virtuoso/releases/tag/react-virtuoso%404.18.25",
+    "releaseNotes": "### Patch Changes\n\n- [#1600](https://github.com/petyosi/react-virtuoso/pull/1600) [`e3e025b`](https://github.com/petyosi/react-virtuoso/commit/e3e025b5920d02c8ca4686510fa024ac20528d7e) Thanks [@pt8o](https://github.com/pt8o)! - Fix a crash, `Cannot read properties of null (reading 'scrollBy')`, when items are prepended while a custom `Scroller` re-renders. A `Scroller` that passes its ref through an inline callback, for example to merge refs, has that ref detached during the re-render. The prepend compensation then ran before React attached the ref again. The compensation is now held and applied once the ref is set, before the browser paints, so the list neither crashes nor jumps.",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "1600",
+        "category": "bugfix",
+        "title": "カスタムScroller再レンダリング時のクラッシュ修正",
+        "summary": "カスタムScrollerの再レンダリング中に要素が先頭追加された際、ref解除のタイミングによって発生していた Cannot read properties of null (reading 'scrollBy') エラーと位置ズレの不具合を修正しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "remix-run/react-router#475704456",
+    "library": "React Router",
+    "repository": "remix-run/react-router",
+    "version": "react-router@8.5.4",
+    "publishedAt": "2026-12-09T19:23:43Z",
+    "url": "https://github.com/remix-run/react-router/releases/tag/react-router%408.5.4",
+    "releaseNotes": "See the changelog for release notes: https://github.com/remix-run/react-router/blob/main/CHANGELOG.md#v854",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "リリースノートに詳細な変更内容が記載されていないため、移行作業は不要です。",
+      "steps": []
+    },
+    "changes": [],
+    "aiAnalyzed": true
+  },
+  {
     "id": "TanStack/query#473433369",
     "library": "TanStack Query",
     "repository": "TanStack/query",
@@ -284,7 +329,17 @@
       "summary": "",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "ff9d9f96dd6b5ea2605d26b087a55d602823f003",
+        "category": "other",
+        "title": "依存関係の更新",
+        "summary": "@tanstack/query-coreがバージョン5.108.7に更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/query#473432292",
@@ -301,7 +356,17 @@
       "summary": "",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "ff9d9f96dd6b5ea2605d26b087a55d602823f003",
+        "category": "other",
+        "title": "依存ライブラリの更新",
+        "summary": "@tanstack/query-coreが5.108.7に更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/query#473432247",
@@ -318,7 +383,17 @@
       "summary": "",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "dep-update-query-core-5-108-7",
+        "category": "other",
+        "title": "依存関係の更新",
+        "summary": "@tanstack/query-coreがバージョン5.108.7に更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/query#473432206",
@@ -332,10 +407,20 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "移行作業は必要ありません。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "update-dep-query-core-5-108-7",
+        "category": "other",
+        "title": "@tanstack/query-coreの依存関係更新",
+        "summary": "依存ライブラリである@tanstack/query-coreが5.108.7に更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/query#473432114",
@@ -349,10 +434,20 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "特別に応募が必要な移行作業はありません。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "12787",
+        "category": "bugfix",
+        "title": "useIsFetching、useIsMutating、useMutationState の通知スケジューリングの修正",
+        "summary": "useIsFetching、useIsMutating、useMutationState が再度 notifyManager を使用して通知をスケジュールするよう修正されました。これにより notifyManager.setScheduler に従い、useQuery や useMutation と同じバッチで再レンダリングが行われます。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/query#473432053",
@@ -366,10 +461,11 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "このリリースには変更が含まれていないため、移行作業は不要です。",
       "steps": []
     },
-    "changes": []
+    "changes": [],
+    "aiAnalyzed": true
   },
   {
     "id": "vitejs/vite#473400771",
@@ -383,10 +479,100 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "このバージョンへの更新において特別な移行作業は必要ありません。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "change-24289",
+        "category": "feature",
+        "title": "@vitejs/devtools 0.9 の peerDependencies 許可",
+        "summary": "peerDependencies として @vitejs/devtools 0.9 をサポートしました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "change-24309",
+        "category": "feature",
+        "title": "CLI起動エラー時のプラグイン名表示",
+        "summary": "CLI起動時のエラーメッセージにエラーを発生させたプラグイン名が含まれるようになりました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "change-24335",
+        "category": "bugfix",
+        "title": "メジャー以外の依存関係の更新",
+        "summary": "メジャーバージョン以外のすべての依存ライブラリを更新しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "change-24341",
+        "category": "bugfix",
+        "title": "Rolldown 関連依存関係の更新",
+        "summary": "Rolldown に関連する依存ライブラリを最新版に更新しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "change-24287",
+        "category": "bugfix",
+        "title": "Svelte コンポーネント内の #snippet インポートスキャン対応",
+        "summary": "#snippet を使用している Svelte コンポーネント内のインポートを正常にスキャンするように修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "change-24337",
+        "category": "performance",
+        "title": "build.sourcemap が false 時のソースマップ変換スキップ",
+        "summary": "build.sourcemap が false に設定されている場合、ネイティブ変換でのソースマップ生成処理をスキップしてパフォーマンスを向上させました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "change-24292",
+        "category": "other",
+        "title": "スキャンコメント内の esbuild 参照の更新",
+        "summary": "オプティマイザのスキャンコメント内にある古くなった esbuild への参照を更新しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "change-24323",
+        "category": "other",
+        "title": "仮想モジュール規約リンクの更新",
+        "summary": "ドキュメントやコメント内の仮想モジュール規約に関するリンクを更新しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "change-24304",
+        "category": "other",
+        "title": "HTML スクリプトマッチング前の scriptRE lastIndex リセット",
+        "summary": "HTML 内のスクリプト要素をマッチングする前に scriptRE の lastIndex をリセットするようにリファクタリングしました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "change-24342",
+        "category": "other",
+        "title": "ModuleInfo.meta のテスト追加",
+        "summary": "開発サーバーにおける ModuleInfo.meta の動作を検証するテストを追加しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "change-24344",
+        "category": "other",
+        "title": "テストコードでの for ループ使用の統一",
+        "summary": "test.for や test.each の代わりに for ループを一貫して使用するようにテストを改善しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "mswjs/msw#473101551",
@@ -1345,10 +1531,20 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "移行作業は不要です。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "dep-update-router-plugin-1.170.1",
+        "category": "other",
+        "title": "依存関係の更新",
+        "summary": "@tanstack/router-pluginがバージョン1.170.1に更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/router#470579881",
