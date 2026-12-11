@@ -1,5 +1,388 @@
 [
   {
+    "id": "petyosi/react-virtuoso#478016769",
+    "library": "React Virtuoso",
+    "repository": "petyosi/react-virtuoso",
+    "version": "react-virtuoso@4.18.26",
+    "publishedAt": "2026-12-11T10:32:03Z",
+    "url": "https://github.com/petyosi/react-virtuoso/releases/tag/react-virtuoso%404.18.26",
+    "releaseNotes": "### Patch Changes\n\n- [#1605](https://github.com/petyosi/react-virtuoso/pull/1605) [`29cc1a9`](https://github.com/petyosi/react-virtuoso/commit/29cc1a9e6cccc4997b367cbe07ff794f0c0924d4) Thanks [@petyosi](https://github.com/petyosi)! - Measure lists and custom scroll parents, and schedule animation frames, in the list's own window. A list rendered through a React portal into a popup now renders, scrolls, reaches its initial item and follows output while its opener is in the background.",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "移行作業は不要です。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "1605",
+        "category": "bugfix",
+        "title": "別ウィンドウ内での計測とアニメーション描画の修正",
+        "summary": "React Portalを使用してポップアップ等の別ウィンドウにリストを描画した際、親ウィンドウがバックグラウンドにあっても独自のウィンドウで正しく計測・スクロール処理が行われるように修正されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "petyosi/react-virtuoso#478016704",
+    "library": "React Virtuoso",
+    "repository": "petyosi/react-virtuoso",
+    "version": "@virtuoso.dev/masonry@1.4.4",
+    "publishedAt": "2026-12-11T10:31:59Z",
+    "url": "https://github.com/petyosi/react-virtuoso/releases/tag/%40virtuoso.dev/masonry%401.4.4",
+    "releaseNotes": "### Patch Changes\n\n- [#1605](https://github.com/petyosi/react-virtuoso/pull/1605) [`29cc1a9`](https://github.com/petyosi/react-virtuoso/commit/29cc1a9e6cccc4997b367cbe07ff794f0c0924d4) Thanks [@petyosi](https://github.com/petyosi)! - Observe sizes, and run smooth scroll frames, in the window that owns the table or masonry. A component rendered through a React portal into a popup now renders while its opener is in the background.",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "移行作業は不要です。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "1605",
+        "category": "bugfix",
+        "title": "マルチウィンドウ・ポータル環境におけるサイズ監視とスクロール処理の修正",
+        "summary": "テーブルやMasonryを所有するウィンドウ内でサイズ監視およびスムーススクロールを実行するように変更されました。これにより、Reactポータルを介してポップアップ内に表示されるコンポーネントが、親ウィンドウがバックグラウンドにある状態でも正常に描画されるようになります。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "petyosi/react-virtuoso#478016654",
+    "library": "React Virtuoso",
+    "repository": "petyosi/react-virtuoso",
+    "version": "@virtuoso.dev/data-table@0.6.7",
+    "publishedAt": "2026-12-11T10:31:56Z",
+    "url": "https://github.com/petyosi/react-virtuoso/releases/tag/%40virtuoso.dev/data-table%400.6.7",
+    "releaseNotes": "### Patch Changes\n\n- [#1605](https://github.com/petyosi/react-virtuoso/pull/1605) [`29cc1a9`](https://github.com/petyosi/react-virtuoso/commit/29cc1a9e6cccc4997b367cbe07ff794f0c0924d4) Thanks [@petyosi](https://github.com/petyosi)! - Observe sizes, and run smooth scroll frames, in the window that owns the table or masonry. A component rendered through a React portal into a popup now renders while its opener is in the background.",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "移行作業は不要です。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "1605",
+        "category": "bugfix",
+        "title": "別ウィンドウ（ポップアップ）でのポータル描画時におけるサイズ監視とスクロール処理の改善",
+        "summary": "テーブルやMasonry要素を所有するウィンドウ内でサイズ監視とスムーズスクロールのフレームを実行するように修正しました。これにより、React portal経由でポップアップウィンドウに描画されたコンポーネントが、親ウィンドウがバックグラウンドにある場合でも正常に描画・動作するようになります。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "vitest-dev/vitest#476791978",
+    "library": "Vitest",
+    "repository": "vitest-dev/vitest",
+    "version": "v5.2.0-beta.2",
+    "publishedAt": "2026-12-10T14:25:28Z",
+    "url": "https://github.com/vitest-dev/vitest/releases/tag/v5.2.0-beta.2",
+    "releaseNotes": "### &nbsp;&nbsp;&nbsp;🚀 Features\n\n- Show module cache usage in the summary &nbsp;-&nbsp; by @sheremet-va in https://github.com/vitest-dev/vitest/issues/12144 [<samp>(f49c0)</samp>](https://github.com/vitest-dev/vitest/commit/f49c003af)\n- Attribute console logs to test attempts &nbsp;-&nbsp; by @hi-ogawa and **Claude Opus 5.5** in https://github.com/vitest-dev/vitest/issues/12158 [<samp>(05a2f)</samp>](https://github.com/vitest-dev/vitest/commit/05a2fea30)\n- Promote openTelemetry out of experimental &nbsp;-&nbsp; by @sheremet-va, @hi-ogawa and **Claude Opus 5.5** in https://github.com/vitest-dev/vitest/issues/12160 [<samp>(f7658)</samp>](https://github.com/vitest-dev/vitest/commit/f7658a4d9)\n- **experimental**:\n  - Add the `fakeTimers` test option &nbsp;-&nbsp; by @sheremet-va in https://github.com/vitest-dev/vitest/issues/11960 [<samp>(a396d)</samp>](https://github.com/vitest-dev/vitest/commit/a396d57fa)\n  - Add `string` and `subset` &nbsp;-&nbsp; by @sheremet-va in https://github.com/vitest-dev/vitest/issues/12238 [<samp>(90fe7)</samp>](https://github.com/vitest-dev/vitest/commit/90fe7f4d4)\n  - Shrink random values of failed tests &nbsp;-&nbsp; by @sheremet-va in https://github.com/vitest-dev/vitest/issues/12020 [<samp>(72079)</samp>](https://github.com/vitest-dev/vitest/commit/72079820f)\n  - Show where runs of a failed seed diverge &nbsp;-&nbsp; by @sheremet-va in https://github.com/vitest-dev/vitest/issues/12025 [<samp>(42a65)</samp>](https://github.com/vitest-dev/vitest/commit/42a6589f0)\n  - Add `expect.sometimes()` &nbsp;-&nbsp; by @sheremet-va in https://github.com/vitest-dev/vitest/issues/12026 [<samp>(286f7)</samp>](https://github.com/vitest-dev/vitest/commit/286f7c894)\n  - Add the `examples` test option &nbsp;-&nbsp; by @sheremet-va in https://github.com/vitest-dev/vitest/issues/12041 [<samp>(f0852)</samp>](https://github.com/vitest-dev/vitest/commit/f0852171e)\n\n### &nbsp;&nbsp;&nbsp;🐞 Bug Fixes\n\n- Break shard ties by project, file, and pool &nbsp;-&nbsp; by @magurotuna in https://github.com/vitest-dev/vitest/issues/12153 [<samp>(03f3a)</samp>](https://github.com/vitest-dev/vitest/commit/03f3a6f9e)\n- Clear stale imports when resetting modules &nbsp;-&nbsp; by @maschwenk in https://github.com/vitest-dev/vitest/issues/12044 and https://github.com/vitest-dev/vitest/issues/12045 [<samp>(ba94b)</samp>](https://github.com/vitest-dev/vitest/commit/ba94bcd8b)\n- Release finished runners in reused workers &nbsp;-&nbsp; by @sheremet-va in https://github.com/vitest-dev/vitest/issues/12184 [<samp>(194a5)</samp>](https://github.com/vitest-dev/vitest/commit/194a50499)\n- Support import() in generated functions in vm pools &nbsp;-&nbsp; by @sheremet-va in https://github.com/vitest-dev/vitest/issues/12240 [<samp>(78e71)</samp>](https://github.com/vitest-dev/vitest/commit/78e71d483)\n- Run `aroundEach` in-between `onBeforeTryTask` and `onAfterTryTask` &nbsp;-&nbsp; by @hi-ogawa and **Claude Opus 5.5** in https://github.com/vitest-dev/vitest/issues/12116 [<samp>(8a24b)</samp>](https://github.com/vitest-dev/vitest/commit/8a24b036b)\n- Restore `noExternal` for global setup imports &nbsp;-&nbsp; by @hyfdev and @sheremet-va in https://github.com/vitest-dev/vitest/issues/10028 and https://github.com/vitest-dev/vitest/issues/12221 [<samp>(34fa0)</samp>](https://github.com/vitest-dev/vitest/commit/34fa01b6f)\n- Export `MockProcedure` and `vi.when` types &nbsp;-&nbsp; by @sheremet-va in https://github.com/vitest-dev/vitest/issues/12248 [<samp>(bd4d0)</samp>](https://github.com/vitest-dev/vitest/commit/bd4d02cd4)\n- Don&#39;t import remaining test files after cancel &nbsp;-&nbsp; by @sheremet-va in https://github.com/vitest-dev/vitest/issues/12251 [<samp>(99384)</samp>](https://github.com/vitest-dev/vitest/commit/993844d50)\n- **browser**:\n  - Start tracing lazily for retry-only modes &nbsp;-&nbsp; by @sheremet-va in https://github.com/vitest-dev/vitest/issues/12250 [<samp>(aa3da)</samp>](https://github.com/vitest-dev/vitest/commit/aa3da50af)\n- **cache**:\n  - Re-resolve imports of cached modules &nbsp;-&nbsp; by @sheremet-va in https://github.com/vitest-dev/vitest/issues/11862 [<samp>(c0348)</samp>](https://github.com/vitest-dev/vitest/commit/c0348f11f)\n  - Keep a module cache folder per lockfile &nbsp;-&nbsp; by @sheremet-va in https://github.com/vitest-dev/vitest/issues/12186 [<samp>(8ecb7)</samp>](https://github.com/vitest-dev/vitest/commit/8ecb76473)\n- **experimental**:\n  - Fix trace timeline with fake timer &nbsp;-&nbsp; by @hi-ogawa and **Claude Opus 5.5** in https://github.com/vitest-dev/vitest/issues/12226 [<samp>(a1760)</samp>](https://github.com/vitest-dev/vitest/commit/a176097d0)\n- **mocker**:\n  - Keep importOriginal() exports on parallel imports &nbsp;-&nbsp; by @sheremet-va in https://github.com/vitest-dev/vitest/issues/12161 [<samp>(849c7)</samp>](https://github.com/vitest-dev/vitest/commit/849c733e6)\n- **pool**:\n  - Prewarm files under their url &nbsp;-&nbsp; by @AriPerkkio in https://github.com/vitest-dev/vitest/issues/12231 [<samp>(1c01d)</samp>](https://github.com/vitest-dev/vitest/commit/1c01d0478)\n  - Terminate worker when stop times out &nbsp;-&nbsp; by @sheremet-va in https://github.com/vitest-dev/vitest/issues/12249 [<samp>(92466)</samp>](https://github.com/vitest-dev/vitest/commit/92466731a)\n- **ui**:\n  - Upgrade vue-virtual-scroller to fix flaky tests &nbsp;-&nbsp; by @magurotuna in https://github.com/vitest-dev/vitest/issues/12155 [<samp>(ee2c5)</samp>](https://github.com/vitest-dev/vitest/commit/ee2c595b5)\n  - Don&#39;t open editor when selecting trace step &nbsp;-&nbsp; by @hi-ogawa and **Claude Opus 5.5** in https://github.com/vitest-dev/vitest/issues/12230 [<samp>(4b983)</samp>](https://github.com/vitest-dev/vitest/commit/4b9830945)\n\n### &nbsp;&nbsp;&nbsp;🏎 Performance\n\n- Share compile cache across forks on linux &nbsp;-&nbsp; by @magurotuna in https://github.com/vitest-dev/vitest/issues/12135 [<samp>(fbab7)</samp>](https://github.com/vitest-dev/vitest/commit/fbab752f9)\n- **cache**: Do not compile the cache metadata &nbsp;-&nbsp; by @sheremet-va in https://github.com/vitest-dev/vitest/issues/12163 [<samp>(e5a71)</samp>](https://github.com/vitest-dev/vitest/commit/e5a712ed2)\n- **pool**: Prewarm test file imports while the worker starts &nbsp;-&nbsp; by @AriPerkkio in https://github.com/vitest-dev/vitest/issues/12233 [<samp>(f0a4a)</samp>](https://github.com/vitest-dev/vitest/commit/f0a4a4974)\n\n##### &nbsp;&nbsp;&nbsp;&nbsp;[View changes on GitHub](https://github.com/vitest-dev/vitest/compare/v5.2.0-beta.1...v5.2.0-beta.2)",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "破壊的変更はないため、移行手順は必要ありません。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "f49c0",
+        "category": "feature",
+        "title": "モジュールキャッシュ使用量の表示",
+        "summary": "サマリー画面にモジュールキャッシュの使用量を表示する機能を追加しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "05a2f",
+        "category": "feature",
+        "title": "コンソールログのテスト試行への属性付け",
+        "summary": "コンソールログを各テストの試行回数に紐付けて表示するように改善しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "f7658",
+        "category": "feature",
+        "title": "openTelemetry機能の正式化",
+        "summary": "openTelemetryのサポートを実験的機能から正式機能へ昇格しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "a396d",
+        "category": "feature",
+        "title": "実験的機能: fakeTimersテストオプションの追加",
+        "summary": "テストオプションにfakeTimersを追加しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "90fe7",
+        "category": "feature",
+        "title": "実験的機能: stringおよびsubsetの追加",
+        "summary": "実験的なマッチャーまたはユーティリティにstringおよびsubsetを追加しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "72079",
+        "category": "feature",
+        "title": "実験的機能: 失敗テストのランダム値のシュリンク",
+        "summary": "失敗したテストにおけるランダム値を自動で縮小(shrink)する機能を追加しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "42a65",
+        "category": "feature",
+        "title": "実験的機能: 失敗シードの分岐ポイント表示",
+        "summary": "失敗したシード値の実行がどこで分岐したかを表示する機能を追加しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "286f7",
+        "category": "feature",
+        "title": "実験的機能: expect.sometimes()の追加",
+        "summary": "確率的に成功するテストに対応するためのexpect.sometimes()を追加しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "f0852",
+        "category": "feature",
+        "title": "実験的機能: examplesテストオプションの追加",
+        "summary": "テストオプションにexamplesを追加しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "03f3a",
+        "category": "bugfix",
+        "title": "シャードのタイブレーク処理の修正",
+        "summary": "プロジェクト、ファイル、プール情報を用いてシャードのタイを解消するように修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "ba94b",
+        "category": "bugfix",
+        "title": "モジュールリセット時の古いインポートのクリア",
+        "summary": "モジュールリセット時に古くなったインポート情報を適切にクリアするように修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "194a5",
+        "category": "bugfix",
+        "title": "再利用ワーカーでの完了済みランナーの解放",
+        "summary": "ワーカー再利用時に終了したランナーのリソースを解放するように修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "78e71",
+        "category": "bugfix",
+        "title": "vmプール内の動的import()のサポート",
+        "summary": "vmプール内で生成された関数における動的import()の呼び出しをサポートしました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "8a24b",
+        "category": "bugfix",
+        "title": "aroundEachの実行順序の調整",
+        "summary": "aroundEachをonBeforeTryTaskとonAfterTryTaskの合間で実行するように改善しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "34fa0",
+        "category": "bugfix",
+        "title": "グローバルセットアップ用noExternalの復元",
+        "summary": "グローバルセットアップのインポートにおけるnoExternalの設定を復元しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "bd4d0",
+        "category": "bugfix",
+        "title": "MockProcedureおよびvi.when型の型エクスポート",
+        "summary": "MockProcedureおよびvi.whenに関する型定義を公開エクスポートに追加しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "99384",
+        "category": "bugfix",
+        "title": "キャンセル後のテストファイルインポートの中止",
+        "summary": "テスト実行のキャンセル時に残りのテストファイルをインポートしないよう修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "aa3da",
+        "category": "bugfix",
+        "title": "ブラウザモードでの遅延トレース開始",
+        "summary": "リトライ専用モードにおいてトレースの開始を遅延させるようにしました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "c0348",
+        "category": "bugfix",
+        "title": "キャッシュモジュールのインポート再解決",
+        "summary": "キャッシュされたモジュールのインポート関係を正しく再解決するように修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "8ecb7",
+        "category": "bugfix",
+        "title": "ロックファイルごとのモジュールキャッシュ保持",
+        "summary": "ロックファイルごとに分離されたモジュールキャッシュフォルダを維持するように変更しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "a1760",
+        "category": "bugfix",
+        "title": "フェイクタイマー使用時のトレースタイムライン修正",
+        "summary": "フェイクタイマー使用時にトレースタイムラインが崩れる不具合を修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "849c7",
+        "category": "bugfix",
+        "title": "並列インポート時のimportOriginal()エクスポート保持",
+        "summary": "並列インポートが発生した際にもimportOriginal()のエクスポート内容が失われないよう修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "1c01d",
+        "category": "bugfix",
+        "title": "URLに基づくファイルのプリウォーム修正",
+        "summary": "poolにて適切なURL指定でファイルをプリウォームするよう修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "92466",
+        "category": "bugfix",
+        "title": "停止タイムアウト時のワーカー強制終了",
+        "summary": "停止処理がタイムアウトした場合にワーカーを強制終了するように修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "ee2c5",
+        "category": "bugfix",
+        "title": "UI: vue-virtual-scrollerのアップデート",
+        "summary": "vue-virtual-scrollerを更新し、UIテストの不安定さを修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "4b983",
+        "category": "bugfix",
+        "title": "UI: トレースステップ選択時の動作修正",
+        "summary": "トレースステップを選択した際にエディタが自動で開かないよう修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "fbab7",
+        "category": "performance",
+        "title": "Linux環境でのコンパイルキャッシュ共有",
+        "summary": "Linux環境においてフォーク間でコンパイルキャッシュを共有しパフォーマンスを向上させました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "e5a71",
+        "category": "performance",
+        "title": "キャッシュメタデータのコンパイル除外",
+        "summary": "キャッシュのメタデータ部分をコンパイルしないようにして処理を軽量化しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "f0a4a",
+        "category": "performance",
+        "title": "ワーカー起動時のインポートプリウォーム",
+        "summary": "ワーカーが起動する間にテストファイルのインポートをあらかじめプリウォームするように改善しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "vitejs/vite#476503052",
+    "library": "Vite",
+    "repository": "vitejs/vite",
+    "version": "plugin-legacy@8.2.5",
+    "publishedAt": "2026-12-10T10:31:33Z",
+    "url": "https://github.com/vitejs/vite/releases/tag/plugin-legacy%408.2.5",
+    "releaseNotes": "### Bug Fixes\n\n* **deps:** update all non-major dependencies ([#24027](https://github.com/vitejs/vite/issues/24027)) ([a13aa04](https://github.com/vitejs/vite/commit/a13aa045d1cf2a28e9a5dd2bcb008236f4eaf19a))\n* **deps:** update all non-major dependencies ([#24103](https://github.com/vitejs/vite/issues/24103)) ([c11a671](https://github.com/vitejs/vite/commit/c11a671c2af3a0fa8db8345e684798a91fa105d7))\n* **deps:** update all non-major dependencies ([#24190](https://github.com/vitejs/vite/issues/24190)) ([87d8a5a](https://github.com/vitejs/vite/commit/87d8a5a96f048ae3bbcd2d19e0449d176e636107))\n* **deps:** update all non-major dependencies ([#24252](https://github.com/vitejs/vite/issues/24252)) ([781d558](https://github.com/vitejs/vite/commit/781d55843e9a51d324a844b66c6e485d14a9a22c))\n* **deps:** update all non-major dependencies ([#24335](https://github.com/vitejs/vite/issues/24335)) ([98c7103](https://github.com/vitejs/vite/commit/98c71031821fe664ba8de27f24c2277d0e689c4e))\n* **deps:** update rolldown-related dependencies ([#24028](https://github.com/vitejs/vite/issues/24028)) ([a1b813b](https://github.com/vitejs/vite/commit/a1b813be91d48b0a978aaacab875b274770d7bf4))\n* **deps:** update rolldown-related dependencies ([#24341](https://github.com/vitejs/vite/issues/24341)) ([4d017ed](https://github.com/vitejs/vite/commit/4d017ed3ff294b07718a0450f6c29e9ef3110ca8))\n* **legacy:** lower CSS to legacy target ([#24382](https://github.com/vitejs/vite/issues/24382)) ([ff9a3d6](https://github.com/vitejs/vite/commit/ff9a3d6c526fceb9026e4940d92a97c217ee07b5))\n\n### Performance Improvements\n\n* **legacy:** skip rewriting unchanged modern chunks ([#24277](https://github.com/vitejs/vite/issues/24277)) ([6c68fe9](https://github.com/vitejs/vite/commit/6c68fe964263fcab977813252d9b9d1b8ef9aada))\n\n### Miscellaneous Chores\n\n* enable vitest plugin in Oxlint ([#24052](https://github.com/vitejs/vite/issues/24052)) ([ce979e4](https://github.com/vitejs/vite/commit/ce979e4c4be5f48c5862445ef124d863853e39b1))\n",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "移行手順はありません。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "24382",
+        "category": "bugfix",
+        "title": "CSSのレガシーターゲットへの変換処理の修正",
+        "summary": "レガシープラグインにおいて、CSSをレガシー向けターゲットに下降変換する処理が正しく行われるように修正されました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "24277",
+        "category": "performance",
+        "title": "変更のないモダンチャンクの書き換えスキップ",
+        "summary": "変更されていないモダンチャンクの書き換え処理をスキップすることでビルドパフォーマンスを向上させました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "deps-update",
+        "category": "bugfix",
+        "title": "依存ライブラリの更新",
+        "summary": "Rolldown関連を含む非メジャー依存ライブラリの更新を行いました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "24052",
+        "category": "other",
+        "title": "Oxlint設定の更新",
+        "summary": "内部リンターであるOxlintにおいてVitestプラグインを有効化しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
     "id": "petyosi/react-virtuoso#476365826",
     "library": "React Virtuoso",
     "repository": "petyosi/react-virtuoso",
@@ -1558,10 +1941,28 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "移行作業は必要ありません。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "9028",
+        "category": "bugfix",
+        "title": "TanStackRouterDevtoolsPanelのレイアウトとアクセシビリティの修正",
+        "summary": "固定高コンテナ内でのTanStackRouterDevtoolsPanelのレイアウト、長いMatch IDのテキスト折り返し、不要な閉じるタブの非表示、検索パラメータコピーボタンのスタイル、ロゴのアクセシブルな名前追加などのUI不具合を修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "dependencies-update",
+        "category": "other",
+        "title": "依存パッケージの更新",
+        "summary": "@tanstack/react-router、@tanstack/router-core、@tanstack/router-devtools-coreの各依存ライブラリを最新バージョンへ更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/router#470579815",
@@ -1578,7 +1979,17 @@
       "summary": "",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "dep-update-router-core-1.172.0",
+        "category": "other",
+        "title": "依存関係の更新: @tanstack/router-core",
+        "summary": "依存ライブラリ @tanstack/router-core が 1.172.0 に更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/router#470579767",
@@ -1588,14 +1999,36 @@
     "publishedAt": "2026-12-05T18:58:00Z",
     "url": "https://github.com/TanStack/router/releases/tag/%40tanstack/router-core%401.172.0",
     "releaseNotes": "### Minor Changes\n\n-   [#9081](https://github.com/TanStack/router/pull/9081) [`53169f5`](https://github.com/TanStack/router/commit/53169f5942f6b8d4461a95dd34d0f4a73851d078) - Add the typed `structuralSharing` option and `ValidateSelected` support to `useRouteContext` (including `Route.useRouteContext`, `RootRoute.useRouteContext`, `RouteApi.useRouteContext`, and `LazyRoute.useRouteContext`) in `@tanstack/react-router`, matching `useMatch`, `useSearch`, `useParams`, `useLoaderData`, and `useLoaderDeps`.\n\n    Also re-export the `ResolveUseRouteContext` helper type from `@tanstack/router-core`.\n\n    Note for apps with `defaultStructuralSharing: true`: TypeScript now validates `useRouteContext` `select` return types with `ValidateSelected`, matching the other React hooks. Call sites whose `select` returns a function or an object with methods (such as `QueryClient` or an auth client) must pass `structuralSharing: false` to opt out (previously `structuralSharing` was not accepted on `useRouteContext`).\n\n### Patch Changes\n\n-   [#9031](https://github.com/TanStack/router/pull/9031) [`7d3d3ca`](https://github.com/TanStack/router/commit/7d3d3cac8c8d89a117a2c9eb879593e0b73c3fbe) - Remove the `preloadIntentProximity` link option and the `defaultPreloadIntentProximity` router option, which were never implemented.\n",
-    "breaking": false,
-    "impact": "low",
+    "breaking": true,
+    "impact": "medium",
     "migration": {
-      "required": false,
-      "summary": "",
-      "steps": []
+      "required": true,
+      "summary": "defaultStructuralSharing: true が有効な環境で useRouteContext の select が関数やメソッド付きオブジェクトを返している場合、structuralSharing: false の明示的な指定が必要です。",
+      "steps": [
+        "TypeScriptのビルドを実行し、useRouteContext に関連する型エラーを確認します。",
+        "select から関数やメソッドを持つオブジェクト（QueryClient や auth クライアント等）を返している箇所の useRouteContext に { structuralSharing: false } オプションを追加します。",
+        "コード内に残っている未実装オプション preloadIntentProximity または defaultPreloadIntentProximity の記述を削除します。"
+      ]
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "9081",
+        "category": "feature",
+        "title": "useRouteContext への structuralSharing オプションおよび ValidateSelected サポートの追加",
+        "summary": "useRouteContext に型付き structuralSharing オプションと ValidateSelected 型検証を追加し、ResolveUseRouteContext ヘルパー型を再エクスポートしました。defaultStructuralSharing: true 環境で select が関数等を返す場合はオプトアウトが必要です。",
+        "impact": "medium",
+        "breaking": true
+      },
+      {
+        "id": "9031",
+        "category": "other",
+        "title": "未実装オプション preloadIntentProximity の削除",
+        "summary": "実際には実装されていなかった preloadIntentProximity リンクオプションおよび defaultPreloadIntentProximity ルーターオプションを削除しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/router#470579738",
@@ -1612,7 +2045,17 @@
       "summary": "",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "dep-update-1-167-45",
+        "category": "other",
+        "title": "依存関係の更新",
+        "summary": "@tanstack/react-start、@tanstack/start-client-core、@tanstack/solid-startの依存関係を更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/router#470579680",
@@ -1629,7 +2072,25 @@
       "summary": "",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "9028",
+        "category": "bugfix",
+        "title": "TanStackRouterDevtoolsPanelのレイアウトおよびUI修正",
+        "summary": "固定高さコンテナ内におけるDevtoolsPanelのレイアウト調整、長いMatch IDのテキスト折り返し、不要な閉じるタブの非表示、検索パラメータコピーボタンのスタイル修正、ロゴへのアクセシブルな名前の設定などを行いました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "dep-update-router-core",
+        "category": "other",
+        "title": "依存関係の更新",
+        "summary": "@tanstack/router-core を 1.172.0 に更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/router#470579573",
