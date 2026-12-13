@@ -1,5 +1,225 @@
 [
   {
+    "id": "clauderic/dnd-kit#479566008",
+    "library": "dnd-kit",
+    "repository": "clauderic/dnd-kit",
+    "version": "@dnd-kit/collision@0.5.4",
+    "publishedAt": "2026-12-12T15:02:12Z",
+    "url": "https://github.com/clauderic/dnd-kit/releases/tag/%40dnd-kit/collision%400.5.4",
+    "releaseNotes": "### Patch Changes\n\n-   Updated dependencies \\[[`8928388`](https://github.com/clauderic/dnd-kit/commit/89283883d53acea07c0747ddca1f0f59b77690b4)]:\n    -   @dnd-kit/abstract@0.5.4\n    -   @dnd-kit/geometry@0.5.4\n",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "dep-update-8928388",
+        "category": "other",
+        "title": "依存関係の更新",
+        "summary": "@dnd-kit/abstract および @dnd-kit/geometry をバージョン 0.5.4 に更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "clauderic/dnd-kit#479565959",
+    "library": "dnd-kit",
+    "repository": "clauderic/dnd-kit",
+    "version": "@dnd-kit/react@0.5.4",
+    "publishedAt": "2026-12-12T15:02:09Z",
+    "url": "https://github.com/clauderic/dnd-kit/releases/tag/%40dnd-kit/react%400.5.4",
+    "releaseNotes": "### Patch Changes\n\n-   Updated dependencies \\[[`b40d16e`](https://github.com/clauderic/dnd-kit/commit/b40d16e04fe546f8f57f6f32dc898d9e7a471de1), [`7584056`](https://github.com/clauderic/dnd-kit/commit/7584056c6d7e7bfe54c096e2457ecd27fc2894c1), [`8928388`](https://github.com/clauderic/dnd-kit/commit/89283883d53acea07c0747ddca1f0f59b77690b4), [`e934aea`](https://github.com/clauderic/dnd-kit/commit/e934aea0593ecf0f8add74e87cd7c9aea114c3ff), [`504813a`](https://github.com/clauderic/dnd-kit/commit/504813afdef1c6379d3a0e3f7e7787e6f2330f77), [`f6d4d0d`](https://github.com/clauderic/dnd-kit/commit/f6d4d0d5c912a8312a12f09a8947d33466ca7558)]:\n    -   @dnd-kit/dom@0.5.4\n    -   @dnd-kit/abstract@0.5.4\n    -   @dnd-kit/state@0.5.4\n",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "dependency-update-0-5-4",
+        "category": "other",
+        "title": "依存パッケージの更新",
+        "summary": "@dnd-kit/dom、@dnd-kit/abstract、@dnd-kit/state への依存関係をバージョン 0.5.4 に更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "clauderic/dnd-kit#479565922",
+    "library": "dnd-kit",
+    "repository": "clauderic/dnd-kit",
+    "version": "@dnd-kit/geometry@0.5.4",
+    "publishedAt": "2026-12-12T15:02:06Z",
+    "url": "https://github.com/clauderic/dnd-kit/releases/tag/%40dnd-kit/geometry%400.5.4",
+    "releaseNotes": "### Patch Changes\n\n-   Updated dependencies \\[]:\n    -   @dnd-kit/state@0.5.4\n",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "dep-update-state-054",
+        "category": "other",
+        "title": "依存関係の更新",
+        "summary": "@dnd-kit/state を 0.5.4 に更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "clauderic/dnd-kit#479565881",
+    "library": "dnd-kit",
+    "repository": "clauderic/dnd-kit",
+    "version": "@dnd-kit/helpers@0.5.4",
+    "publishedAt": "2026-12-12T15:02:03Z",
+    "url": "https://github.com/clauderic/dnd-kit/releases/tag/%40dnd-kit/helpers%400.5.4",
+    "releaseNotes": "### Patch Changes\n\n-   Updated dependencies \\[[`8928388`](https://github.com/clauderic/dnd-kit/commit/89283883d53acea07c0747ddca1f0f59b77690b4)]:\n    -   @dnd-kit/abstract@0.5.4\n",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "deps-update-abstract-054",
+        "category": "other",
+        "title": "@dnd-kit/abstractの依存関係更新",
+        "summary": "@dnd-kit/abstractがバージョン0.5.4に更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "clauderic/dnd-kit#479565847",
+    "library": "dnd-kit",
+    "repository": "clauderic/dnd-kit",
+    "version": "@dnd-kit/state@0.5.4",
+    "publishedAt": "2026-12-12T15:02:00Z",
+    "url": "https://github.com/clauderic/dnd-kit/releases/tag/%40dnd-kit/state%400.5.4",
+    "releaseNotes": "\n",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "リリースノートに記載がないため、マイグレーション作業は不要です。",
+      "steps": []
+    },
+    "changes": [],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "clauderic/dnd-kit#479565700",
+    "library": "dnd-kit",
+    "repository": "clauderic/dnd-kit",
+    "version": "@dnd-kit/abstract@0.5.4",
+    "publishedAt": "2026-12-12T15:01:48Z",
+    "url": "https://github.com/clauderic/dnd-kit/releases/tag/%40dnd-kit/abstract%400.5.4",
+    "releaseNotes": "### Patch Changes\n\n-   [#2192](https://github.com/clauderic/dnd-kit/pull/2192) [`8928388`](https://github.com/clauderic/dnd-kit/commit/89283883d53acea07c0747ddca1f0f59b77690b4) Thanks [@cpruijsen](https://github.com/cpruijsen)! - Register and unregister entities in constant time. `EntityRegistry` no longer copies its map and scans every entry on each call, so mounting or unmounting n entities is linear instead of quadratic. Readers are still notified on every change and still iterate a stable snapshot.\n\n-   Updated dependencies \\[]:\n    -   @dnd-kit/geometry@0.5.4\n    -   @dnd-kit/state@0.5.4\n",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "2192",
+        "category": "performance",
+        "title": "EntityRegistryの登録・解除のパフォーマンス向上",
+        "summary": "EntityRegistryでのエンティティの登録・解除が定数時間で行われるようになり、N個のエンティティのマウント/アンマウント時間が2次から線形に改善されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "clauderic/dnd-kit#479565665",
+    "library": "dnd-kit",
+    "repository": "clauderic/dnd-kit",
+    "version": "@dnd-kit/dom@0.5.4",
+    "publishedAt": "2026-12-12T15:01:45Z",
+    "url": "https://github.com/clauderic/dnd-kit/releases/tag/%40dnd-kit/dom%400.5.4",
+    "releaseNotes": "### Patch Changes\n\n-   [#2222](https://github.com/clauderic/dnd-kit/pull/2222) [`b40d16e`](https://github.com/clauderic/dnd-kit/commit/b40d16e04fe546f8f57f6f32dc898d9e7a471de1) Thanks [@AdzerKI](https://github.com/AdzerKI)! - The `Accessibility` plugin no longer sets `role=\"button\"` and `aria-pressed` on draggable activators that are links (`<a href>`), so they keep their native `link` role.\n\n-   [#2206](https://github.com/clauderic/dnd-kit/pull/2206) [`7584056`](https://github.com/clauderic/dnd-kit/commit/7584056c6d7e7bfe54c096e2457ecd27fc2894c1) Thanks [@itisrmk](https://github.com/itisrmk)! - Keep the dragged item visible with `feedback: 'move'` when optimistic sorting moves it in the DOM.\n\n-   [#2177](https://github.com/clauderic/dnd-kit/pull/2177) [`e934aea`](https://github.com/clauderic/dnd-kit/commit/e934aea0593ecf0f8add74e87cd7c9aea114c3ff) Thanks [@jhsgumban](https://github.com/jhsgumban)! - Fixed the dragged element being offset by its own margins. The Feedback plugin positions the element with `top` and `left`, so margins set inline or by stylesheets on sortable and draggable items no longer shift it away from the pointer.\n\n-   [#2226](https://github.com/clauderic/dnd-kit/pull/2226) [`504813a`](https://github.com/clauderic/dnd-kit/commit/504813afdef1c6379d3a0e3f7e7787e6f2330f77) Thanks [@RafuCyberSec](https://github.com/RafuCyberSec)! - Remove the window `touchmove` listener added by `PointerSensor` once the last binding for that window unbinds, instead of leaving a non-passive listener on the window for the life of the page.\n\n-   [#2207](https://github.com/clauderic/dnd-kit/pull/2207) [`f6d4d0d`](https://github.com/clauderic/dnd-kit/commit/f6d4d0d5c912a8312a12f09a8947d33466ca7558) Thanks [@itisrmk](https://github.com/itisrmk)! - Release the keyboard drag listener and restore auto-scrolling when a keyboard drag is ended programmatically.\n\n-   Updated dependencies \\[[`8928388`](https://github.com/clauderic/dnd-kit/commit/89283883d53acea07c0747ddca1f0f59b77690b4)]:\n    -   @dnd-kit/abstract@0.5.4\n    -   @dnd-kit/collision@0.5.4\n    -   @dnd-kit/geometry@0.5.4\n    -   @dnd-kit/state@0.5.4\n",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "2222",
+        "category": "bugfix",
+        "title": "リンク要素に対するアクセシビリティ属性設定の改善",
+        "summary": "Accessibility プラグインがリンク (<a href>) であるドラッグ操作のトリガーに対して role=\"button\" と aria-pressed を設定しないように変更し、ネイティブの link ロールを維持するようにしました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "2206",
+        "category": "bugfix",
+        "title": "楽観的ソート時のドラッグ中アイテムの表示維持",
+        "summary": "feedback: 'move' 使用時に、DOM上で楽観的ソートによって要素が移動してもドラッグ中のアイテムが表示されたままになるよう修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "2177",
+        "category": "bugfix",
+        "title": "マージンによるドラッグ要素の表示位置ズレの修正",
+        "summary": "Feedback プラグインが要素を top と left で配置する際、要素のマージンによってポインターから位置がズレてしまう問題を修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "2226",
+        "category": "performance",
+        "title": "PointerSensor における touchmove リスナーの削除処理の修正",
+        "summary": "ウィンドウの最後のバインディング解除時に PointerSensor が追加した window の touchmove リスナーを削除するように変更しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "2207",
+        "category": "bugfix",
+        "title": "プログラムによるキーボードドラッグ終了時のクリーンアップ処理",
+        "summary": "キーボードドラッグがプログラムによって終了された際に、キーボードドラッグリスナーを解除し自動スクロールを復元するようにしました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "dependencies",
+        "category": "other",
+        "title": "依存パッケージの更新",
+        "summary": "@dnd-kit/abstract、@dnd-kit/collision、@dnd-kit/geometry、@dnd-kit/state をバージョン 0.5.4 に更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
     "id": "eslint/eslint#478748092",
     "library": "ESLint",
     "repository": "eslint/eslint",
@@ -2622,10 +2842,20 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "移行作業は不要です。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "deps-update-5-108-5",
+        "category": "other",
+        "title": "依存関係の更新",
+        "summary": "内部依存関係である @tanstack/preact-query および @tanstack/query-persist-client-core をバージョン 5.108.5 に更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/query#470283828",
@@ -2642,7 +2872,17 @@
       "summary": "",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "dep-update-5-108-5",
+        "category": "other",
+        "title": "依存関係の更新",
+        "summary": "@tanstack/query-devtools および @tanstack/preact-query が 5.108.5 に更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/query#470283613",
@@ -2656,10 +2896,28 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "移行作業は不要です。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "12757",
+        "category": "performance",
+        "title": "キャッシュ通知の統合による読み取り処理の最適化",
+        "summary": "フェッチ数およびミューテーション状態に関するキャッシュ通知を統合し、ReactやPreactのサブスクリプションがバーストごとに最新スナップショットを1度のみ読み取るよう改善しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "dep-query-core-5.108.5",
+        "category": "other",
+        "title": "依存パッケージの更新",
+        "summary": "@tanstack/query-coreが5.108.5に更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/query#470283585",
