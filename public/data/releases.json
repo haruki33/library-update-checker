@@ -1,5 +1,39 @@
 [
   {
+    "id": "vitejs/vite#481368880",
+    "library": "Vite",
+    "repository": "vitejs/vite",
+    "version": "create-vite@9.4.1",
+    "publishedAt": "2026-12-14T09:25:00Z",
+    "url": "https://github.com/vitejs/vite/releases/tag/create-vite%409.4.1",
+    "releaseNotes": "### Bug Fixes\n\n* **create-vite:** type the Svelte JS mount target ([#24351](https://github.com/vitejs/vite/issues/24351)) ([2b68154](https://github.com/vitejs/vite/commit/2b68154375ca367c85166c3d4c7b6f36e10c2cc9))\n* **deps:** update all non-major dependencies ([#24252](https://github.com/vitejs/vite/issues/24252)) ([781d558](https://github.com/vitejs/vite/commit/781d55843e9a51d324a844b66c6e485d14a9a22c))\n* **deps:** update all non-major dependencies ([#24335](https://github.com/vitejs/vite/issues/24335)) ([98c7103](https://github.com/vitejs/vite/commit/98c71031821fe664ba8de27f24c2277d0e689c4e))\n* **deps:** update all non-major dependencies ([#24431](https://github.com/vitejs/vite/issues/24431)) ([694a698](https://github.com/vitejs/vite/commit/694a698c9a8fb92dadbe17999474f5b4aa6a7339))\n* **deps:** update rolldown-related dependencies ([#24341](https://github.com/vitejs/vite/issues/24341)) ([4d017ed](https://github.com/vitejs/vite/commit/4d017ed3ff294b07718a0450f6c29e9ef3110ca8))\n* fallback to non-wasm es-module-lexer if wasm simd is not available ([#24234](https://github.com/vitejs/vite/issues/24234)) ([fe22a73](https://github.com/vitejs/vite/commit/fe22a738265a85ca063572b4159a4d4b7c2c125b))\n",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "vitejs/vite#481363860",
+    "library": "Vite",
+    "repository": "vitejs/vite",
+    "version": "v8.4.3",
+    "publishedAt": "2026-12-14T09:20:44Z",
+    "url": "https://github.com/vitejs/vite/releases/tag/v8.4.3",
+    "releaseNotes": "### Features\r\n\r\n* **build:** support `chunkImportMap.include` of Rolldown ([#24124](https://github.com/vitejs/vite/issues/24124)) ([24d9285](https://github.com/vitejs/vite/commit/24d9285cf0efc6ec3a73eb3a47b64616acc3c1a9))\r\n* **glob:** point parse errors at the offending argument ([#24362](https://github.com/vitejs/vite/issues/24362)) ([6f76348](https://github.com/vitejs/vite/commit/6f763486cb98fa467abca57560164c3e2411148d))\r\n\r\n### Bug Fixes\r\n\r\n* add PluginContext.markNotCacheable with a dummy implementation to fix type error ([#24383](https://github.com/vitejs/vite/issues/24383)) ([0151fb8](https://github.com/vitejs/vite/commit/0151fb81e3202bade6e8b62caeafa195f28150fb))\r\n* **build:** escape inline chunk import maps ([#24392](https://github.com/vitejs/vite/issues/24392)) ([b021d81](https://github.com/vitejs/vite/commit/b021d811b97b565993924d8711a1162926ad4d52))\r\n* **bundled-dev:** handle dev engine rejections after the server is closed ([#24281](https://github.com/vitejs/vite/issues/24281)) ([38cc8c9](https://github.com/vitejs/vite/commit/38cc8c97838c2744e3052dbf999025d40243f13b))\r\n* **bundled-dev:** keep the query and hash on emitted asset URLs ([#24305](https://github.com/vitejs/vite/issues/24305)) ([60244e1](https://github.com/vitejs/vite/commit/60244e1fa209bfdfa215d1c2c7eda14a17c896cc))\r\n* **bundled-dev:** run plugin transforms on `?url` CSS (fix [#22863](https://github.com/vitejs/vite/issues/22863)) ([#24302](https://github.com/vitejs/vite/issues/24302)) ([ca32469](https://github.com/vitejs/vite/commit/ca32469c959b7515390db3bb671c196584c6129d))\r\n* **bundled-dev:** update `?init` wasm imports when the wasm file changes ([#24346](https://github.com/vitejs/vite/issues/24346)) ([61ee118](https://github.com/vitejs/vite/commit/61ee1180994bcfe246175e4b3f06bf01d4226770))\r\n* **cli:** clear stale command locks held by inaccessible processes ([#24421](https://github.com/vitejs/vite/issues/24421)) ([0986a91](https://github.com/vitejs/vite/commit/0986a918bcc8a2e9233e94b06842918198e9eadb))\r\n* **css:** omit generated CSS `?url` modules from sourcemaps ([#24435](https://github.com/vitejs/vite/issues/24435)) ([2931c57](https://github.com/vitejs/vite/commit/2931c57098f45865f488d5a1eb2cbca912834a28))\r\n* **deps:** update all non-major dependencies ([#24431](https://github.com/vitejs/vite/issues/24431)) ([694a698](https://github.com/vitejs/vite/commit/694a698c9a8fb92dadbe17999474f5b4aa6a7339))\r\n* **preview:** close the preview server when it fails to start ([#24322](https://github.com/vitejs/vite/issues/24322)) ([f640954](https://github.com/vitejs/vite/commit/f6409546af8c321e4c70bd8dbe2fa5391a529981))\r\n* **server:** load errors were missing the module id ([#24308](https://github.com/vitejs/vite/issues/24308)) ([5213600](https://github.com/vitejs/vite/commit/5213600f6b99c1e2c2c27b931a5cbf985e5baf4b))\r\n* **server:** resolve waitForRequestsIdle on close ([#24434](https://github.com/vitejs/vite/issues/24434)) ([3b79358](https://github.com/vitejs/vite/commit/3b79358d5d659fa7195ef7a5e992925849f5beeb))\r\n* **worker:** isolate worker output by build environment (fix [#24405](https://github.com/vitejs/vite/issues/24405)) ([#24406](https://github.com/vitejs/vite/issues/24406)) ([1a87545](https://github.com/vitejs/vite/commit/1a875450cf274ed4427e778993e0ddfd704bd712))\r\n\r\n### Code Refactoring\r\n\r\n* vendor etag implementation ([#24037](https://github.com/vitejs/vite/issues/24037)) ([a94217f](https://github.com/vitejs/vite/commit/a94217f563098f90c9e8f2d80dfc4750823e1bf3))\r\n",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
     "id": "clauderic/dnd-kit#479566008",
     "library": "dnd-kit",
     "repository": "clauderic/dnd-kit",
@@ -2951,7 +2985,33 @@
       "summary": "",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "12699",
+        "category": "bugfix",
+        "title": "クエリキャッシュ削除時のリスト更新の最適化",
+        "summary": "クエリキャッシュのクリア処理をbatchでラップし、削除されたクエリごとの更新ではなくリスト更新を1回にまとめました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "12706",
+        "category": "bugfix",
+        "title": "キャッシュイベントのマイクロタスク統合",
+        "summary": "クエリおよびミューテーションのキャッシュイベントをマイクロタスク単位で統合し、clearやremoveQueries呼び出し時のリスト更新を1回にまとめました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "deps-query-core-5.108.5",
+        "category": "other",
+        "title": "依存ライブラリの更新",
+        "summary": "@tanstack/query-core を 5.108.5 に更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/query#470283521",
