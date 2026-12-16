@@ -11,10 +11,76 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "移行作業は不要です。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "vite-8-4-4-feature-24451",
+        "category": "feature",
+        "title": "Workerオプションおよび/publicインポートエラーの位置表示改善",
+        "summary": "Workerのオプションや/publicからのインポートエラー時に、ソースコード上の発生位置を指し示すように変更しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "vite-8-4-4-bugfix-23944",
+        "category": "bugfix",
+        "title": "バンドルモードにおけるインポート済みアセットの監視修正",
+        "summary": "バンドルモードにおいてインポートされたアセットが正しく監視されるように修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "vite-8-4-4-bugfix-24365",
+        "category": "bugfix",
+        "title": "bundled-devにおけるフォールバックページの競合状態の修正",
+        "summary": "bundled-devのフォールバックページで発生していた競合状態（レースコンディション）を修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "vite-8-4-4-bugfix-24432",
+        "category": "bugfix",
+        "title": "Rolldown関連依存関係の更新",
+        "summary": "Rolldownに関連する依存パッケージを最新版に更新しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "vite-8-4-4-bugfix-24441",
+        "category": "bugfix",
+        "title": "開発時のネイティブimport globプラグインでのソースマップ有効化",
+        "summary": "開発環境においてネイティブのimport globプラグインでソースマップが有効になるよう修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "vite-8-4-4-bugfix-24444",
+        "category": "bugfix",
+        "title": "server.sourcemapIgnoreListのignoreListへの適用",
+        "summary": "server.sourcemapIgnoreListの設定がignoreListに対しても適用されるように修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "vite-8-4-4-refactor-24388",
+        "category": "other",
+        "title": "HTML事前変換でのenvironment.warmupRequestの使用",
+        "summary": "HTML事前変換処理においてenvironment.warmupRequestを使用するよう内部コードをリファクタリングしました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "vite-8-4-4-test-24439",
+        "category": "other",
+        "title": "テストコードにおけるforループ使用の統一",
+        "summary": "describe.forおよびdescribe.eachに代わり、forループを一貫して使用するようにテストコードを修正しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "mswjs/msw#482529151",
@@ -31,7 +97,25 @@
       "summary": "",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "2852",
+        "category": "bugfix",
+        "title": "ワーカー: ネストされたクライアントによるナビゲーションの解決",
+        "summary": "ネストされたクライアントから開始されたナビゲーション処理が正常に解決されるよう修正されました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "2851",
+        "category": "bugfix",
+        "title": "ワーカー: 有効化時のワーカーメッセージのサブスクライブ",
+        "summary": "ワーカーを有効化した際にワーカーメッセージをサブスクライブするように修正されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "vitejs/vite#481368880",
@@ -45,10 +129,60 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "移行作業は不要です。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "fix-svelte-js-mount-target-24351",
+        "category": "bugfix",
+        "title": "Svelte JSマウントターゲットの型定義修正",
+        "summary": "create-viteのSvelteテンプレートにおけるJSマウントターゲットの型定義を修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "deps-update-non-major-24252",
+        "category": "bugfix",
+        "title": "メジャー以外の依存関係の更新 (#24252)",
+        "summary": "メジャーバージョン以外の依存パッケージを最新に更新しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "deps-update-non-major-24335",
+        "category": "bugfix",
+        "title": "メジャー以外の依存関係の更新 (#24335)",
+        "summary": "メジャーバージョン以外の依存パッケージを最新に更新しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "deps-update-non-major-24431",
+        "category": "bugfix",
+        "title": "メジャー以外の依存関係の更新 (#24431)",
+        "summary": "メジャーバージョン以外の依存パッケージを最新に更新しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "deps-update-rolldown-24341",
+        "category": "bugfix",
+        "title": "Rolldown関連の依存関係の更新",
+        "summary": "Rolldownに関連する依存パッケージを更新しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "fallback-es-module-lexer-wasm-simd-24234",
+        "category": "bugfix",
+        "title": "WASM SIMD非対応環境でのes-module-lexerフォールバック処理追加",
+        "summary": "WASM SIMDが利用できない環境において、非WASM版のes-module-lexerへフォールバックする機能を追加しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "vitejs/vite#481363860",
@@ -62,10 +196,140 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "移行作業は不要です。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "24124",
+        "category": "feature",
+        "title": "RolldownのchunkImportMap.includeのサポート",
+        "summary": "RolldownのchunkImportMap.includeオプションをビルド設定でサポートしました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "24362",
+        "category": "feature",
+        "title": "glob構文のパースエラー位置の改善",
+        "summary": "globのパースエラー発生時に問題のある引数を明確に指示するように改善しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "24383",
+        "category": "bugfix",
+        "title": "PluginContext.markNotCacheableの型エラー修正",
+        "summary": "PluginContext.markNotCacheableのダミー実装を追加し、型エラーを修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "24392",
+        "category": "bugfix",
+        "title": "インラインchunk import mapsのエスケープ処理",
+        "summary": "ビルド時にインラインのchunk import mapsを適切にエスケープするように修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "24281",
+        "category": "bugfix",
+        "title": "サーバー停止後の開発エンジン拒否のハンドリング",
+        "summary": "開発サーバー終了後に発生する開発エンジンのPromise拒否を適切に捕捉・ハンドリングするように修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "24305",
+        "category": "bugfix",
+        "title": "出力アセットURLのクエリとハッシュの保持",
+        "summary": "出力されるアセットURLに含まれるクエリパラメータおよびハッシュフラグメントを保持するように修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "24302",
+        "category": "bugfix",
+        "title": "?url付きCSSへのプラグイン変換適用",
+        "summary": "?urlクエリが付与されたCSSインポートに対してプラグインのtransformを実行するように修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "24346",
+        "category": "bugfix",
+        "title": "WASMファイル変更時の?initインポート更新",
+        "summary": "WebAssemblyファイルの変更時に?initによるWASMインポートが自動更新されるように修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "24421",
+        "category": "bugfix",
+        "title": "アクセス不能なプロセスによるコマンドロックのクリア",
+        "summary": "すでにアクセス不能となったプロセスが保持している古いコマンドロックを解除するように修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "24435",
+        "category": "bugfix",
+        "title": "生成されたCSS ?url モジュールのソースマップ除外",
+        "summary": "生成されたCSSの?urlモジュールをソースマップから除外するように修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "24431",
+        "category": "bugfix",
+        "title": "マイナー・パッチ依存関係の更新",
+        "summary": "メジャーバージョン以外のすべての依存パッケージを更新しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "24322",
+        "category": "bugfix",
+        "title": "プレビューサーバー起動失敗時のクローズ処理",
+        "summary": "プレビューサーバーの起動に失敗した際、適切にサーバーリソースをクローズするように修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "24308",
+        "category": "bugfix",
+        "title": "ロードエラー時のモジュールIDの付与",
+        "summary": "サーバーでのロードエラー発生時に失われていたモジュールIDを含めるように修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "24434",
+        "category": "bugfix",
+        "title": "サーバー停止時のwaitForRequestsIdle解決",
+        "summary": "開発サーバーのクローズ時にwaitForRequestsIdleのPromiseを解決するように修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "24406",
+        "category": "bugfix",
+        "title": "ビルド環境ごとのWorker出力の分離",
+        "summary": "ビルド環境ごとにWeb Workerの出力結果を分離するように修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "24037",
+        "category": "other",
+        "title": "etag実装の内包化",
+        "summary": "外部パッケージ依存を減らすためetagの実装を内部に内包（ベンダー化）しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "clauderic/dnd-kit#479566008",
@@ -3002,7 +3266,25 @@
       "summary": "",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "12749",
+        "category": "bugfix",
+        "title": "experimental_createQueryPersisterにおけるタイマー処理の修正",
+        "summary": "experimental_createQueryPersister内でnotifyManager.scheduleの代わりにsetTimeout(..., 0)を使用し、マイクロタスクスケジューラ設定時でも状態が正しく適用されてから永続化やコールバックが実行されるよう修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "deps-query-core-5.108.5",
+        "category": "other",
+        "title": "依存パッケージの更新",
+        "summary": "@tanstack/query-coreが5.108.5に更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/query#470283555",
@@ -3059,10 +3341,20 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "移行作業は不要です。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "dep-update-query-core-5-108-5",
+        "category": "other",
+        "title": "依存関係の更新",
+        "summary": "@tanstack/query-coreがバージョン5.108.5に更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/query#470283498",
@@ -3079,7 +3371,25 @@
       "summary": "",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "12757",
+        "category": "performance",
+        "title": "フェッチ数とミューテーション状態のキャッシュ通知の集約",
+        "summary": "ReactおよびPreactのサブスクリプションがバーストごとに最新スナップショットを1回だけ読み取るよう、フェッチ数とミューテーション状態のキャッシュ通知を統合・集約しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "dep-update-query-core",
+        "category": "other",
+        "title": "依存関係の更新",
+        "summary": "@tanstack/query-core が 5.108.5 に更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/query#470283465",
@@ -3096,7 +3406,17 @@
       "summary": "",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "update-dep-query-core-5-108-5",
+        "category": "other",
+        "title": "@tanstack/query-core の更新",
+        "summary": "依存ライブラリ @tanstack/query-core が 5.108.5 に更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/query#470283391",
@@ -3110,10 +3430,36 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "移行作業は不要です。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "12757",
+        "category": "performance",
+        "title": "キャッシュ通知の集約処理による最適化",
+        "summary": "フェッチ数およびミューテーション状態のキャッシュ通知をバーストごとに集約し、ReactやPreactのサブスクリプションが一度に最新スナップショットを効率よく読み取れるように修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "12743",
+        "category": "bugfix",
+        "title": "MutationObserver構築時の不要なイベント発火の修正",
+        "summary": "MutationObserverのインスタンス生成時にobserverOptionsUpdatedが誤って通知されないよう修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "12598",
+        "category": "bugfix",
+        "title": "QueriesObserverでのthrowOnError失敗時の通知修正",
+        "summary": "全体の結合結果に変更がない場合でも、throwOnErrorオプションが有効なクエリが失敗した際にリスナーへ正しく通知されるよう修正しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/query#470283363",
@@ -3127,10 +3473,11 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "このリリースには変更が含まれていないため、移行作業は不要です。",
       "steps": []
     },
-    "changes": []
+    "changes": [],
+    "aiAnalyzed": true
   },
   {
     "id": "mswjs/msw#469910736",
