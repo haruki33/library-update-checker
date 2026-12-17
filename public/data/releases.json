@@ -1,5 +1,164 @@
 [
   {
+    "id": "remix-run/react-router#485192534",
+    "library": "React Router",
+    "repository": "remix-run/react-router",
+    "version": "react-router@8.5.5",
+    "publishedAt": "2026-12-16T17:28:27Z",
+    "url": "https://github.com/remix-run/react-router/releases/tag/react-router%408.5.5",
+    "releaseNotes": "See the changelog for release notes: https://github.com/remix-run/react-router/blob/main/CHANGELOG.md#v855",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "移行作業は不要です。",
+      "steps": []
+    },
+    "changes": [],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "remix-run/react-router#485182721",
+    "library": "React Router",
+    "repository": "remix-run/react-router",
+    "version": "react-router@7.18.8",
+    "publishedAt": "2026-12-16T17:20:52Z",
+    "url": "https://github.com/remix-run/react-router/releases/tag/react-router%407.18.8",
+    "releaseNotes": "See the changelog for release notes: https://github.com/remix-run/react-router/blob/v7/CHANGELOG.md#v7188",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "移行手順は不要です。",
+      "steps": []
+    },
+    "changes": [],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "vitest-dev/vitest#484600506",
+    "library": "Vitest",
+    "repository": "vitest-dev/vitest",
+    "version": "v5.2.0-beta.3",
+    "publishedAt": "2026-12-16T10:16:04Z",
+    "url": "https://github.com/vitest-dev/vitest/releases/tag/v5.2.0-beta.3",
+    "releaseNotes": "### &nbsp;&nbsp;&nbsp;🚀 Features\n\n- **experimental**: Add `random.draw` &nbsp;-&nbsp; by @sheremet-va in https://github.com/vitest-dev/vitest/issues/12258 [<samp>(93e9e)</samp>](https://github.com/vitest-dev/vitest/commit/93e9e64aa)\n\n### &nbsp;&nbsp;&nbsp;🐞 Bug Fixes\n\n- Preserve underlying mock behavior with `vi.when` &nbsp;-&nbsp; by @macarie in https://github.com/vitest-dev/vitest/issues/12214 [<samp>(8871f)</samp>](https://github.com/vitest-dev/vitest/commit/8871f2e50)\n- Don&#39;t fail on events after environment is torn down &nbsp;-&nbsp; by @sheremet-va in https://github.com/vitest-dev/vitest/issues/12278 [<samp>(fed80)</samp>](https://github.com/vitest-dev/vitest/commit/fed8051b8)\n- **cli**: Validate arguments in parseCLI &nbsp;-&nbsp; by @shawnrruss in https://github.com/vitest-dev/vitest/issues/12252 and https://github.com/vitest-dev/vitest/issues/12284 [<samp>(dd1ca)</samp>](https://github.com/vitest-dev/vitest/commit/dd1caa81f)\n- **client**: Prevent waitForConnection from returning a promise from an earlier reconnect attempt &nbsp;-&nbsp; by @RSWilli in https://github.com/vitest-dev/vitest/issues/12304 [<samp>(672f9)</samp>](https://github.com/vitest-dev/vitest/commit/672f9e218)\n- **coverage**: V8 to not ignore SSR import property reads &nbsp;-&nbsp; by @AriPerkkio in https://github.com/vitest-dev/vitest/issues/12299 [<samp>(43ab2)</samp>](https://github.com/vitest-dev/vitest/commit/43ab258e1)\n- **deps**: Update all non-major dependencies &nbsp;-&nbsp; by @sheremet-va in https://github.com/vitest-dev/vitest/issues/12290 [<samp>(00b11)</samp>](https://github.com/vitest-dev/vitest/commit/00b11598f)\n- **experimental**: Reserve `vitest:` labels &nbsp;-&nbsp; by @sheremet-va in https://github.com/vitest-dev/vitest/issues/12256 [<samp>(ff84e)</samp>](https://github.com/vitest-dev/vitest/commit/ff84e3016)\n- **pool**: Don&#39;t recycle vm workers for garbage &nbsp;-&nbsp; by @maschwenk in https://github.com/vitest-dev/vitest/issues/12075 and https://github.com/vitest-dev/vitest/issues/12266 [<samp>(22942)</samp>](https://github.com/vitest-dev/vitest/commit/22942f4fc)\n- **watch**: Rerun files after resetting the filename filter &nbsp;-&nbsp; by @magurotuna in https://github.com/vitest-dev/vitest/issues/12296 [<samp>(12c55)</samp>](https://github.com/vitest-dev/vitest/commit/12c5501cf)\n\n### &nbsp;&nbsp;&nbsp;🏎 Performance\n\n- **browser**:\n  - Speed up framework package detection &nbsp;-&nbsp; by @avihaymenahem0 and **avihay menahem** in https://github.com/vitest-dev/vitest/issues/12255 and https://github.com/vitest-dev/vitest/issues/12261 [<samp>(1b61f)</samp>](https://github.com/vitest-dev/vitest/commit/1b61f2d07)\n- **experimental**:\n  - Make the shrink search faster &nbsp;-&nbsp; by @sheremet-va in https://github.com/vitest-dev/vitest/issues/12262 [<samp>(45189)</samp>](https://github.com/vitest-dev/vitest/commit/451894999)\n  - Resume shrinking from the last accepted draw &nbsp;-&nbsp; by @sheremet-va in https://github.com/vitest-dev/vitest/issues/12318 [<samp>(47e2e)</samp>](https://github.com/vitest-dev/vitest/commit/47e2eb185)\n\n##### &nbsp;&nbsp;&nbsp;&nbsp;[View changes on GitHub](https://github.com/vitest-dev/vitest/compare/v5.2.0-beta.2...v5.2.0-beta.3)",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "破壊的変更はないため、特別な移行作業は不要です。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "experimental-random-draw",
+        "category": "feature",
+        "title": "experimental: random.draw の追加",
+        "summary": "実験的機能として random.draw を追加しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "vi-when-preserve-mock-behavior",
+        "category": "bugfix",
+        "title": "vi.when におけるモック動作の保持",
+        "summary": "vi.when 使用時に元のモックの動作が維持されるように修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "env-teardown-events",
+        "category": "bugfix",
+        "title": "環境破棄後のイベントエラー防止",
+        "summary": "テスト環境が破棄された後に発生するイベントでエラーにならないよう修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "cli-validate-parse-cli",
+        "category": "bugfix",
+        "title": "cli: parseCLI での引数検証",
+        "summary": "parseCLI で引数を検証するように修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "client-wait-for-connection-reconnect",
+        "category": "bugfix",
+        "title": "client: waitForConnection の再接続 Promise 返却防止",
+        "summary": "waitForConnection が過去の再接続試行の Promise を返さないように修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "coverage-v8-ssr-import",
+        "category": "bugfix",
+        "title": "coverage: V8 カバレッジでの SSR インポート読み込み修正",
+        "summary": "V8 カバレッジにおいて SSR インポートプロパティの読み込みが無視されないよう修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "deps-update-non-major",
+        "category": "bugfix",
+        "title": "deps: メジャー以外の依存関係更新",
+        "summary": "メジャーバージョン以外の依存関係を最新に更新しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "experimental-reserve-vitest-labels",
+        "category": "bugfix",
+        "title": "experimental: vitest: ラベルの予約",
+        "summary": "実験的機能において vitest: ラベルを予約するように変更しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "pool-vm-workers-recycle",
+        "category": "bugfix",
+        "title": "pool: vm ワーカーの再利用抑制",
+        "summary": "ガベージに対して vm ワーカーを再利用しないよう修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "watch-rerun-reset-filename-filter",
+        "category": "bugfix",
+        "title": "watch: ファイル名フィルタ解除後のテスト再実行",
+        "summary": "ファイル名フィルタをリセットした際にテストファイルを再実行するよう修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "browser-speed-up-framework-detection",
+        "category": "performance",
+        "title": "browser: フレームワークパッケージ検出の高速化",
+        "summary": "ブラウザモードでのフレームワークパッケージの検出処理を高速化しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "experimental-shrink-search-faster",
+        "category": "performance",
+        "title": "experimental: シュリンク探索の高速化",
+        "summary": "実験的機能におけるシュリンク検索処理を高速化しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "experimental-resume-shrinking",
+        "category": "performance",
+        "title": "experimental: 受理された最後のドローからのシュリンク再開",
+        "summary": "最後に受理されたドローからシュリンク処理を再開することでパフォーマンスを改善しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
     "id": "vitejs/vite#483114713",
     "library": "Vite",
     "repository": "vitejs/vite",
@@ -36185,10 +36344,20 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "移行作業は不要です。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "dep-update-react-query-5-102-1",
+        "category": "other",
+        "title": "@tanstack/react-queryの依存関係更新",
+        "summary": "@tanstack/react-queryがバージョン5.102.1に更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/query#375185784",
@@ -36202,10 +36371,20 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "特別な移行手順は不要です。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "dep-update-query-core-5-102-1",
+        "category": "other",
+        "title": "@tanstack/query-core の依存関係更新",
+        "summary": "依存パッケージである @tanstack/query-core をバージョン 5.102.1 に更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/query#375185766",
@@ -36219,10 +36398,20 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "移行手順は不要です。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "update-dependencies-5-102-1",
+        "category": "other",
+        "title": "依存関係の更新",
+        "summary": "@tanstack/query-core および @tanstack/query-persist-client-core が 5.102.1 に更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/query#375185714",
@@ -36236,10 +36425,20 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "移行作業は不要です。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "dep-update-5-102-1",
+        "category": "other",
+        "title": "依存関係の更新",
+        "summary": "内部依存パッケージである@tanstack/query-devtoolsおよび@tanstack/react-queryをバージョン5.102.1に更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/query#375185685",
@@ -36253,10 +36452,20 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "移行作業は不要です。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "update-dep-query-core-51021",
+        "category": "other",
+        "title": "@tanstack/query-core の依存関係更新",
+        "summary": "依存ライブラリである @tanstack/query-core がバージョン 5.102.1 に更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/router#375060830",
@@ -36273,7 +36482,57 @@
       "summary": "",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "8154",
+        "category": "bugfix",
+        "title": "router-core: 重複するパラメータ接頭辞・接尾辞の拒否",
+        "summary": "router-coreにおいて重複するパラメータ接頭辞および接尾辞を拒否するように修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "8135",
+        "category": "bugfix",
+        "title": "start: RsbuildのsplitChunks設定への移行",
+        "summary": "startにおいてRsbuildのsplitChunks設定を使用するように移行しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "8130",
+        "category": "bugfix",
+        "title": "router-core: リロード時のコンテキスト保持",
+        "summary": "router-coreにてリロード処理中もコンテキストが保持されるように修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "8150",
+        "category": "performance",
+        "title": "router-core: クライアントローダーのバンドルサイズ削減",
+        "summary": "router-coreにおけるクライアントローダーのバンドルサイズを削減しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "8132",
+        "category": "performance",
+        "title": "router: 事前構築されたプリロードロケーションの削除",
+        "summary": "事前構築されたプリロードロケーションを削除して最適化を行いました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "8136",
+        "category": "other",
+        "title": "start: Reactプラグインからの冗長なsplitChunks設定の削除",
+        "summary": "Reactプラグインから不要となったsplitChunks設定を削除しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/router#375060819",
