@@ -1,5 +1,490 @@
 [
   {
+    "id": "microsoft/TypeScript#487136088",
+    "library": "TypeScript",
+    "repository": "microsoft/TypeScript",
+    "version": "vscode-typescript/v1.1.0",
+    "publishedAt": "2026-12-17T22:49:26Z",
+    "url": "https://github.com/microsoft/TypeScript/releases/tag/vscode-typescript/v1.1.0",
+    "releaseNotes": "Bundles TypeScript 7.1.2 from commit 936387e23bdb49cda89ab1bd81b8e04b2a7eb077.",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "microsoft/TypeScript#487036349",
+    "library": "TypeScript",
+    "repository": "microsoft/TypeScript",
+    "version": "v7.1.2",
+    "publishedAt": "2026-12-17T21:13:38Z",
+    "url": "https://github.com/microsoft/TypeScript/releases/tag/v7.1.2",
+    "releaseNotes": "Downloads are available on [npm](https://www.npmjs.com/package/typescript/v/7.1.2).",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "特別移行作業は不要です。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "ts-7-1-2-npm-release",
+        "category": "other",
+        "title": "npmでのパッケージ公開",
+        "summary": "TypeScript v7.1.2 が npm よりダウンロード可能になりました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/query#486544194",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "release-2026-12-17-1455",
+    "publishedAt": "2026-12-17T14:55:58Z",
+    "url": "https://github.com/TanStack/query/releases/tag/release-2026-12-17-1455",
+    "releaseNotes": "Release 2026-12-17 14:55\n\n## Changes\n\n### Features\n\n- lit-query: add render method to query controllers (#12861) (9feec3a19) by @fredericbahr\n\n### Fix\n\n- lit-query/mutationOptions: add overloads for options with and without 'mutationKey' (#12839) (3dfcf36b6) by @sukvvon\n- {react,preact,solid}-query-devtools: fall back to the default 'buttonPosition' and 'position' when the props are removed (#12829) (8ad864061) by @sukvvon\n- svelte-query-devtools: skip creating and mounting the devtools when destroyed before '@tanstack/query-devtools' loads (#12815) (f77b5c25f) by @sukvvon\n- vue-query-devtools: fall back to the context 'QueryClient' when the 'client' prop is removed (#12810) (92d70a956) by @sukvvon\n- {solid,svelte}-query-devtools: forward 'client' prop changes after mount (#12802) (52ac2e58b) by @sukvvon\n- query-devtools: apply query details actions and data explorer edits to the current 'client' after it changes (#12803) (95d6c5ed5) by @sukvvon\n\n### Refactor\n\n- preact-query/utils: remove unused 'useSyncExternalStoreWithSelector' (#12811) (469410559) by @sukvvon\n\n### Chore\n\n- *: update 'oxlint' to v1.98.0 and 'oxfmt' to v0.83.0, and switch 'check-property-names' to native (#12838) (cc65113e3) by @sukvvon\n- package.json: update 'oxfmt' to v0.82.0 (#12698) (56db3b870) by @sukvvon\n- oxlint.config: port 'no-undef' and 'react/require-render-return' to 'preactConfig' and spread its 'env' in preact packages (#12797) (d817e18a7) by @sukvvon\n- oxlint.config: update 'oxlint' to v1.97.0 and switch 6 jsdoc rules to native (#12790) (e5e5f4d80) by @sukvvon\n- oxlint: disallow focused Vitest tests in the shared config (#12792) (891066f5b) by @manudeli\n- nx.json: run 'test:types' after the project's own 'build' (#12781) (05996272d) by @TkDodo\n\n\n## Packages\n\n- @tanstack/angular-query@5.108.8\n- @tanstack/angular-query-devtools@5.108.8\n- @tanstack/angular-query-persist-client@5.108.8\n- @tanstack/eslint-plugin-query@5.108.8\n- @tanstack/lit-query@0.3.0\n- @tanstack/preact-query@5.108.8\n- @tanstack/preact-query-devtools@5.108.8\n- @tanstack/preact-query-persist-client@5.108.8\n- @tanstack/query-async-storage-persister@5.108.8\n- @tanstack/query-broadcast-client-experimental@5.108.8\n- @tanstack/query-core@5.108.8\n- @tanstack/query-devtools@5.108.8\n- @tanstack/query-persist-client-core@5.108.8\n- @tanstack/query-sync-storage-persister@5.108.8\n- @tanstack/react-query@5.108.8\n- @tanstack/react-query-devtools@5.108.8\n- @tanstack/react-query-next-experimental@5.108.8\n- @tanstack/react-query-persist-client@5.108.8\n- @tanstack/solid-query@5.108.8\n- @tanstack/solid-query-devtools@5.108.8\n- @tanstack/solid-query-persist-client@5.108.8\n- @tanstack/svelte-query@6.4.11\n- @tanstack/svelte-query-devtools@6.4.11\n- @tanstack/svelte-query-persist-client@6.4.11\n- @tanstack/vue-query@5.108.8\n- @tanstack/vue-query-devtools@6.4.11\n",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "このリリースには破壊的変更は含まれておらず、特別な移行作業は不要です。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "12861",
+        "category": "feature",
+        "title": "lit-query: クエリコントローラーにrenderメソッドを追加",
+        "summary": "lit-queryのクエリコントローラーにrenderメソッドが追加されました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "12839",
+        "category": "bugfix",
+        "title": "lit-query/mutationOptions: mutationKey有無の型オーバーロードを追加",
+        "summary": "mutationKeyがある場合とない場合の両方に対応する型オーバーロードを追加しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "12829",
+        "category": "bugfix",
+        "title": "query-devtools: props削除時のフォールバック処理追加",
+        "summary": "react、preact、solidのdevtoolsにおいて、propsが削除された場合にデフォルトのbuttonPositionおよびpositionへフォールバックするよう修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "12815",
+        "category": "bugfix",
+        "title": "svelte-query-devtools: ロード前の破棄時の処理スキップ",
+        "summary": "devtoolsパッケージがロードされる前にコンポーネントが破棄された場合、作成とマウント処理をスキップするように修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "12810",
+        "category": "bugfix",
+        "title": "vue-query-devtools: クライアントprop削除時のフォールバック",
+        "summary": "clientプロパティが削除された際にコンテキストのQueryClientにフォールバックするよう修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "12802",
+        "category": "bugfix",
+        "title": "solid/svelte-query-devtools: マウント後のclient変更追従",
+        "summary": "マウント後にclientプロパティが変更された場合、その変更を転送するように修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "12803",
+        "category": "bugfix",
+        "title": "query-devtools: client変更時のデータ操作適用先修正",
+        "summary": "client変更後、クエリ詳細のアクションやデータエクスプローラーでの編集が新しいclientに適用されるよう修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "12811",
+        "category": "other",
+        "title": "preact-query: 未使用関数の削除",
+        "summary": "未使用のuseSyncExternalStoreWithSelectorを削除しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/query#486543672",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/react-query-persist-client@5.108.8",
+    "publishedAt": "2026-12-17T14:55:34Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/react-query-persist-client%405.108.8",
+    "releaseNotes": "### Patch Changes\n\n- Updated dependencies []:\n  - @tanstack/query-persist-client-core@5.108.8\n  - @tanstack/react-query@5.108.8",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "dep-update-5.108.8",
+        "category": "other",
+        "title": "依存ライブラリの更新",
+        "summary": "@tanstack/query-persist-client-coreおよび@tanstack/react-queryをバージョン5.108.8に更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/query#486543589",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/react-query-next-experimental@5.108.8",
+    "publishedAt": "2026-12-17T14:55:31Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/react-query-next-experimental%405.108.8",
+    "releaseNotes": "### Patch Changes\n\n- Updated dependencies []:\n  - @tanstack/react-query@5.108.8",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "移行作業は不要です。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "dep-update-react-query-5-108-8",
+        "category": "other",
+        "title": "依存関係の更新",
+        "summary": "@tanstack/react-query のバージョンを 5.108.8 に更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/query#486543509",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/react-query-devtools@5.108.8",
+    "publishedAt": "2026-12-17T14:55:28Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/react-query-devtools%405.108.8",
+    "releaseNotes": "### Patch Changes\n\n- [#12829](https://github.com/TanStack/query/pull/12829) [`8ad8640`](https://github.com/TanStack/query/commit/8ad8640617b67ecc0b7a4786683dbc9bf31c2d94) - Reset the devtools to the default `buttonPosition` and `position` when those props are removed after mount, as the Vue, Angular and Svelte devtools do, instead of keeping the removed values.\n- Updated dependencies [[`95d6c5e`](https://github.com/TanStack/query/commit/95d6c5ed5ab0ba2971ab92848be6669d148cdd3e)]:\n  - @tanstack/query-devtools@5.108.8\n  - @tanstack/react-query@5.108.8",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "移行手順はありません。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "12829",
+        "category": "bugfix",
+        "title": "マウント後のプロパティ削除時にDevtoolsの位置をデフォルトへリセット",
+        "summary": "マウント後に buttonPosition や position プロパティが削除された場合、以前の設定値を保持するのではなく、デフォルトの位置にリセットするように修正されました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "deps-update-5.108.8",
+        "category": "other",
+        "title": "依存ライブラリの更新",
+        "summary": "@tanstack/query-devtools および @tanstack/react-query が 5.108.8 に更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/query#486543437",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/query-sync-storage-persister@5.108.8",
+    "publishedAt": "2026-12-17T14:55:25Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/query-sync-storage-persister%405.108.8",
+    "releaseNotes": "### Patch Changes\n\n- Updated dependencies []:\n  - @tanstack/query-core@5.108.8\n  - @tanstack/query-persist-client-core@5.108.8",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "移行手順はありません。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "change-5.108.8-dep-update",
+        "category": "other",
+        "title": "依存ライブラリの更新",
+        "summary": "@tanstack/query-coreおよび@tanstack/query-persist-client-coreをバージョン5.108.8に更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/query#486543364",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/query-async-storage-persister@5.108.8",
+    "publishedAt": "2026-12-17T14:55:22Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/query-async-storage-persister%405.108.8",
+    "releaseNotes": "### Patch Changes\n\n- Updated dependencies []:\n  - @tanstack/query-core@5.108.8\n  - @tanstack/query-persist-client-core@5.108.8",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "移行作業は必要ありません。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "deps-update-5-108-8",
+        "category": "other",
+        "title": "依存関係の更新",
+        "summary": "@tanstack/query-core および @tanstack/query-persist-client-core をバージョン 5.108.8 に更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/query#486543297",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/preact-query-persist-client@5.108.8",
+    "publishedAt": "2026-12-17T14:55:19Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/preact-query-persist-client%405.108.8",
+    "releaseNotes": "### Patch Changes\n\n- Updated dependencies [[`4694105`](https://github.com/TanStack/query/commit/4694105592e18ec96307e73e90f49e90f491aea3)]:\n  - @tanstack/preact-query@5.108.8\n  - @tanstack/query-persist-client-core@5.108.8",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "このリリースには移行作業は必要ありません。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "update-dependencies-5-108-8",
+        "category": "other",
+        "title": "依存関係の更新",
+        "summary": "@tanstack/preact-query および @tanstack/query-persist-client-core をバージョン 5.108.8 に更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/query#486543227",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/preact-query-devtools@5.108.8",
+    "publishedAt": "2026-12-17T14:55:16Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/preact-query-devtools%405.108.8",
+    "releaseNotes": "### Patch Changes\n\n- [#12829](https://github.com/TanStack/query/pull/12829) [`8ad8640`](https://github.com/TanStack/query/commit/8ad8640617b67ecc0b7a4786683dbc9bf31c2d94) - Reset the devtools to the default `buttonPosition` and `position` when those props are removed after mount, as the Vue, Angular and Svelte devtools do, instead of keeping the removed values.\n- Updated dependencies [[`95d6c5e`](https://github.com/TanStack/query/commit/95d6c5ed5ab0ba2971ab92848be6669d148cdd3e), [`4694105`](https://github.com/TanStack/query/commit/4694105592e18ec96307e73e90f49e90f491aea3)]:\n  - @tanstack/query-devtools@5.108.8\n  - @tanstack/preact-query@5.108.8",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "移行作業は不要です。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "12829",
+        "category": "bugfix",
+        "title": "プロップ削除時にDevtoolsの位置をデフォルトへリセット",
+        "summary": "マウント後に buttonPosition や position プロパティが削除された際、以前の設定値を保持し続けずデフォルト位置へリセットされるように修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "deps-5-108-8",
+        "category": "other",
+        "title": "依存ライブラリの更新",
+        "summary": "@tanstack/query-devtools および @tanstack/preact-query をバージョン 5.108.8 に更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/query#486542781",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/react-query@5.108.8",
+    "publishedAt": "2026-12-17T14:54:58Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/react-query%405.108.8",
+    "releaseNotes": "### Patch Changes\n\n- Updated dependencies []:\n  - @tanstack/query-core@5.108.8",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "TanStack/query#486542719",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/query-persist-client-core@5.108.8",
+    "publishedAt": "2026-12-17T14:54:56Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/query-persist-client-core%405.108.8",
+    "releaseNotes": "### Patch Changes\n\n- Updated dependencies []:\n  - @tanstack/query-core@5.108.8",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "TanStack/query#486542631",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/query-devtools@5.108.8",
+    "publishedAt": "2026-12-17T14:54:52Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/query-devtools%405.108.8",
+    "releaseNotes": "### Patch Changes\n\n- [#12803](https://github.com/TanStack/query/pull/12803) [`95d6c5e`](https://github.com/TanStack/query/commit/95d6c5ed5ab0ba2971ab92848be6669d148cdd3e) - Apply the query details actions and data explorer edits to the current `QueryClient` after the devtools client changes, instead of the client the details were opened with.\n- Updated dependencies []:\n  - @tanstack/query-core@5.108.8",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "TanStack/query#486542553",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/query-broadcast-client-experimental@5.108.8",
+    "publishedAt": "2026-12-17T14:54:49Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/query-broadcast-client-experimental%405.108.8",
+    "releaseNotes": "### Patch Changes\n\n- Updated dependencies []:\n  - @tanstack/query-core@5.108.8",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "TanStack/query#486542471",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/preact-query@5.108.8",
+    "publishedAt": "2026-12-17T14:54:46Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/preact-query%405.108.8",
+    "releaseNotes": "### Patch Changes\n\n- [#12811](https://github.com/TanStack/query/pull/12811) [`4694105`](https://github.com/TanStack/query/commit/4694105592e18ec96307e73e90f49e90f491aea3) - Remove the unused internal `useSyncExternalStoreWithSelector` helper.\n- Updated dependencies []:\n  - @tanstack/query-core@5.108.8",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "TanStack/query#486542387",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/lit-query@0.3.0",
+    "publishedAt": "2026-12-17T14:54:43Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/lit-query%400.3.0",
+    "releaseNotes": "### Minor Changes\n\n- [#12861](https://github.com/TanStack/query/pull/12861) [`9feec3a`](https://github.com/TanStack/query/commit/9feec3a19124a155af548db2e2c7f7499197d8fc) - Add render method to controllers based on Tasks API\n\n### Patch Changes\n\n- [#12839](https://github.com/TanStack/query/pull/12839) [`3dfcf36`](https://github.com/TanStack/query/commit/3dfcf36b669dd86f6591a2947a60f137cc885d56) - Add `mutationOptions` overloads for options with and without a `mutationKey`, so options without a `mutationKey` can no longer be passed as filters to `useIsMutating`, `useMutationState` or `queryClient.isMutating`, where they would match every mutation.\n- Updated dependencies []:\n  - @tanstack/query-core@5.108.8",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "TanStack/query#486542248",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/query-core@5.108.8",
+    "publishedAt": "2026-12-17T14:54:37Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/query-core%405.108.8",
+    "releaseNotes": "No changes in this release.",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "TanStack/query#486542167",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/eslint-plugin-query@5.108.8",
+    "publishedAt": "2026-12-17T14:54:34Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/eslint-plugin-query%405.108.8",
+    "releaseNotes": "No changes in this release.",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "petyosi/react-virtuoso#485885863",
+    "library": "React Virtuoso",
+    "repository": "petyosi/react-virtuoso",
+    "version": "react-virtuoso@4.18.27",
+    "publishedAt": "2026-12-17T05:34:18Z",
+    "url": "https://github.com/petyosi/react-virtuoso/releases/tag/react-virtuoso%404.18.27",
+    "releaseNotes": "### Patch Changes\n\n- [#1621](https://github.com/petyosi/react-virtuoso/pull/1621) [`5025a61`](https://github.com/petyosi/react-virtuoso/commit/5025a61001fef351e12697f56c18205ee7e88f66) Thanks [@erictheswift](https://github.com/erictheswift)! - Stop the timers of a list, table or grid when it unmounts. Server renders, and renders that React discards in Strict Mode, no longer start them. A smooth `scrollToIndex` that starts within 150 ms of another one now reaches its item.\n\n- [#1622](https://github.com/petyosi/react-virtuoso/pull/1622) [`9d824d3`](https://github.com/petyosi/react-virtuoso/commit/9d824d3503d1cae6709155071f23790d095de4d2) Thanks [@DimitrieVatra](https://github.com/DimitrieVatra)! - Keep a list from entering scroll seek mode while it scrolls to its `initialTopMostItemIndex`. The scroll velocity is now measured from the last position of the list, so the first scroll after the initial location is not measured from the top of the list.",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
     "id": "remix-run/react-router#485192534",
     "library": "React Router",
     "repository": "remix-run/react-router",
