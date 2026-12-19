@@ -1,5 +1,351 @@
 [
   {
+    "id": "react-hook-form/react-hook-form#488607987",
+    "library": "React Hook Form",
+    "repository": "react-hook-form/react-hook-form",
+    "version": "v8.0.0-beta.6",
+    "publishedAt": "2026-12-18T23:46:58Z",
+    "url": "https://github.com/react-hook-form/react-hook-form/releases/tag/v8.0.0-beta.6",
+    "releaseNotes": "## ✨ New Features\r\n\r\n- Support explicit `undefined` values with `setValue`, `setValues` and `reset` (#14143)\r\n- Preserve `undefined` properties in form values and submitted data\r\n- Treat missing object properties and `undefined` as equal when tracking dirty state\r\n- Introduce built-in DevTools via `react-hook-form/devtools` (#13909)\r\n\r\n```tsx\r\nimport { DevTool } from 'react-hook-form/devtools';\r\n\r\n<DevTool control={control} />\r\n```\r\n\r\n## ⚡ Performance Improvements\r\n\r\n- Sync v8 with the latest master branch, including all improvements through v7.94.0\r\n- Avoid unnecessary form value copies during state notifications (#14119)\r\n- Reduce state notifications when unregistering fields (#14112, #14117)\r\n- Improve `useFormState` and `Controller` performance (#13945)\r\n- Optimize object cloning (#14051)\r\n- Preserve field array rows when values remain unchanged (#14110, #14139)\r\n\r\n## 🐞 Fixes\r\n\r\n- Improve `reset` and `resetField` with retained values, dirty fields and registrations\r\n- Preserve dirty `undefined` values during reset (#14145)\r\n- Improve field array validation, registration and dirty-state tracking\r\n- Fix stale asynchronous validation results\r\n- Improve `Controller` dirty-state tracking and `shouldUnregister` behavior\r\n- Fix `useWatch` subscriptions and function-valued fields (#14104, #14137, #14144)\r\n- Improve `setValue` and `setValues` consistency\r\n- Fix native validation messages and focus handling\r\n- Support time validation ranges that wrap past midnight (#14141)\r\n- Improve TypeScript field path inference and nullable value support\r\n\r\n## 🧪 Tests\r\n\r\n- Add comprehensive regression coverage for explicit `undefined` values\r\n- Add DevTools unit and end-to-end tests\r\n- Expand coverage for form state, field arrays, validation and reset\r\n\r\n## 📦 Installation\r\n\r\n```bash\r\nnpm install react-hook-form@8.0.0-beta.6\r\n```\r\n\r\nMigration guide: https://react-hook-form.com/migrate-v7-to-v8\r\n\r\n## ❤️ Thank You\r\n\r\nHuge thanks to everyone who contributed to this release and continues to support React Hook Form! 🎉",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "react-hook-form/react-hook-form#488561175",
+    "library": "React Hook Form",
+    "repository": "react-hook-form/react-hook-form",
+    "version": "v7.94.0",
+    "publishedAt": "2026-12-18T22:43:39Z",
+    "url": "https://github.com/react-hook-form/react-hook-form/releases/tag/v7.94.0",
+    "releaseNotes": "## 🐞 Fixes\r\n\r\n- Fix focusing hidden and disabled inputs (#14096)\r\n- Fix `watch` not re-rendering a watched nested field when its parent value changes (#14104)\r\n- Fix `isValid` checks discarding form-level validation results (#14105)\r\n- Fix `register` retaining stale field refs after remounting (#14107)\r\n- Fix `setValues` retaining references to supplied values (#14108)\r\n- Fix `setValues` unnecessarily remounting unchanged field array rows (#14110)\r\n- Fix `reset` with `keepDirtyValues` submitting an empty object when `shouldUnregister` is enabled (#14113)\r\n- Fix `useFieldArray` displaying resolver errors on newly appended untouched rows (#14114)\r\n- Fix `unregister` not removing fields after `reset` with `keepValues` (#14118)\r\n- Fix `setValue` splitting `File` and `Blob` values in `dirtyFields` (#14121)\r\n- Fix `useFieldArray` validation rules not being applied after remounting (#14127)\r\n- Fix `useFieldArray` resolving negative removal indexes against updated rows (#14129)\r\n- Fix `trigger` not displaying resolver errors immediately after `reset` (#14133)\r\n- Fix `reset` dropping field array names when registrations are retained (#14136)\r\n- Fix `useWatch` invoking function-valued fields (#14137)\r\n- Fix `setValues` changing row IDs when validating an unchanged field array (#14139)\r\n- Fix `useForm` not initialising `formState` from an external `formControl` (#14140)\r\n- Fix `min` and `max` validation for time ranges crossing midnight (#14141)\r\n- Fix `useWatch` not restoring field values after re-registration with `shouldUnregister` (#14144)\r\n- Fix `reset` with `keepDirtyValues` dropping dirty `undefined` values (#14145)\r\n- Fix `reset` with `keepDirtyValues` not updating untouched field array rows when validation rules are provided (#14147)\r\n- Fix `useFieldArray` retaining stale rows when the array is set to `null` (#14149)\r\n- Fix regression issues before release (#14151)\r\n\r\n## ⚡ Performance Improvements\r\n\r\n- Optimise `shouldUnregister` by unregistering unmounted fields in a single call (#14112)\r\n- Optimise `unregister` by combining value and state notifications (#14117)\r\n- Avoid unnecessary form value copying during `useForm` state notifications (#14119)\r\n\r\n## 🧹 Refactors\r\n\r\n- Reuse `iterateFieldsByAction` when updating disabled field state (#14077)\r\n\r\n## 🧪 Tests\r\n\r\n- Expand regression coverage for `reset`, `useFieldArray`, `setValues`, `useWatch`, validation, and dirty state\r\n- Add coverage for overnight time validation, function-valued fields, and `File` and `Blob` dirty tracking\r\n\r\n## 📖 Documentation\r\n\r\n- Update DevTools demo (#14100)\r\n- Clean up repository README files\r\n- Update manually registered checkbox example (#14146)\r\n\r\n## ❤️ Thank You\r\n\r\nThanks to @Chen1098, @oyobbeb, @quant-1729, @dfedoryshchev, @gentil93, @ljjunh, @candymask0712, @JohanesPeterV, @h-zahar, @yorhagengyue, @Puppo, @dielenol, @mohitkale, @acolasso, @amazon-yu, @zigzagdev, @Bembaby and @bluebill1049 for their contributions! 🎉",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "TanStack/query#488331061",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "release-2026-12-18-1846",
+    "publishedAt": "2026-12-18T18:46:45Z",
+    "url": "https://github.com/TanStack/query/releases/tag/release-2026-12-18-1846",
+    "releaseNotes": "Release 2026-12-18 18:46\n\n## Changes\n\n### Fix\n\n- react-query, preact-query: infer pageParams in infinite query results (#12843) (cd5a8ff45) by @solssak\n\n\n## Packages\n\n- @tanstack/angular-query@5.108.9\n- @tanstack/angular-query-devtools@5.108.9\n- @tanstack/angular-query-persist-client@5.108.9\n- @tanstack/eslint-plugin-query@5.108.9\n- @tanstack/lit-query@0.3.1\n- @tanstack/preact-query@5.108.9\n- @tanstack/preact-query-devtools@5.108.9\n- @tanstack/preact-query-persist-client@5.108.9\n- @tanstack/query-async-storage-persister@5.108.9\n- @tanstack/query-broadcast-client-experimental@5.108.9\n- @tanstack/query-core@5.108.9\n- @tanstack/query-devtools@5.108.9\n- @tanstack/query-persist-client-core@5.108.9\n- @tanstack/query-sync-storage-persister@5.108.9\n- @tanstack/react-query@5.108.9\n- @tanstack/react-query-devtools@5.108.9\n- @tanstack/react-query-next-experimental@5.108.9\n- @tanstack/react-query-persist-client@5.108.9\n- @tanstack/solid-query@5.108.9\n- @tanstack/solid-query-devtools@5.108.9\n- @tanstack/solid-query-persist-client@5.108.9\n- @tanstack/svelte-query@6.4.12\n- @tanstack/svelte-query-devtools@6.4.12\n- @tanstack/svelte-query-persist-client@6.4.12\n- @tanstack/vue-query@5.108.9\n- @tanstack/vue-query-devtools@6.4.12\n",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "infer-pageparams-infinite-query",
+        "category": "bugfix",
+        "title": "react-queryおよびpreact-queryにおける無限クエリ結果のpageParams型推論の修正",
+        "summary": "react-queryおよびpreact-queryにおいて、無限クエリ（infinite query）の結果におけるpageParamsの型推論が正しく行われるように修正しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/query#488330655",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/react-query-persist-client@5.108.9",
+    "publishedAt": "2026-12-18T18:46:24Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/react-query-persist-client%405.108.9",
+    "releaseNotes": "### Patch Changes\n\n- Updated dependencies [[`cd5a8ff`](https://github.com/TanStack/query/commit/cd5a8ff455e4e01c85eca127f047072a5ed5fb2e)]:\n  - @tanstack/react-query@5.108.9\n  - @tanstack/query-persist-client-core@5.108.9",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "TanStack/query#488330616",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/react-query-next-experimental@5.108.9",
+    "publishedAt": "2026-12-18T18:46:21Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/react-query-next-experimental%405.108.9",
+    "releaseNotes": "### Patch Changes\n\n- Updated dependencies [[`cd5a8ff`](https://github.com/TanStack/query/commit/cd5a8ff455e4e01c85eca127f047072a5ed5fb2e)]:\n  - @tanstack/react-query@5.108.9",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "dep-update-react-query-5-108-9",
+        "category": "other",
+        "title": "@tanstack/react-query の依存関係更新",
+        "summary": "依存パッケージである @tanstack/react-query を 5.108.9 に更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/query#488330563",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/react-query-devtools@5.108.9",
+    "publishedAt": "2026-12-18T18:46:18Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/react-query-devtools%405.108.9",
+    "releaseNotes": "### Patch Changes\n\n- Updated dependencies [[`cd5a8ff`](https://github.com/TanStack/query/commit/cd5a8ff455e4e01c85eca127f047072a5ed5fb2e)]:\n  - @tanstack/react-query@5.108.9\n  - @tanstack/query-devtools@5.108.9",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "TanStack/query#488330506",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/query-sync-storage-persister@5.108.9",
+    "publishedAt": "2026-12-18T18:46:15Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/query-sync-storage-persister%405.108.9",
+    "releaseNotes": "### Patch Changes\n\n- Updated dependencies []:\n  - @tanstack/query-core@5.108.9\n  - @tanstack/query-persist-client-core@5.108.9",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "dep-update-5-108-9",
+        "category": "other",
+        "title": "依存関係の更新",
+        "summary": "@tanstack/query-core および @tanstack/query-persist-client-core をバージョン 5.108.9 に更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/query#488330453",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/query-async-storage-persister@5.108.9",
+    "publishedAt": "2026-12-18T18:46:12Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/query-async-storage-persister%405.108.9",
+    "releaseNotes": "### Patch Changes\n\n- Updated dependencies []:\n  - @tanstack/query-core@5.108.9\n  - @tanstack/query-persist-client-core@5.108.9",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "移行作業は必要ありません。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "dep-update-5-108-9",
+        "category": "other",
+        "title": "依存関係の更新",
+        "summary": "@tanstack/query-core および @tanstack/query-persist-client-core をバージョン 5.108.9 に更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/query#488330378",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/preact-query-persist-client@5.108.9",
+    "publishedAt": "2026-12-18T18:46:09Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/preact-query-persist-client%405.108.9",
+    "releaseNotes": "### Patch Changes\n\n- Updated dependencies [[`cd5a8ff`](https://github.com/TanStack/query/commit/cd5a8ff455e4e01c85eca127f047072a5ed5fb2e)]:\n  - @tanstack/preact-query@5.108.9\n  - @tanstack/query-persist-client-core@5.108.9",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "TanStack/query#488330305",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/preact-query-devtools@5.108.9",
+    "publishedAt": "2026-12-18T18:46:06Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/preact-query-devtools%405.108.9",
+    "releaseNotes": "### Patch Changes\n\n- Updated dependencies [[`cd5a8ff`](https://github.com/TanStack/query/commit/cd5a8ff455e4e01c85eca127f047072a5ed5fb2e)]:\n  - @tanstack/preact-query@5.108.9\n  - @tanstack/query-devtools@5.108.9",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "TanStack/query#488329995",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/react-query@5.108.9",
+    "publishedAt": "2026-12-18T18:45:48Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/react-query%405.108.9",
+    "releaseNotes": "### Patch Changes\n\n- [#12843](https://github.com/TanStack/query/pull/12843) [`cd5a8ff`](https://github.com/TanStack/query/commit/cd5a8ff455e4e01c85eca127f047072a5ed5fb2e) - Infer the type of `data.pageParams` from `initialPageParam` in `useInfiniteQuery` and `useSuspenseInfiniteQuery`, including when using `infiniteQueryOptions`. The key returned by `infiniteQueryOptions` now preserves the page parameter type in `getQueryData` and `setQueryData`.\n- Updated dependencies []:\n  - @tanstack/query-core@5.108.9",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "TanStack/query#488329939",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/query-persist-client-core@5.108.9",
+    "publishedAt": "2026-12-18T18:45:45Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/query-persist-client-core%405.108.9",
+    "releaseNotes": "### Patch Changes\n\n- Updated dependencies []:\n  - @tanstack/query-core@5.108.9",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "TanStack/query#488329880",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/query-devtools@5.108.9",
+    "publishedAt": "2026-12-18T18:45:42Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/query-devtools%405.108.9",
+    "releaseNotes": "### Patch Changes\n\n- Updated dependencies []:\n  - @tanstack/query-core@5.108.9",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "TanStack/query#488329837",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/query-broadcast-client-experimental@5.108.9",
+    "publishedAt": "2026-12-18T18:45:39Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/query-broadcast-client-experimental%405.108.9",
+    "releaseNotes": "### Patch Changes\n\n- Updated dependencies []:\n  - @tanstack/query-core@5.108.9",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "TanStack/query#488329783",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/preact-query@5.108.9",
+    "publishedAt": "2026-12-18T18:45:36Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/preact-query%405.108.9",
+    "releaseNotes": "### Patch Changes\n\n- [#12843](https://github.com/TanStack/query/pull/12843) [`cd5a8ff`](https://github.com/TanStack/query/commit/cd5a8ff455e4e01c85eca127f047072a5ed5fb2e) - Infer the type of `data.pageParams` from `initialPageParam` in `useInfiniteQuery` and `useSuspenseInfiniteQuery`, including when using `infiniteQueryOptions`. The key returned by `infiniteQueryOptions` now preserves the page parameter type in `getQueryData` and `setQueryData`.\n- Updated dependencies []:\n  - @tanstack/query-core@5.108.9",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "TanStack/query#488329741",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/lit-query@0.3.1",
+    "publishedAt": "2026-12-18T18:45:33Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/lit-query%400.3.1",
+    "releaseNotes": "### Patch Changes\n\n- Updated dependencies []:\n  - @tanstack/query-core@5.108.9",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "TanStack/query#488329631",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/query-core@5.108.9",
+    "publishedAt": "2026-12-18T18:45:27Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/query-core%405.108.9",
+    "releaseNotes": "No changes in this release.",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "TanStack/query#488329585",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/eslint-plugin-query@5.108.9",
+    "publishedAt": "2026-12-18T18:45:24Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/eslint-plugin-query%405.108.9",
+    "releaseNotes": "No changes in this release.",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
     "id": "microsoft/TypeScript#487136088",
     "library": "TypeScript",
     "repository": "microsoft/TypeScript",
