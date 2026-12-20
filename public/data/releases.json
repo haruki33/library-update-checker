@@ -1,5 +1,32 @@
 [
   {
+    "id": "mswjs/msw#488662639",
+    "library": "MSW",
+    "repository": "mswjs/msw",
+    "version": "v3.0.12",
+    "publishedAt": "2026-12-19T01:11:10Z",
+    "url": "https://github.com/mswjs/msw/releases/tag/v3.0.12",
+    "releaseNotes": "## v3.0.12 (2026-12-19)\n\n### Bug Fixes\n\n- **ws:** remove clients on close to prevent memory leak (#2857) (abc8e47049c033ce4db6f178bbb74a306c50ed05) @kettanaito",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "移行作業は不要です。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "ws-remove-clients-on-close",
+        "category": "bugfix",
+        "title": "WebSocket切断時のメモリリークを修正",
+        "summary": "WebSocket接続がクローズされた際にクライアントを削除し、メモリリークを防ぐように修正しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
     "id": "react-hook-form/react-hook-form#488607987",
     "library": "React Hook Form",
     "repository": "react-hook-form/react-hook-form",
@@ -8,13 +35,57 @@
     "url": "https://github.com/react-hook-form/react-hook-form/releases/tag/v8.0.0-beta.6",
     "releaseNotes": "## ✨ New Features\r\n\r\n- Support explicit `undefined` values with `setValue`, `setValues` and `reset` (#14143)\r\n- Preserve `undefined` properties in form values and submitted data\r\n- Treat missing object properties and `undefined` as equal when tracking dirty state\r\n- Introduce built-in DevTools via `react-hook-form/devtools` (#13909)\r\n\r\n```tsx\r\nimport { DevTool } from 'react-hook-form/devtools';\r\n\r\n<DevTool control={control} />\r\n```\r\n\r\n## ⚡ Performance Improvements\r\n\r\n- Sync v8 with the latest master branch, including all improvements through v7.94.0\r\n- Avoid unnecessary form value copies during state notifications (#14119)\r\n- Reduce state notifications when unregistering fields (#14112, #14117)\r\n- Improve `useFormState` and `Controller` performance (#13945)\r\n- Optimize object cloning (#14051)\r\n- Preserve field array rows when values remain unchanged (#14110, #14139)\r\n\r\n## 🐞 Fixes\r\n\r\n- Improve `reset` and `resetField` with retained values, dirty fields and registrations\r\n- Preserve dirty `undefined` values during reset (#14145)\r\n- Improve field array validation, registration and dirty-state tracking\r\n- Fix stale asynchronous validation results\r\n- Improve `Controller` dirty-state tracking and `shouldUnregister` behavior\r\n- Fix `useWatch` subscriptions and function-valued fields (#14104, #14137, #14144)\r\n- Improve `setValue` and `setValues` consistency\r\n- Fix native validation messages and focus handling\r\n- Support time validation ranges that wrap past midnight (#14141)\r\n- Improve TypeScript field path inference and nullable value support\r\n\r\n## 🧪 Tests\r\n\r\n- Add comprehensive regression coverage for explicit `undefined` values\r\n- Add DevTools unit and end-to-end tests\r\n- Expand coverage for form state, field arrays, validation and reset\r\n\r\n## 📦 Installation\r\n\r\n```bash\r\nnpm install react-hook-form@8.0.0-beta.6\r\n```\r\n\r\nMigration guide: https://react-hook-form.com/migrate-v7-to-v8\r\n\r\n## ❤️ Thank You\r\n\r\nHuge thanks to everyone who contributed to this release and continues to support React Hook Form! 🎉",
     "breaking": false,
-    "impact": "low",
+    "impact": "medium",
     "migration": {
-      "required": false,
-      "summary": "",
-      "steps": []
+      "required": true,
+      "summary": "v7からv8へのメジャーバージョンアップに向けた移行ガイドが提供されています。",
+      "steps": [
+        "公式移行ガイド（https://react-hook-form.com/migrate-v7-to-v8）を確認し、変更点に対応してください。"
+      ]
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "feature-undefined-values-support",
+        "category": "feature",
+        "title": "明示的な undefined 値のサポート",
+        "summary": "setValue、setValues、reset において明示的な undefined 値の取り扱いをサポートし、フォーム値やダーティ状態の追跡時に undefined プロパティを保持・判定するように改善しました。",
+        "impact": "medium",
+        "breaking": false
+      },
+      {
+        "id": "feature-builtin-devtools",
+        "category": "feature",
+        "title": "組み込み DevTools の追加",
+        "summary": "react-hook-form/devtools エクスポートを通じて DevTool コンポーネントが利用可能になりました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "performance-improvements",
+        "category": "performance",
+        "title": "状態通知と描画パフォーマンスの最適化",
+        "summary": "不要なフォーム値のコピー削減、フィールド解除時の通知削減、useFormState や Controller、Field Array のパフォーマンスを最適化しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "bugfix-form-reset-and-state",
+        "category": "bugfix",
+        "title": "リセット・検証・ダーティ状態追跡の不具合修正",
+        "summary": "reset や resetField の挙動、古い非同期検証結果の反映、Controller および useWatch のサブスクリプション動作に関する不具合を修正しました。",
+        "impact": "medium",
+        "breaking": false
+      },
+      {
+        "id": "bugfix-typescript-inference",
+        "category": "bugfix",
+        "title": "TypeScript の型推論改善",
+        "summary": "フィールドパスの型推論および nullable 値のサポートを改善しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "react-hook-form/react-hook-form#488561175",
@@ -28,10 +99,228 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "マイグレーション作業は不要です。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "fix-hidden-disabled-focus-14096",
+        "category": "bugfix",
+        "title": "非表示および無効化された入力へのフォーカス処理の修正",
+        "summary": "非表示または無効（disabled）な入力要素に対するフォーカス制御の修正が行われました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "fix-watch-nested-field-14104",
+        "category": "bugfix",
+        "title": "親の値の変更時にネストされたフィールドがwatchで再レンダリングされない問題を修正",
+        "summary": "親の値が変更された際に、監視対象のネストされたフィールドが再レンダリングされない不具合を修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "fix-isvalid-form-level-validation-14105",
+        "category": "bugfix",
+        "title": "isValidチェックにおけるフォームレベル検証結果の修正",
+        "summary": "isValidの判定処理がフォームレベルのバリデーション結果を破棄してしまう不具合を修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "fix-register-stale-refs-14107",
+        "category": "bugfix",
+        "title": "再マウント後のregisterによる古い参照の保持を修正",
+        "summary": "コンポーネントの再マウント後にregisterが古くなったフィールド参照を保持し続ける問題を修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "fix-setvalues-references-14108",
+        "category": "bugfix",
+        "title": "setValuesで渡された値への参照保持を修正",
+        "summary": "setValuesメソッドが供給された値の参照をそのまま保持してしまう問題を修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "fix-setvalues-field-array-remount-14110",
+        "category": "bugfix",
+        "title": "setValuesによる不要なField Array行の再マウントを修正",
+        "summary": "変更のないField Arrayの行がsetValuesによって不必要に再マウントされる問題を修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "fix-reset-keepdirtyvalues-shouldunregister-14113",
+        "category": "bugfix",
+        "title": "keepDirtyValuesとshouldUnregister有効時のreset動作を修正",
+        "summary": "shouldUnregisterが有効な状態でkeepDirtyValuesを指定してresetを実行した際、空のオブジェクトが送信される不具合を修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "fix-usefieldarray-untouched-rows-error-14114",
+        "category": "bugfix",
+        "title": "新規追加行に対するuseFieldArrayのリゾルバーエラー表示を修正",
+        "summary": "新規に追加された未操作の行に対してresolverエラーが表示されてしまう不具合を修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "fix-unregister-keepvalues-14118",
+        "category": "bugfix",
+        "title": "reset(keepValues)後のunregister動作を修正",
+        "summary": "keepValuesを指定したresetの後にunregisterを呼び出してもフィールドが削除されない不具合を修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "fix-setvalue-file-blob-dirtyfields-14121",
+        "category": "bugfix",
+        "title": "setValueにおけるFileおよびBlob値のdirtyFields分割を修正",
+        "summary": "setValue使用時にdirtyFields内でFileやBlobオブジェクトが正しく扱われず分割される不具合を修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "fix-usefieldarray-remount-validation-14127",
+        "category": "bugfix",
+        "title": "再マウント後のuseFieldArrayバリデーションルールの適用を修正",
+        "summary": "useFieldArrayが再マウントされた後にバリデーションルールが適用されない不具合を修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "fix-usefieldarray-negative-index-14129",
+        "category": "bugfix",
+        "title": "useFieldArrayでの負の削除インデックス解決を修正",
+        "summary": "更新された行に対するuseFieldArrayの負の削除インデックスの計算ロジックを修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "fix-trigger-after-reset-14133",
+        "category": "bugfix",
+        "title": "reset直後のtriggerによるエラー表示の修正",
+        "summary": "resetの直後にtriggerを実行した際、リゾルバーのエラーがすぐに表示されない不具合を修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "fix-reset-retained-registrations-14136",
+        "category": "bugfix",
+        "title": "登録保持時のresetによるField Array名消失の修正",
+        "summary": "フィールド登録が保持されている際にresetを行うとField Arrayの名前が落ちてしまう不具合を修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "fix-usewatch-function-valued-fields-14137",
+        "category": "bugfix",
+        "title": "useWatchによる関数値フィールドの呼び出しを修正",
+        "summary": "useWatchが関数値を持つフィールドを意図せず呼び出してしまう問題を修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "fix-setvalues-row-ids-14139",
+        "category": "bugfix",
+        "title": "setValues検証時のID変更を修正",
+        "summary": "変更のないField Arrayの検証時にsetValuesが行IDを変更してしまう不具合を修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "fix-useform-external-formcontrol-14140",
+        "category": "bugfix",
+        "title": "外部formControlからのformState初期化を修正",
+        "summary": "外部のformControlからuseFormのformStateが正しく初期化されない問題を修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "fix-time-range-validation-14141",
+        "category": "bugfix",
+        "title": "日を跨ぐ時間範囲のmin/maxバリデーションの修正",
+        "summary": "深夜を跨ぐ時間範囲に対するminおよびmaxバリデーション判定の不具合を修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "fix-usewatch-reregistration-shouldunregister-14144",
+        "category": "bugfix",
+        "title": "shouldUnregister有効時の再登録後の値復元を修正",
+        "summary": "shouldUnregisterが有効な環境でフィールドが再登録された後、useWatchが値を復元できない不具合を修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "fix-reset-keepdirtyvalues-undefined-14145",
+        "category": "bugfix",
+        "title": "keepDirtyValues使用時のdirtyなundefined値の消失を修正",
+        "summary": "keepDirtyValuesを使用したreset処理において、dirtyなundefined値が脱落する不具合を修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "fix-reset-keepdirtyvalues-untouched-rows-14147",
+        "category": "bugfix",
+        "title": "バリデーションルール存在時の未操作Field Array行の更新を修正",
+        "summary": "バリデーションルールが設定されている場合、keepDirtyValuesでのresetが未操作のField Array行を更新しない不具合を修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "fix-usefieldarray-null-array-14149",
+        "category": "bugfix",
+        "title": "配列がnull設定された際のuseFieldArray古い行保持を修正",
+        "summary": "配列の値にnullが設定された際にuseFieldArrayが古い行を保持し続ける問題を修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "perf-shouldunregister-14112",
+        "category": "performance",
+        "title": "shouldUnregister処理の最適化",
+        "summary": "アンマウントされたフィールドの登録解除を単一の呼び出しにまとめ、shouldUnregisterのパフォーマンスを向上させました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "perf-unregister-notifications-14117",
+        "category": "performance",
+        "title": "unregisterの通知処理最適化",
+        "summary": "値と状態の通知を結合することでunregisterの処理を最適化しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "perf-useform-state-notifications-14119",
+        "category": "performance",
+        "title": "useForm状態通知における不要なコピーの回避",
+        "summary": "useFormの状態通知処理中に発生していた不要なフォーム値のコピーを回避するように変更しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "refactor-disabled-field-state-14077",
+        "category": "other",
+        "title": "無効化フィールド状態更新のリファクタリング",
+        "summary": "無効化されたフィールド状態の更新時に iterateFieldsByAction を再利用するよう改善しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "docs-updates",
+        "category": "other",
+        "title": "ドキュメントおよびデモの更新",
+        "summary": "DevToolsデモ、リポジトリのREADME、および手動登録されたチェックボックスのサンプルコードを更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/query#488331061",
@@ -72,10 +361,20 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "特別移行作業は不要です。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "cd5a8ff455e4e01c85eca127f047072a5ed5fb2e",
+        "category": "other",
+        "title": "依存関係の更新",
+        "summary": "@tanstack/react-query および @tanstack/query-persist-client-core をバージョン 5.108.9 に更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/query#488330616",
@@ -119,7 +418,17 @@
       "summary": "",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "update-dependencies-5-108-9",
+        "category": "other",
+        "title": "依存関係の更新",
+        "summary": "@tanstack/react-query および @tanstack/query-devtools をバージョン 5.108.9 に更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/query#488330506",
@@ -207,7 +516,17 @@
       "summary": "",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "cd5a8ff455e4e01c85eca127f047072a5ed5fb2e",
+        "category": "other",
+        "title": "依存関係の更新",
+        "summary": "@tanstack/preact-query および @tanstack/query-devtools をバージョン 5.108.9 に更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/query#488329995",
@@ -224,7 +543,17 @@
       "summary": "",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "12843",
+        "category": "bugfix",
+        "title": "useInfiniteQueryにおけるpageParamsの型推論改善",
+        "summary": "useInfiniteQueryおよびuseSuspenseInfiniteQueryにおいて、initialPageParamからdata.pageParamsの型が推論されるようになりました。また、infiniteQueryOptionsによって返されるキーがgetQueryDataおよびsetQueryDataでページパラメータの型を保持するよう改善されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/query#488329939",
@@ -241,7 +570,17 @@
       "summary": "",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "dep-update-query-core-5-108-9",
+        "category": "other",
+        "title": "依存関係の更新",
+        "summary": "@tanstack/query-core 依存関係が 5.108.9 に更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/query#488329880",
