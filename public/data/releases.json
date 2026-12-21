@@ -1,5 +1,331 @@
 [
   {
+    "id": "TanStack/table#490321705",
+    "library": "TanStack Table",
+    "repository": "TanStack/table",
+    "version": "@tanstack/react-table-devtools@9.3.3",
+    "publishedAt": "2026-12-20T19:12:07Z",
+    "url": "https://github.com/TanStack/table/releases/tag/%40tanstack/react-table-devtools%409.3.3",
+    "releaseNotes": "### Patch Changes\n\n- Updated dependencies [[`58b1e09`](https://github.com/TanStack/table/commit/58b1e09dfb5c28f8a0b207fa39942fb37459b683)]:\n  - @tanstack/table-devtools@9.3.3",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "特別な移行手順は不要です。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "dep-update-table-devtools-9.3.3",
+        "category": "other",
+        "title": "@tanstack/table-devtools の依存関係更新",
+        "summary": "依存パッケージ @tanstack/table-devtools を 9.3.3 に更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/table#490321661",
+    "library": "TanStack Table",
+    "repository": "TanStack/table",
+    "version": "@tanstack/preact-table-devtools@9.3.3",
+    "publishedAt": "2026-12-20T19:12:04Z",
+    "url": "https://github.com/TanStack/table/releases/tag/%40tanstack/preact-table-devtools%409.3.3",
+    "releaseNotes": "### Patch Changes\n\n- Updated dependencies [[`58b1e09`](https://github.com/TanStack/table/commit/58b1e09dfb5c28f8a0b207fa39942fb37459b683)]:\n  - @tanstack/table-devtools@9.3.3",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "dep-update-table-devtools-9.3.3",
+        "category": "other",
+        "title": "依存関係の更新",
+        "summary": "@tanstack/table-devtools をバージョン 9.3.3 に更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/table#490321532",
+    "library": "TanStack Table",
+    "repository": "TanStack/table",
+    "version": "@tanstack/table-devtools@9.3.3",
+    "publishedAt": "2026-12-20T19:11:55Z",
+    "url": "https://github.com/TanStack/table/releases/tag/%40tanstack/table-devtools%409.3.3",
+    "releaseNotes": "### Patch Changes\n\n- [#6703](https://github.com/TanStack/table/pull/6703) [`58b1e09`](https://github.com/TanStack/table/commit/58b1e09dfb5c28f8a0b207fa39942fb37459b683) - Raise minimum versions of runtime dependencies: `@tanstack/store` ^0.11.3 and each adapter's TanStack Store package to its latest patch, plus `goober` ^2.2.0 and `solid-js` ^1.9.21 in the devtools panel",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "特別な移行作業は不要です。必要に応じてパッケージを最新バージョンに更新してください。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "6703",
+        "category": "other",
+        "title": "ランタイム依存関係の最小バージョン更新",
+        "summary": "@tanstack/store (^0.11.3)、goober (^2.2.0)、solid-js (^1.9.21) および各アダプターのTanStack Storeパッケージの最小バージョンを引き上げました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/table#490321445",
+    "library": "TanStack Table",
+    "repository": "TanStack/table",
+    "version": "@tanstack/react-table@9.3.3",
+    "publishedAt": "2026-12-20T19:11:46Z",
+    "url": "https://github.com/TanStack/table/releases/tag/%40tanstack/react-table%409.3.3",
+    "releaseNotes": "### Patch Changes\n\n- [#6703](https://github.com/TanStack/table/pull/6703) [`58b1e09`](https://github.com/TanStack/table/commit/58b1e09dfb5c28f8a0b207fa39942fb37459b683) - Raise minimum versions of runtime dependencies: `@tanstack/store` ^0.11.3 and each adapter's TanStack Store package to its latest patch, plus `goober` ^2.2.0 and `solid-js` ^1.9.21 in the devtools panel\n- Updated dependencies [[`359601b`](https://github.com/TanStack/table/commit/359601b43fa499184ecb01ace2a712e4252b771b), [`58b1e09`](https://github.com/TanStack/table/commit/58b1e09dfb5c28f8a0b207fa39942fb37459b683)]:\n  - @tanstack/table-core@9.3.3",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "このリリースに伴う必須の移行作業はありません。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "PR-6703",
+        "category": "other",
+        "title": "ランタイム依存関係の最小バージョン引き上げ",
+        "summary": "@tanstack/store (^0.11.3)、各アダプターのTanStack Storeパッケージ、devtoolsパネルの goober (^2.2.0) および solid-js (^1.9.21) の最小バージョンを引き上げました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "dep-table-core-9.3.3",
+        "category": "other",
+        "title": "@tanstack/table-coreのバージョン更新",
+        "summary": "@tanstack/table-coreの依存関係を9.3.3に更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/table#490321411",
+    "library": "TanStack Table",
+    "repository": "TanStack/table",
+    "version": "@tanstack/preact-table@9.3.3",
+    "publishedAt": "2026-12-20T19:11:43Z",
+    "url": "https://github.com/TanStack/table/releases/tag/%40tanstack/preact-table%409.3.3",
+    "releaseNotes": "### Patch Changes\n\n- [#6703](https://github.com/TanStack/table/pull/6703) [`58b1e09`](https://github.com/TanStack/table/commit/58b1e09dfb5c28f8a0b207fa39942fb37459b683) - Raise minimum versions of runtime dependencies: `@tanstack/store` ^0.11.3 and each adapter's TanStack Store package to its latest patch, plus `goober` ^2.2.0 and `solid-js` ^1.9.21 in the devtools panel\n- Updated dependencies [[`359601b`](https://github.com/TanStack/table/commit/359601b43fa499184ecb01ace2a712e4252b771b), [`58b1e09`](https://github.com/TanStack/table/commit/58b1e09dfb5c28f8a0b207fa39942fb37459b683)]:\n  - @tanstack/table-core@9.3.3",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "移行手順は不要です。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "6703",
+        "category": "other",
+        "title": "依存パッケージの最小バージョンの引き上げ",
+        "summary": "@tanstack/store (^0.11.3)、各アダプターのTanStack Storeパッケージ、およびdevtoolsパネル内のgoober (^2.2.0) とsolid-js (^1.9.21) の最小バージョンが引き上げられました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "update-dep-table-core",
+        "category": "other",
+        "title": "@tanstack/table-coreの更新",
+        "summary": "内部依存パッケージである @tanstack/table-core が 9.3.3 に更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/table#490321370",
+    "library": "TanStack Table",
+    "repository": "TanStack/table",
+    "version": "@tanstack/octane-table@9.3.3",
+    "publishedAt": "2026-12-20T19:11:40Z",
+    "url": "https://github.com/TanStack/table/releases/tag/%40tanstack/octane-table%409.3.3",
+    "releaseNotes": "### Patch Changes\n\n- [#6703](https://github.com/TanStack/table/pull/6703) [`58b1e09`](https://github.com/TanStack/table/commit/58b1e09dfb5c28f8a0b207fa39942fb37459b683) - Raise minimum versions of runtime dependencies: `@tanstack/store` ^0.11.3 and each adapter's TanStack Store package to its latest patch, plus `goober` ^2.2.0 and `solid-js` ^1.9.21 in the devtools panel\n- Updated dependencies [[`359601b`](https://github.com/TanStack/table/commit/359601b43fa499184ecb01ace2a712e4252b771b), [`58b1e09`](https://github.com/TanStack/table/commit/58b1e09dfb5c28f8a0b207fa39942fb37459b683)]:\n  - @tanstack/table-core@9.3.3",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "6703",
+        "category": "other",
+        "title": "依存関係の最小バージョンの引き上げ",
+        "summary": "@tanstack/store (^0.11.3) や devtools パネルで使用される goober (^2.2.0)、solid-js (^1.9.21) などのランタイム依存関係の最小バージョンを引き上げました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "dep-table-core-9.3.3",
+        "category": "other",
+        "title": "@tanstack/table-coreの更新",
+        "summary": "内部依存関係である @tanstack/table-core を 9.3.3 に更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/table#490321331",
+    "library": "TanStack Table",
+    "repository": "TanStack/table",
+    "version": "@tanstack/lit-table@9.3.3",
+    "publishedAt": "2026-12-20T19:11:37Z",
+    "url": "https://github.com/TanStack/table/releases/tag/%40tanstack/lit-table%409.3.3",
+    "releaseNotes": "### Patch Changes\n\n- [#6703](https://github.com/TanStack/table/pull/6703) [`58b1e09`](https://github.com/TanStack/table/commit/58b1e09dfb5c28f8a0b207fa39942fb37459b683) - Raise minimum versions of runtime dependencies: `@tanstack/store` ^0.11.3 and each adapter's TanStack Store package to its latest patch, plus `goober` ^2.2.0 and `solid-js` ^1.9.21 in the devtools panel\n- Updated dependencies [[`359601b`](https://github.com/TanStack/table/commit/359601b43fa499184ecb01ace2a712e4252b771b), [`58b1e09`](https://github.com/TanStack/table/commit/58b1e09dfb5c28f8a0b207fa39942fb37459b683)]:\n  - @tanstack/table-core@9.3.3",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "移行作業は必要ありません。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "6703",
+        "category": "other",
+        "title": "依存ライブラリの最小バージョン引き上げ",
+        "summary": "@tanstack/store、goober、solid-jsなどのランタイムおよびdevtools依存ライブラリの最小バージョンを引き上げました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "table-core-9.3.3",
+        "category": "other",
+        "title": "@tanstack/table-core のアップデート",
+        "summary": "内部依存パッケージである @tanstack/table-core が 9.3.3 に更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/table#490321294",
+    "library": "TanStack Table",
+    "repository": "TanStack/table",
+    "version": "@tanstack/ember-table@9.3.3",
+    "publishedAt": "2026-12-20T19:11:34Z",
+    "url": "https://github.com/TanStack/table/releases/tag/%40tanstack/ember-table%409.3.3",
+    "releaseNotes": "### Patch Changes\n\n- [#6703](https://github.com/TanStack/table/pull/6703) [`58b1e09`](https://github.com/TanStack/table/commit/58b1e09dfb5c28f8a0b207fa39942fb37459b683) - Raise minimum versions of runtime dependencies: `@tanstack/store` ^0.11.3 and each adapter's TanStack Store package to its latest patch, plus `goober` ^2.2.0 and `solid-js` ^1.9.21 in the devtools panel\n- Updated dependencies [[`359601b`](https://github.com/TanStack/table/commit/359601b43fa499184ecb01ace2a712e4252b771b), [`58b1e09`](https://github.com/TanStack/table/commit/58b1e09dfb5c28f8a0b207fa39942fb37459b683)]:\n  - @tanstack/table-core@9.3.3",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "移行作業は不要です。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "6703",
+        "category": "other",
+        "title": "ランタイム依存関係の最小バージョン更新",
+        "summary": "@tanstack/storeや各アダプターの依存パッケージ、devtoolsパネルのgooberおよびsolid-jsの最小バージョンを引き上げました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "table-core-9.3.3",
+        "category": "other",
+        "title": "@tanstack/table-coreのバージョン更新",
+        "summary": "内部依存パッケージ@tanstack/table-coreが9.3.3に更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/table#490321221",
+    "library": "TanStack Table",
+    "repository": "TanStack/table",
+    "version": "@tanstack/alpine-table@9.3.3",
+    "publishedAt": "2026-12-20T19:11:28Z",
+    "url": "https://github.com/TanStack/table/releases/tag/%40tanstack/alpine-table%409.3.3",
+    "releaseNotes": "### Patch Changes\n\n- [#6703](https://github.com/TanStack/table/pull/6703) [`58b1e09`](https://github.com/TanStack/table/commit/58b1e09dfb5c28f8a0b207fa39942fb37459b683) - Raise minimum versions of runtime dependencies: `@tanstack/store` ^0.11.3 and each adapter's TanStack Store package to its latest patch, plus `goober` ^2.2.0 and `solid-js` ^1.9.21 in the devtools panel\n- Updated dependencies [[`359601b`](https://github.com/TanStack/table/commit/359601b43fa499184ecb01ace2a712e4252b771b), [`58b1e09`](https://github.com/TanStack/table/commit/58b1e09dfb5c28f8a0b207fa39942fb37459b683)]:\n  - @tanstack/table-core@9.3.3",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "6703",
+        "category": "other",
+        "title": "ランタイム依存関係の最小バージョンの引き上げ",
+        "summary": "@tanstack/store、goober、solid-js などの依存関係パッケージの最小バージョンが引き上げられました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "updated-deps-9.3.3",
+        "category": "other",
+        "title": "依存ライブラリの更新",
+        "summary": "@tanstack/table-core が 9.3.3 に更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/table#490321183",
+    "library": "TanStack Table",
+    "repository": "TanStack/table",
+    "version": "@tanstack/table-core@9.3.3",
+    "publishedAt": "2026-12-20T19:11:25Z",
+    "url": "https://github.com/TanStack/table/releases/tag/%40tanstack/table-core%409.3.3",
+    "releaseNotes": "### Patch Changes\n\n- [#6707](https://github.com/TanStack/table/pull/6707) [`359601b`](https://github.com/TanStack/table/commit/359601b43fa499184ecb01ace2a712e4252b771b) - Speed up `sortFn_alphanumeric` and `sortFn_alphanumericCaseSensitive`. Sort order is unchanged, and sorting now allocates far less memory.\n\n- [#6703](https://github.com/TanStack/table/pull/6703) [`58b1e09`](https://github.com/TanStack/table/commit/58b1e09dfb5c28f8a0b207fa39942fb37459b683) - Raise minimum versions of runtime dependencies: `@tanstack/store` ^0.11.3 and each adapter's TanStack Store package to its latest patch, plus `goober` ^2.2.0 and `solid-js` ^1.9.21 in the devtools panel",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "特別な移行作業は必要ありません。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "6707",
+        "category": "performance",
+        "title": "アルファニュメリックソート関数の高速化とメモリ削減",
+        "summary": "sortFn_alphanumeric および sortFn_alphanumericCaseSensitive の処理が高速化され、ソート時のメモリ割り当てが大幅に削減されました。ソート順序に変更はありません。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "6703",
+        "category": "other",
+        "title": "依存ライブラリの最小バージョンの更新",
+        "summary": "@tanstack/store (^0.11.3) や devtools 用の goober (^2.2.0)、solid-js (^1.9.21) などのランタイム依存関係の最小バージョンが引き上げられました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
     "id": "mswjs/msw#488662639",
     "library": "MSW",
     "repository": "mswjs/msw",
