@@ -1,5 +1,266 @@
 [
   {
+    "id": "TanStack/query#491637654",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "release-2026-12-21-1812",
+    "publishedAt": "2026-12-21T18:12:32Z",
+    "url": "https://github.com/TanStack/query/releases/tag/release-2026-12-21-1812",
+    "releaseNotes": "Release 2026-12-21 18:12\n\n## Changes\n\n### Fix\n\n- solid-query: show each streamedQuery chunk while the fetch runs (#12804) (784795735) by @DogPawHat\n\n\n## Packages\n\n- @tanstack/solid-query@6.0.0-rc.7\n- @tanstack/solid-query-devtools@6.0.0-rc.7\n- @tanstack/solid-query-persist-client@6.0.0-rc.7\n",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "12804",
+        "category": "bugfix",
+        "title": "solid-query: フェッチ実行中に streamedQuery の各チャンクを表示するように修正",
+        "summary": "solid-query において、フェッチ処理が実行されている間に streamedQuery の各チャンクが順次表示されるよう修正されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/table#491612640",
+    "library": "TanStack Table",
+    "repository": "TanStack/table",
+    "version": "@tanstack/react-table@9.3.4",
+    "publishedAt": "2026-12-21T17:52:01Z",
+    "url": "https://github.com/TanStack/table/releases/tag/%40tanstack/react-table%409.3.4",
+    "releaseNotes": "### Patch Changes\n\n- Updated dependencies [[`51d3ba9`](https://github.com/TanStack/table/commit/51d3ba9bdfc09cb5970b8852136be84d09fb79d9)]:\n  - @tanstack/table-core@9.3.4",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "特別な移行作業は不要です。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "update-table-core-dependency-9-3-4",
+        "category": "other",
+        "title": "@tanstack/table-core の依存関係更新",
+        "summary": "内部依存パッケージである @tanstack/table-core が 9.3.4 に更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/table#491612588",
+    "library": "TanStack Table",
+    "repository": "TanStack/table",
+    "version": "@tanstack/preact-table@9.3.4",
+    "publishedAt": "2026-12-21T17:51:58Z",
+    "url": "https://github.com/TanStack/table/releases/tag/%40tanstack/preact-table%409.3.4",
+    "releaseNotes": "### Patch Changes\n\n- Updated dependencies [[`51d3ba9`](https://github.com/TanStack/table/commit/51d3ba9bdfc09cb5970b8852136be84d09fb79d9)]:\n  - @tanstack/table-core@9.3.4",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "移行作業は必要ありません。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "update-dep-table-core-9-3-4",
+        "category": "other",
+        "title": "依存関係の更新: @tanstack/table-core",
+        "summary": "@tanstack/table-core がバージョン 9.3.4 に更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/table#491612521",
+    "library": "TanStack Table",
+    "repository": "TanStack/table",
+    "version": "@tanstack/octane-table@9.3.4",
+    "publishedAt": "2026-12-21T17:51:55Z",
+    "url": "https://github.com/TanStack/table/releases/tag/%40tanstack/octane-table%409.3.4",
+    "releaseNotes": "### Patch Changes\n\n- Updated dependencies [[`51d3ba9`](https://github.com/TanStack/table/commit/51d3ba9bdfc09cb5970b8852136be84d09fb79d9)]:\n  - @tanstack/table-core@9.3.4",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "dep-update-table-core-934",
+        "category": "other",
+        "title": "@tanstack/table-coreの依存関係更新",
+        "summary": "@tanstack/table-coreがバージョン9.3.4に更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/table#491612464",
+    "library": "TanStack Table",
+    "repository": "TanStack/table",
+    "version": "@tanstack/lit-table@9.3.4",
+    "publishedAt": "2026-12-21T17:51:52Z",
+    "url": "https://github.com/TanStack/table/releases/tag/%40tanstack/lit-table%409.3.4",
+    "releaseNotes": "### Patch Changes\n\n- Updated dependencies [[`51d3ba9`](https://github.com/TanStack/table/commit/51d3ba9bdfc09cb5970b8852136be84d09fb79d9)]:\n  - @tanstack/table-core@9.3.4",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "TanStack/table#491612401",
+    "library": "TanStack Table",
+    "repository": "TanStack/table",
+    "version": "@tanstack/ember-table@9.3.4",
+    "publishedAt": "2026-12-21T17:51:49Z",
+    "url": "https://github.com/TanStack/table/releases/tag/%40tanstack/ember-table%409.3.4",
+    "releaseNotes": "### Patch Changes\n\n- Updated dependencies [[`51d3ba9`](https://github.com/TanStack/table/commit/51d3ba9bdfc09cb5970b8852136be84d09fb79d9)]:\n  - @tanstack/table-core@9.3.4",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "TanStack/table#491612239",
+    "library": "TanStack Table",
+    "repository": "TanStack/table",
+    "version": "@tanstack/alpine-table@9.3.4",
+    "publishedAt": "2026-12-21T17:51:40Z",
+    "url": "https://github.com/TanStack/table/releases/tag/%40tanstack/alpine-table%409.3.4",
+    "releaseNotes": "### Patch Changes\n\n- Updated dependencies [[`51d3ba9`](https://github.com/TanStack/table/commit/51d3ba9bdfc09cb5970b8852136be84d09fb79d9)]:\n  - @tanstack/table-core@9.3.4",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "TanStack/table#491612178",
+    "library": "TanStack Table",
+    "repository": "TanStack/table",
+    "version": "@tanstack/table-core@9.3.4",
+    "publishedAt": "2026-12-21T17:51:37Z",
+    "url": "https://github.com/TanStack/table/releases/tag/%40tanstack/table-core%409.3.4",
+    "releaseNotes": "### Patch Changes\n\n- [#6708](https://github.com/TanStack/table/pull/6708) [`51d3ba9`](https://github.com/TanStack/table/commit/51d3ba9bdfc09cb5970b8852136be84d09fb79d9) - Speed up grouped aggregations and column totals by reusing resolved columns and selecting the median without sorting every value.",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "axios/axios#491494869",
+    "library": "Axios",
+    "repository": "axios/axios",
+    "version": "v1.23.0",
+    "publishedAt": "2026-12-21T16:19:49Z",
+    "url": "https://github.com/axios/axios/releases/tag/v1.23.0",
+    "releaseNotes": "## v1.23.0 - December 21, 2026\r\n\r\nThis release adds an opt-in response snapshot to `AxiosError#toJSON()`, fixes several fetch, XHR and Node HTTP adapter issues (Blob and FormData content types, browser `User-Agent`, body-download timeouts, keep-alive socket leaks), bounds the size of error serialization, and includes documentation updates, CI changes and dependency bumps.\r\n\r\n## 🚀 New Features\r\n\r\n- **Error Response Snapshot:** Setting `serializeErrorResponse: true` on a request or instance makes `AxiosError#toJSON()` include a cycle-safe `response` snapshot with `status`, `statusText`, `headers` and `data`. By default nothing changes. `redact` applies at any depth of `headers` and `data`. Because the same `redact` list covers config and response, listing `data` or `headers` now hides those fields in the response too. String bodies are copied without being scanned, and stream, binary and nested axios error bodies are left out. Response headers such as `set-cookie` are included unless you add them to `redact`. Non-boolean values are rejected with `ERR_BAD_OPTION_VALUE`. Types are added to `index.d.ts` and `index.d.cts`. Closes **[#4836](https://github.com/axios/axios/issues/4836)**. (**[#11445](https://github.com/axios/axios/pull/11445)**)\r\n\r\n## 🐛 Bug Fixes\r\n\r\n- **Fetch Adapter, Browser `User-Agent`:** In browsers and web workers, the fetch adapter no longer sets `User-Agent: axios/<version>`. In Firefox and Safari that header caused a CORS preflight on every cross-origin request, and the request failed with `ERR_NETWORK` if the server didn't allow `user-agent`. This also hit service workers, where fetch is the default adapter. Non-browser runtimes still get the default header. Node processes that define global `window` and `document` before loading axios (jsdom, happy-dom, some SSR setups) are now treated as browsers. (**[#11524](https://github.com/axios/axios/pull/11524)**, closes **[#11523](https://github.com/axios/axios/issues/11523)**)\r\n- **Fetch Adapter, Native FormData Outside Browsers:** In Node.js, Bun and Deno, native `FormData` bodies now go out with a generated `multipart/form-data; boundary=...` header that matches the body. Before, they kept the `application/x-www-form-urlencoded` default, so servers couldn't parse them. An empty `boundary=` now counts as no boundary in every environment, so axios generates one instead of rejecting. (**[#11351](https://github.com/axios/axios/pull/11351)**)\r\n- **Blob and File Request Bodies:** In the fetch and XHR adapters, a POST, PUT or PATCH with a `Blob` or `File` body and no `Content-Type` now uses the Blob's `type`, or `application/octet-stream` when the type is empty, instead of `application/x-www-form-urlencoded`. A cross-origin POST whose resulting type isn't CORS-safelisted now triggers a preflight, as PUT and PATCH already did. A `Content-Type` that the request sets still takes precedence. (**[#11532](https://github.com/axios/axios/pull/11532)**)\r\n- **Node HTTP Adapter, Body Download Timeouts:** With the default follow-redirects transport, a `timeout` that fires after the headers arrive but before the body finishes now rejects with `ECONNABORTED` (or `ETIMEDOUT` with `clarifyTimeoutError`). Before, it surfaced as `ERR_BAD_RESPONSE` or `ECONNRESET`. Streamed responses emit the same `AxiosError`. Timeout errors don't carry `error.response`, so code that checked the old codes for a stalled body should check the timeout codes instead. (**[#11534](https://github.com/axios/axios/pull/11534)**, closes **[#11533](https://github.com/axios/axios/issues/11533)**)\r\n- **Node HTTP Adapter, Keep-Alive Sockets:** Requests through follow-redirects no longer leave a `timeout` listener that destroys pooled keep-alive sockets. That listener made later requests from other clients on the same agent fail with `socket hang up`. Sockets returned to the pool also no longer hold the finished request and its adapter state in memory. (**[#11442](https://github.com/axios/axios/pull/11442)**, **[#11542](https://github.com/axios/axios/pull/11542)**, closes **[#11440](https://github.com/axios/axios/issues/11440)**)\r\n- **AxiosError Serialization:** `error.toJSON()` and `JSON.stringify(error)` now show a Node agent in the config snapshot as a label such as `[Agent]` instead of serializing its socket pool. Serializing the pool could produce megabytes per error or exhaust the heap. Values under `redact` keys are no longer read. `utils.toJSONObject` accepts an optional replacer function and ignores a second argument that isn't a function, so it still works as a `map` callback. (**[#11362](https://github.com/axios/axios/pull/11362)**, **[#11587](https://github.com/axios/axios/pull/11587)**, closes **[#11145](https://github.com/axios/axios/issues/11145)**)\r\n- **`axios(url, config)` Shorthand:** The url-first form no longer writes `url` onto the caller's config object. Before, a reused config kept the last url, and a frozen config made the call throw. Code that read `config.url` back after the call won't find it there anymore. (**[#11470](https://github.com/axios/axios/pull/11470)**)\r\n\r\n## 🔧 Maintenance & Chores\r\n\r\n- **Request Preparation Performance:** `mergeConfig` no longer copies the defaults to collect keys, and `utils.merge` iterates sources directly. This cuts per-request CPU time by about 10–15% for `axios.create()` instances. Results for plain-data configs are unchanged. Only configs built from getters or Proxies can see a difference in evaluation order. (**[#11329](https://github.com/axios/axios/pull/11329)**)\r\n- **CI:** Unit tests now run in a separate job on Node 22, 24 and 26. Node 20 stays covered by the smoke and module jobs. (**[#11539](https://github.com/axios/axios/pull/11539)**)\r\n- **Documentation:**\r\n\r\n  - The README has a runnable interceptor-order example and explains FIFO ordering with `transitional.legacyInterceptorReqResOrdering: false`.\r\n  - The README shows how to opt in to HTTP/2.\r\n  - The README and docs site clarify what `validateStatus` returns.\r\n  - Removed a broken CI badge, fixed the AngularJS link, and removed dead links from the migration and upgrade guides.\r\n  - Applied the v1.21.1 and v1.22.0 release notes and docs.\r\n\r\n  (**[#11560](https://github.com/axios/axios/pull/11560)**, **[#11552](https://github.com/axios/axios/pull/11552)**, **[#11551](https://github.com/axios/axios/pull/11551)**, **[#11553](https://github.com/axios/axios/pull/11553)**, **[#11546](https://github.com/axios/axios/pull/11546)**, **[#11458](https://github.com/axios/axios/pull/11458)**, **[#11547](https://github.com/axios/axios/pull/11547)**)\r\n- **Dependencies:**\r\n\r\n  - Runtime: bumped `form-data` to 4.0.7.\r\n  - Development: updated `vitest`, `@vitest/browser`, `@vitest/browser-playwright`, `rollup`, `@rollup/plugin-*`, `@babel/core`, `@babel/preset-env`, `@commitlint/*`, `eslint`, `globals`, `lint-staged`, `playwright`, `prettier`, `terser`, `minimatch`, `vite` and `cross-spawn` (root, `/docs` and `/tests/smoke/cjs`).\r\n  - GitHub Actions: updated `actions/dependency-review-action`, `zizmorcore/zizmor-action` and `actions/setup-node`.\r\n\r\n  (**[#11521](https://github.com/axios/axios/pull/11521)**, **[#11522](https://github.com/axios/axios/pull/11522)**, **[#11525](https://github.com/axios/axios/pull/11525)**, **[#11526](https://github.com/axios/axios/pull/11526)**, **[#11527](https://github.com/axios/axios/pull/11527)**, **[#11529](https://github.com/axios/axios/pull/11529)**, **[#11535](https://github.com/axios/axios/pull/11535)**, **[#11561](https://github.com/axios/axios/pull/11561)**, **[#11562](https://github.com/axios/axios/pull/11562)**, **[#11563](https://github.com/axios/axios/pull/11563)**, **[#11567](https://github.com/axios/axios/pull/11567)**, **[#11568](https://github.com/axios/axios/pull/11568)**)\r\n- **Release Preparation:** Bumped the version metadata for 1.23.0. (**[#11589](https://github.com/axios/axios/pull/11589)**)\r\n\r\n## 🌟 New Contributors\r\n\r\nWe are thrilled to welcome our new contributors. Thank you for helping improve axios:\r\n\r\n- **@deadstrobe5** (**[#11329](https://github.com/axios/axios/pull/11329)**)\r\n- **@Batianxieshen1** (**[#11534](https://github.com/axios/axios/pull/11534)**)\r\n- **@imssurya** (**[#11532](https://github.com/axios/axios/pull/11532)**)\r\n- **@yagya23** (**[#11560](https://github.com/axios/axios/pull/11560)**)\r\n- **@shashwatraajsingh** (**[#11553](https://github.com/axios/axios/pull/11553)**, **[#11552](https://github.com/axios/axios/pull/11552)**)\r\n- **@PPC1245** (**[#11551](https://github.com/axios/axios/pull/11551)**)\r\n- **@mr-mohamad-mr** (**[#11546](https://github.com/axios/axios/pull/11546)**)\r\n- **@princejain756** (**[#11362](https://github.com/axios/axios/pull/11362)**)\r\n- **@divya0795** (**[#11470](https://github.com/axios/axios/pull/11470)**)\r\n- **@rodrigogaraujo** (**[#11524](https://github.com/axios/axios/pull/11524)**)\r\n- **@farisbasha** (**[#11458](https://github.com/axios/axios/pull/11458)**)\r\n- **@flesler** (**[#11445](https://github.com/axios/axios/pull/11445)**)\r\n- **@Ayush701-code-zm** (**[#11442](https://github.com/axios/axios/pull/11442)**)\r\n\r\n[Full Changelog](https://github.com/axios/axios/compare/v1.22.0...v1.23.0)",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "vitejs/vite#490911023",
+    "library": "Vite",
+    "repository": "vitejs/vite",
+    "version": "create-vite@9.4.2",
+    "publishedAt": "2026-12-21T08:39:02Z",
+    "url": "https://github.com/vitejs/vite/releases/tag/create-vite%409.4.2",
+    "releaseNotes": "### Features\n\n* **create-vite:** update to TypeScript 7.1 ([#24542](https://github.com/vitejs/vite/issues/24542)) ([3c8690f](https://github.com/vitejs/vite/commit/3c8690f784171d4627e567d5f4718788c54389f5))\n\n### Bug Fixes\n\n* **deps:** update all non-major dependencies ([#24529](https://github.com/vitejs/vite/issues/24529)) ([034c7fc](https://github.com/vitejs/vite/commit/034c7fc2648c9d7a4fa3eb38fab4839cb53a2655))\n* **deps:** update rolldown-related dependencies ([#24432](https://github.com/vitejs/vite/issues/24432)) ([9a95c18](https://github.com/vitejs/vite/commit/9a95c1878fb46f888150c3e456dfade2e2c5cc83))\n\n### Miscellaneous Chores\n\n* **deps:** update rolldown-related dependencies ([#24528](https://github.com/vitejs/vite/issues/24528)) ([6b1b977](https://github.com/vitejs/vite/commit/6b1b9770f7c99de3742e80e382eae2f5958a376a))\n",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "vitejs/vite#490896908",
+    "library": "Vite",
+    "repository": "vitejs/vite",
+    "version": "plugin-legacy@8.2.6",
+    "publishedAt": "2026-12-21T08:25:13Z",
+    "url": "https://github.com/vitejs/vite/releases/tag/plugin-legacy%408.2.6",
+    "releaseNotes": "### Bug Fixes\n\n* **build:** escape inline chunk import maps ([#24392](https://github.com/vitejs/vite/issues/24392)) ([b021d81](https://github.com/vitejs/vite/commit/b021d811b97b565993924d8711a1162926ad4d52))\n* **deps:** update all non-major dependencies ([#24431](https://github.com/vitejs/vite/issues/24431)) ([694a698](https://github.com/vitejs/vite/commit/694a698c9a8fb92dadbe17999474f5b4aa6a7339))\n* **deps:** update all non-major dependencies ([#24529](https://github.com/vitejs/vite/issues/24529)) ([034c7fc](https://github.com/vitejs/vite/commit/034c7fc2648c9d7a4fa3eb38fab4839cb53a2655))\n* **deps:** update rolldown-related dependencies ([#24432](https://github.com/vitejs/vite/issues/24432)) ([9a95c18](https://github.com/vitejs/vite/commit/9a95c1878fb46f888150c3e456dfade2e2c5cc83))\n\n### Miscellaneous Chores\n\n* **deps:** update rolldown-related dependencies ([#24528](https://github.com/vitejs/vite/issues/24528)) ([6b1b977](https://github.com/vitejs/vite/commit/6b1b9770f7c99de3742e80e382eae2f5958a376a))\n",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "vitejs/vite#490893940",
+    "library": "Vite",
+    "repository": "vitejs/vite",
+    "version": "v8.4.5",
+    "publishedAt": "2026-12-21T08:22:18Z",
+    "url": "https://github.com/vitejs/vite/releases/tag/v8.4.5",
+    "releaseNotes": "### Features\n\n* **css:** support es2026 build target for lightningcss ([#24533](https://github.com/vitejs/vite/issues/24533)) ([530dcb2](https://github.com/vitejs/vite/commit/530dcb2e2bd25f641d058c73b4bf23c0693d7b54))\n\n### Bug Fixes\n\n* **build:** close result on watch errors ([#24226](https://github.com/vitejs/vite/issues/24226)) ([3626087](https://github.com/vitejs/vite/commit/362608769eb5e89c004b333cdbabcd31b1d4a32f))\n* **build:** skip directories when locating license files (fix [#24526](https://github.com/vitejs/vite/issues/24526)) ([#24530](https://github.com/vitejs/vite/issues/24530)) ([e7606b8](https://github.com/vitejs/vite/commit/e7606b866480ee91a45ffa1945b3ee1fabba80a1))\n* **css:** preserve bare query flags during stylesheet HMR ([#24496](https://github.com/vitejs/vite/issues/24496)) ([ad574d1](https://github.com/vitejs/vite/commit/ad574d13e4fefa0f88694468a82ab565dd7ce5ac))\n* **deps:** update all non-major dependencies ([#24529](https://github.com/vitejs/vite/issues/24529)) ([034c7fc](https://github.com/vitejs/vite/commit/034c7fc2648c9d7a4fa3eb38fab4839cb53a2655))\n* **deps:** update rolldown-related dependencies ([#24490](https://github.com/vitejs/vite/issues/24490)) ([331f6e0](https://github.com/vitejs/vite/commit/331f6e00fa69ac73d62162a3086bd30fdf55b9d9))\n* **dev:** enable sourcemap for native dynamic import vars plugin in dev ([#24538](https://github.com/vitejs/vite/issues/24538)) ([7cd712c](https://github.com/vitejs/vite/commit/7cd712cd3aefdfa731c233ca54ef103551557d3f))\n* **dev:** forward `moduleType` to transform hooks from `this.load()` ([#24459](https://github.com/vitejs/vite/issues/24459)) ([7a9c074](https://github.com/vitejs/vite/commit/7a9c074fb4904d3da95be163f2fa3415350c2782))\n* **glob:** only clear the current environment's glob matchers on buildStart ([#24367](https://github.com/vitejs/vite/issues/24367)) ([b4f527e](https://github.com/vitejs/vite/commit/b4f527e05879fa5c817e4969901593998dac1161))\n* **resolve:** handle browser field false exclusion in resolvePackageEntry ([#24522](https://github.com/vitejs/vite/issues/24522)) ([4fb505c](https://github.com/vitejs/vite/commit/4fb505c78b5c95281fa25f1300155fb5e6fd2ad1))\n* **scanner:** don't scan a file twice on Windows when it is also an entry ([#24481](https://github.com/vitejs/vite/issues/24481)) ([b59eb2e](https://github.com/vitejs/vite/commit/b59eb2e6a9d6296c934d781aac9a9b6bc0e7fc22))\n* **server:** ignore directories in isFileReadable ([#24414](https://github.com/vitejs/vite/issues/24414)) ([2ac12eb](https://github.com/vitejs/vite/commit/2ac12eba2a23c2424092156227db8e1bef7a2c46))\n\n### Performance Improvements\n\n* **build:** avoid cloning hook options in `injectSsrFlag` ([#24512](https://github.com/vitejs/vite/issues/24512)) ([13e0aba](https://github.com/vitejs/vite/commit/13e0abace379572f8549dadff48dd02875c27f74))\n* **build:** avoid quadratic entry chunk lookup in `vite:build-html` ([#24478](https://github.com/vitejs/vite/issues/24478)) ([9ec2b96](https://github.com/vitejs/vite/commit/9ec2b96c4844ed00171f19021079bff9fa7b0856))\n\n### Miscellaneous Chores\n\n* **deps:** update rolldown-related dependencies ([#24528](https://github.com/vitejs/vite/issues/24528)) ([6b1b977](https://github.com/vitejs/vite/commit/6b1b9770f7c99de3742e80e382eae2f5958a376a))\n\n### Code Refactoring\n\n* remove unused resolver functions / parameters ([#24537](https://github.com/vitejs/vite/issues/24537)) ([ca567c5](https://github.com/vitejs/vite/commit/ca567c5eb3afef7faabd194297367c060891c298))\n* use `inlineChunks` instead of deprecated `experimentalInlineCommonChunks` ([#24493](https://github.com/vitejs/vite/issues/24493)) ([e0f3ec9](https://github.com/vitejs/vite/commit/e0f3ec9b32fbea0d86f9053f9bd06691fd4b0737))\n\n### Tests\n\n* **build:** add CSS reference assertions ([#24460](https://github.com/vitejs/vite/issues/24460)) ([25517bc](https://github.com/vitejs/vite/commit/25517bc10862ddcf6e72a56c4ad48d6d8e1ec3b8))\n* pass timeout as number to `vi.waitFor` ([#24502](https://github.com/vitejs/vite/issues/24502)) ([e89f649](https://github.com/vitejs/vite/commit/e89f649086e1fe3b5a8fa73185bffafdae01ed41))\n",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "mswjs/msw#490573173",
+    "library": "MSW",
+    "repository": "mswjs/msw",
+    "version": "v3.0.13",
+    "publishedAt": "2026-12-21T01:16:30Z",
+    "url": "https://github.com/mswjs/msw/releases/tag/v3.0.13",
+    "releaseNotes": "## v3.0.13 (2026-12-21)\n\n### Bug Fixes\n\n- **setupWorker:** handle worker update failures (#2860) (892079b456741fce8ee74281732e13036fe34555) @kettanaito\n- **setupWorker:** skip hard reload for pages outside of the worker scope (#2859) (222fcc691d9eb2d5f2b4bf21771308758fb59fda) @kettanaito",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
     "id": "TanStack/table#490321705",
     "library": "TanStack Table",
     "repository": "TanStack/table",
