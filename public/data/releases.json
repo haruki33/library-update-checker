@@ -1,5 +1,401 @@
 [
   {
+    "id": "TanStack/router#495030795",
+    "library": "TanStack Router",
+    "repository": "TanStack/router",
+    "version": "release-2026-12-23-1819",
+    "publishedAt": "2026-12-23T18:19:49Z",
+    "url": "https://github.com/TanStack/router/releases/tag/release-2026-12-23-1819",
+    "releaseNotes": "Release 2026-12-23 18:19\n\n## Changes\n\n### Chore\n\n- build all packages with tsdown (#9367) (11a074d83a) by @schiller-manuel\n\n\n## Packages\n\n- @tanstack/arktype-adapter@1.167.1\n- @tanstack/eslint-plugin-router@1.163.1\n- @tanstack/eslint-plugin-start@0.1.1\n- @tanstack/history@1.162.6\n- @tanstack/react-router@1.172.1\n- @tanstack/react-router-devtools@1.167.7\n- @tanstack/react-router-ssr-query@1.167.4\n- @tanstack/react-start@1.170.3\n- @tanstack/react-start-client@1.168.48\n- @tanstack/react-start-rsc@0.1.72\n- @tanstack/react-start-server@1.167.55\n- @tanstack/router-cli@1.168.4\n- @tanstack/router-core@1.173.1\n- @tanstack/router-devtools@1.167.7\n- @tanstack/router-devtools-core@1.168.7\n- @tanstack/router-generator@1.169.3\n- @tanstack/router-plugin@1.170.3\n- @tanstack/router-ssr-query-core@1.169.4\n- @tanstack/router-utils@1.163.1\n- @tanstack/router-vite-plugin@1.167.53\n- @tanstack/solid-router@1.171.1\n- @tanstack/solid-router-devtools@1.167.7\n- @tanstack/solid-router-ssr-query@1.167.4\n- @tanstack/solid-start@1.170.3\n- @tanstack/solid-start-client@1.168.45\n- @tanstack/solid-start-server@1.167.53\n- @tanstack/start-client-core@1.170.42\n- @tanstack/start-fn-stubs@1.162.1\n- @tanstack/start-plugin-core@1.173.3\n- @tanstack/start-server-core@1.170.1\n- @tanstack/start-static-server-functions@1.167.47\n- @tanstack/start-storage-context@1.167.44\n- @tanstack/valibot-adapter@1.167.1\n- @tanstack/virtual-file-routes@1.162.1\n- @tanstack/vue-router@1.171.1\n- @tanstack/vue-router-devtools@1.167.7\n- @tanstack/vue-router-ssr-query@1.167.4\n- @tanstack/vue-start@1.170.3\n- @tanstack/vue-start-client@1.167.48\n- @tanstack/vue-start-server@1.167.53\n- @tanstack/zod-adapter@1.167.1\n",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "移行手順は必要ありません。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "9367",
+        "category": "other",
+        "title": "すべてのパッケージのビルドにtsdownを採用",
+        "summary": "すべてのパッケージのビルドツールとしてtsdownが使用されるようになりました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/router#495030531",
+    "library": "TanStack Router",
+    "repository": "TanStack/router",
+    "version": "@tanstack/virtual-file-routes@1.162.1",
+    "publishedAt": "2026-12-23T18:19:38Z",
+    "url": "https://github.com/TanStack/router/releases/tag/%40tanstack/virtual-file-routes%401.162.1",
+    "releaseNotes": "### Patch Changes\n\n-   [#9367](https://github.com/TanStack/router/pull/9367) [`11a074d`](https://github.com/TanStack/router/commit/11a074d83a5bb4dc12ee9e57514fb223427c38f9) - Build with `tsdown` instead of Vite. The public JavaScript and type exports stay the same.\n",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "移行作業は不要です。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "9367",
+        "category": "other",
+        "title": "ビルドツールの変更",
+        "summary": "Viteの代わりにtsdownを使用してビルドされるようになりました。公開JavaScriptおよび型定義のエクスポートに変更はありません。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/router#495030340",
+    "library": "TanStack Router",
+    "repository": "TanStack/router",
+    "version": "@tanstack/start-storage-context@1.167.44",
+    "publishedAt": "2026-12-23T18:19:29Z",
+    "url": "https://github.com/TanStack/router/releases/tag/%40tanstack/start-storage-context%401.167.44",
+    "releaseNotes": "### Patch Changes\n\n-   [#9367](https://github.com/TanStack/router/pull/9367) [`11a074d`](https://github.com/TanStack/router/commit/11a074d83a5bb4dc12ee9e57514fb223427c38f9) - Build with `tsdown` instead of Vite. The public JavaScript and type exports stay the same.\n\n-   Updated dependencies \\[[`11a074d`](https://github.com/TanStack/router/commit/11a074d83a5bb4dc12ee9e57514fb223427c38f9)]:\n    -   @tanstack/router-core@1.173.1\n",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "移行手順はありません。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "9367",
+        "category": "other",
+        "title": "ビルドツールの変更（tsdownへの移行）",
+        "summary": "Viteの代わりにtsdownを使用してビルドされるようになりました。公開JavaScriptおよび型のディスパッチに変更はありません。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/router#495030275",
+    "library": "TanStack Router",
+    "repository": "TanStack/router",
+    "version": "@tanstack/start-static-server-functions@1.167.47",
+    "publishedAt": "2026-12-23T18:19:26Z",
+    "url": "https://github.com/TanStack/router/releases/tag/%40tanstack/start-static-server-functions%401.167.47",
+    "releaseNotes": "### Patch Changes\n\n-   [#9367](https://github.com/TanStack/router/pull/9367) [`11a074d`](https://github.com/TanStack/router/commit/11a074d83a5bb4dc12ee9e57514fb223427c38f9) - Build with `tsdown` instead of Vite. The public JavaScript and type exports stay the same.\n\n-   Updated dependencies \\[[`11a074d`](https://github.com/TanStack/router/commit/11a074d83a5bb4dc12ee9e57514fb223427c38f9)]:\n    -   @tanstack/react-start@1.170.3\n    -   @tanstack/solid-start@1.170.3\n    -   @tanstack/start-client-core@1.170.42\n",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "移行作業は不要です。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "9367",
+        "category": "other",
+        "title": "ビルドツールをViteからtsdownに変更",
+        "summary": "ビルドツールがViteからtsdownに変更されました。公開されているJavaScriptおよび型の輸出に変更はありません。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "deps-update",
+        "category": "other",
+        "title": "依存ライブラリの更新",
+        "summary": "@tanstack/react-start、@tanstack/solid-start、@tanstack/start-client-coreが更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/router#495029998",
+    "library": "TanStack Router",
+    "repository": "TanStack/router",
+    "version": "@tanstack/zod-adapter@1.167.1",
+    "publishedAt": "2026-12-23T18:19:14Z",
+    "url": "https://github.com/TanStack/router/releases/tag/%40tanstack/zod-adapter%401.167.1",
+    "releaseNotes": "### Patch Changes\n\n-   [#9367](https://github.com/TanStack/router/pull/9367) [`11a074d`](https://github.com/TanStack/router/commit/11a074d83a5bb4dc12ee9e57514fb223427c38f9) - Build with `tsdown` instead of Vite. The public JavaScript and type exports stay the same.\n",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "9367",
+        "category": "other",
+        "title": "ビルドツールの変更（tsdownへの移行）",
+        "summary": "Viteの代わりにtsdownを使用してパッケージをビルドするように変更されました。公開されているJavaScriptおよび型の構成に変更はありません。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/router#495029938",
+    "library": "TanStack Router",
+    "repository": "TanStack/router",
+    "version": "@tanstack/start-client-core@1.170.42",
+    "publishedAt": "2026-12-23T18:19:11Z",
+    "url": "https://github.com/TanStack/router/releases/tag/%40tanstack/start-client-core%401.170.42",
+    "releaseNotes": "### Patch Changes\n\n-   [#9367](https://github.com/TanStack/router/pull/9367) [`11a074d`](https://github.com/TanStack/router/commit/11a074d83a5bb4dc12ee9e57514fb223427c38f9) - Build with `tsdown` instead of Vite. The public JavaScript and type exports stay the same.\n\n-   Updated dependencies \\[[`11a074d`](https://github.com/TanStack/router/commit/11a074d83a5bb4dc12ee9e57514fb223427c38f9)]:\n    -   @tanstack/router-core@1.173.1\n    -   @tanstack/start-fn-stubs@1.162.1\n    -   @tanstack/start-storage-context@1.167.44\n",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "移行作業は不要です。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "PR-9367",
+        "category": "other",
+        "title": "ビルドツールの変更（tsdownへの移行）",
+        "summary": "Viteの代わりにtsdownを使用してパッケージがビルドされるようになりました。公開されているJavaScriptおよび型定義のエクスポートに変更はありません。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "deps-update",
+        "category": "other",
+        "title": "依存ライブラリの更新",
+        "summary": "@tanstack/router-core、@tanstack/start-fn-stubs、@tanstack/start-storage-context が更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/router#495029742",
+    "library": "TanStack Router",
+    "repository": "TanStack/router",
+    "version": "@tanstack/start-fn-stubs@1.162.1",
+    "publishedAt": "2026-12-23T18:19:02Z",
+    "url": "https://github.com/TanStack/router/releases/tag/%40tanstack/start-fn-stubs%401.162.1",
+    "releaseNotes": "### Patch Changes\n\n-   [#9367](https://github.com/TanStack/router/pull/9367) [`11a074d`](https://github.com/TanStack/router/commit/11a074d83a5bb4dc12ee9e57514fb223427c38f9) - Build with `tsdown` instead of Vite. The public JavaScript and type exports stay the same.\n",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "9367",
+        "category": "other",
+        "title": "Viteからtsdownへのビルドツールの移行",
+        "summary": "パッケージのビルドツールをViteからtsdownに変更しました。公開JavaScriptおよび型定義のエクスポート仕様に変更はありません。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/router#495029668",
+    "library": "TanStack Router",
+    "repository": "TanStack/router",
+    "version": "@tanstack/start-plugin-core@1.173.3",
+    "publishedAt": "2026-12-23T18:18:59Z",
+    "url": "https://github.com/TanStack/router/releases/tag/%40tanstack/start-plugin-core%401.173.3",
+    "releaseNotes": "### Patch Changes\n\n-   [#9367](https://github.com/TanStack/router/pull/9367) [`11a074d`](https://github.com/TanStack/router/commit/11a074d83a5bb4dc12ee9e57514fb223427c38f9) - Build with `tsdown` instead of Vite. The public JavaScript and type exports stay the same.\n\n-   Updated dependencies \\[[`11a074d`](https://github.com/TanStack/router/commit/11a074d83a5bb4dc12ee9e57514fb223427c38f9)]:\n    -   @tanstack/router-core@1.173.1\n    -   @tanstack/router-generator@1.169.3\n    -   @tanstack/router-plugin@1.170.3\n    -   @tanstack/router-utils@1.163.1\n    -   @tanstack/start-server-core@1.170.1\n",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "9367",
+        "category": "other",
+        "title": "Viteからtsdownへのビルドツールの変更",
+        "summary": "パッケージのビルドツールがViteからtsdownに変更されました。公開されているJavaScriptおよび型のエクスポートに変更はありません。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/router#495029532",
+    "library": "TanStack Router",
+    "repository": "TanStack/router",
+    "version": "@tanstack/valibot-adapter@1.167.1",
+    "publishedAt": "2026-12-23T18:18:53Z",
+    "url": "https://github.com/TanStack/router/releases/tag/%40tanstack/valibot-adapter%401.167.1",
+    "releaseNotes": "### Patch Changes\n\n-   [#9367](https://github.com/TanStack/router/pull/9367) [`11a074d`](https://github.com/TanStack/router/commit/11a074d83a5bb4dc12ee9e57514fb223427c38f9) - Build with `tsdown` instead of Vite. The public JavaScript and type exports stay the same.\n",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "移行作業は不要です。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "9367",
+        "category": "other",
+        "title": "ビルドツールの変更",
+        "summary": "Viteの代わりにtsdownを使用してパッケージをビルドするように変更されました。公開されているJavaScriptおよび型の定義に変更はありません。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/router#495028636",
+    "library": "TanStack Router",
+    "repository": "TanStack/router",
+    "version": "@tanstack/start-server-core@1.170.1",
+    "publishedAt": "2026-12-23T18:18:08Z",
+    "url": "https://github.com/TanStack/router/releases/tag/%40tanstack/start-server-core%401.170.1",
+    "releaseNotes": "### Patch Changes\n\n-   [#9367](https://github.com/TanStack/router/pull/9367) [`11a074d`](https://github.com/TanStack/router/commit/11a074d83a5bb4dc12ee9e57514fb223427c38f9) - Build with `tsdown` instead of Vite. The public JavaScript and type exports stay the same.\n\n-   Updated dependencies \\[[`11a074d`](https://github.com/TanStack/router/commit/11a074d83a5bb4dc12ee9e57514fb223427c38f9)]:\n    -   @tanstack/history@1.162.6\n    -   @tanstack/router-core@1.173.1\n    -   @tanstack/start-client-core@1.170.42\n    -   @tanstack/start-storage-context@1.167.44\n",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "9367",
+        "category": "other",
+        "title": "ビルドツールの変更",
+        "summary": "Viteの代わりにtsdownを使用してパッケージをビルドするように変更されました。公開されているJavaScriptおよび型定義のエクスポートに変更はありません。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "deps-update",
+        "category": "other",
+        "title": "依存ライブラリの更新",
+        "summary": "関連する依存パッケージ（@tanstack/history、@tanstack/router-core、@tanstack/start-client-core、@tanstack/start-storage-context）が最新バージョンに更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/router#494700686",
+    "library": "TanStack Router",
+    "repository": "TanStack/router",
+    "version": "release-2026-12-23-1418",
+    "publishedAt": "2026-12-23T14:18:15Z",
+    "url": "https://github.com/TanStack/router/releases/tag/release-2026-12-23-1418",
+    "releaseNotes": "Release 2026-12-23 14:18\n\n## Changes\n\n### Features\n\n- benchmarks: check isolated fixture dependencies against the project lock (#9243) (f9b9921470) by @schiller-manuel\n- benchmarks: count SSR load promises and reaction jobs locally (#9238) (67f60a2372) by @schiller-manuel\n- benchmarks: calibrate paired CPU runs and diagnose local readiness (#9189) (70b0adc421) by @schiller-manuel\n- benchmarks: compare CPU workloads across paired revisions (#9188) (4d87504c62) by @schiller-manuel\n- benchmarks: prepare isolated CPU builds for pinned revisions (#9184) (e77cc079da) by @schiller-manuel\n- benchmarks: coordinate local workloads across checkouts (#9179) (4a2bdd2ca0) by @schiller-manuel\n\n### Fix\n\n- router-core: type search middlewares on routes that inherit their search params (#9363) (284823d65a) by @schiller-manuel\n- benchmarks: settle background reloads in the loaders scenario (#9317) (3be9ae0c1a) by @schiller-manuel\n- scripts: resolve framework examples in docs link checks (#9242) (b9aa71ed5e) by @schiller-manuel\n- benchmarks: compare local bundle sizes with the stacked PR parent (#9231) (48672a55f9) by @schiller-manuel\n- benchmarks: reject stale bundle-size variant dependencies (#9171) (bd2cf74766) by @schiller-manuel\n- react-start-client: render never() boundaries on fresh client mounts (#9302) (14db565f87) by @schiller-manuel\n- router-core: update React Link when the cleared search key changes (#9299) (546da23625) by @schiller-manuel\n- benchmarks: report the current machine lock holder while waiting (#9240) (bac5632b54) by @schiller-manuel\n- benchmarks: preserve local CPU filters and show Vitest measurements (#9172) (f01b546a88) by @schiller-manuel\n- benchmarks: validate bundle hunk groups before building (#9170) (c2351a109f) by @schiller-manuel\n- benchmarks: identify browser navigation builds in JSON summaries (#9168) (538121b37b) by @schiller-manuel\n- benchmarks: isolate client navigation samples and release scroll listeners (#9159) (ea495f697b) by @schiller-manuel\n- benchmarks: match browser navigation timings to the click and destination (#9155) (969153053b) by @schiller-manuel\n- bump workspace React to 19.3.1 and keep deferred hydration working (#9147) (ec04b1f65b) by @schiller-manuel\n- react-router: route component use warning (#8947) (7c5faf2459) by @DogPawHat\n- router-plugin: pick up new route files in Vite bundled dev (#9115) (c9e7b4c52d) by @h-a-n-a\n- router-core: isolate scroll restoration cache keys (#8500) (cf64f1f379) by @Sheraff\n- router-core: prevent __proto__ prototype hijacking in search validation (#9092) (1d19681b89) by @schiller-manuel\n\n### Performance\n\n- react-router: skip Link search comparisons on a hash mismatch (#9323) (448832ed3b) by @schiller-manuel\n- react-router: bound document-close searches for React 19 streams (#9330) (b470189e21) by @schiller-manuel\n- react-router: avoid relaying every chunk in held SSR renders (#9328) (06378277c9) by @schiller-manuel\n- react-start: share the visible() and load() server renderer (#9301) (ce759ae46c) by @schiller-manuel\n- react-router: skip the global catch boundary and render acknowledgement during SSR (#9295) (08effc9e63) by @schiller-manuel\n- react-router: render createLink components in one layer (#9013) (dcfb187c5b) by @schiller-manuel\n- router-core: encode runs of whitespace and non-ASCII URL characters together (#9293) (cf22d3f18c) by @schiller-manuel\n- react-router: skip MatchInner memoization during SSR and avoid unused pending elements (#9292) (de38cf9176) by @schiller-manuel\n- react-router: skip targeted match context reads during React 19 SSR (#9290) (d19c5de9ed) by @schiller-manuel\n- react: read hydration promises directly in StartClient and RouterClient (#9288) (c5c8f596b9) by @schiller-manuel\n- router-core: reuse matched route branches and skip read-only param copies (#9194) (f116a075d0) by @schiller-manuel\n- router-core: reuse match frames and skip tied optional bindings (#9193) (e7fc948bae) by @schiller-manuel\n- router-core: skip optional branches that cannot beat an exact match (#9183) (8ebfa6cda6) by @schiller-manuel\n- router-core: skip URLSearchParams for empty search strings (#9088) (f6fff0ae3b) by @schiller-manuel\n- router-core: reuse the standalone SSR request origin (#9266) (50f9be67b8) by @schiller-manuel\n- react-router: render SSR head tags directly without Asset wrappers (#9044) (302794735f) by @schiller-manuel\n- react-router: render SSR body scripts directly without Asset/Script wrappers (#9042) (eab3314cc3) by @schiller-manuel\n- router-core: deduplicate location, query, and utility helpers (#9132) (3b01780f2a) by @schiller-manuel\n- router-core: merge inline CSS and SSR request assets in one route map (#9226) (4bfb1c1b6d) by @schiller-manuel\n- router-core: reduce per-route SSR policy overhead (#9224) (0bd6ca632b) by @schiller-manuel\n- start-server-core: skip awaiting synchronous request routers (#9221) (b78139e28f) by @schiller-manuel\n- router-core: avoid copying initial server router options twice (#9222) (94e806f27b) by @schiller-manuel\n- router-core: project dehydrated SSR match fields directly (#9260) (303725d541) by @schiller-manuel\n- router-core: reuse the published match snapshot during SSR (#9228) (46f038ee1c) by @schiller-manuel\n- router: avoid repeated match scans in nested SSR outlets (#9223) (72a6e11791) by @schiller-manuel\n- router: isolate match rendering from live fetching progress (#9165) (af05206649) by @schiller-manuel\n- ssr: merge only rendered route header inputs (#9261) (ede75be002) by @schiller-manuel\n- router-core: allocate the SSR hydration queue on first use (#9264) (c184cceb2e) by @schiller-manuel\n- start-server-core: reuse fresh preload attributes for static Early Hints (#9219) (3dccbbc9df) by @schiller-manuel\n- router-core: skip the second SSR context copy for hook-free roots (#9263) (aa1564ae04) by @schiller-manuel\n- router-core: skip SSR navigation event work without subscribers (#9259) (68ea0b6e3a) by @schiller-manuel\n- router-core: assemble SSR adapter plugins in one request-local list (#9265) (592d53fe17) by @schiller-manuel\n- router-core: keep synchronous SSR route hooks synchronous (#9225) (55735fceb7) by @schiller-manuel\n- router-core: reduce client code for manifest script preloads (#9216) (4bfe764d73) by @schiller-manuel\n- start-server-core: only await asynchronous SSR asset transforms (#9215) (5fea98e09e) by @schiller-manuel\n- router-core: skip unused trailing slots in SSR head projection (#9214) (74e7c4d868) by @schiller-manuel\n- router-core: skip unused parent match snapshots during SSR (#9213) (7c9765c3c1) by @schiller-manuel\n- router-core: reuse fresh matches and controllers during SSR (#9212) (0e69851972) by @schiller-manuel\n- router-core: release redirected server matches after abort dispatch (#9211) (9e738761fb) by @schiller-manuel\n- start-server-core: transform inline CSS in the request’s manifest clone (#9210) (59b7e47360) by @schiller-manuel\n- start-server-core: reuse ordered hints for unfiltered Link headers (#9209) (8d51c04e2f) by @schiller-manuel\n- router-core: skip rescanning drained SSR hydration sources (#9206) (942ccc45d5) by @schiller-manuel\n- router-core: derive script matches from split SSR close prefixes (#9205) (de1c093ce4) by @schiller-manuel\n- router-core: track split SSR document closes by prefix length (#9200) (3135a4989a) by @schiller-manuel\n- router-core,react-router: SSR stream transform follow-ups and bot allReady ordering (#9060) (bb4ea031b7) by @schiller-manuel\n- ssr: keep TanStack Router SSR streaming on fast path while waiting (#9046) (5f653de725) by @schiller-manuel\n- react-router: skip unused Link handlers and scope preloads to their destination (#9157) (6370995947) by @schiller-manuel\n\n### Refactor\n\n- benchmarks: remove synthetic work from navigation and SSR fixtures (#9160) (02389a6c2a) by @schiller-manuel\n\n### Chore\n\n- move to TypeScript 7.1 and test published types on every supported version (#9362) (037c31fe5b) by @schiller-manuel\n- watch PR checks on a pinned revision (#9239) (f6f728dbe0) by @schiller-manuel\n- benchmarks: collect pinned public CodSpeed memory exports (#9235) (ff0a7123c8) by @schiller-manuel\n- update Node.js to 26.15.1 (#9284) (e7d4b5d7f8) by @DogPawHat\n- deps: bump @vitejs/plugin-rsc to ^0.5.41 (#9150) (980967ff45) by @schiller-manuel\n- benchmarks: distinguish SSR route-cache fill from post-eviction growth (#9246) (faf7db99fa) by @schiller-manuel\n- benchmarks: diagnose SSR object retention outside CodSpeed (#9244) (862557b237) by @schiller-manuel\n- benchmarks: compare pinned CodSpeed memory runs offline (#9173) (8286e152dd) by @schiller-manuel\n- benchmarks: prioritize emitted client JS over compression (#9186) (0e6edd8f24) by @schiller-manuel\n- scripts: verify deleted TypeScript symbols with --expect-absent (#9169) (692d144ec4) by @schiller-manuel\n- pnpm: require explicit installs before running workspace commands (#9175) (195e8efe28) by @schiller-manuel\n- benchmarks: add bundle-size attribution and probe tooling (#9146) (6c6e2daee3) by @schiller-manuel\n- update Node.js to 26.15.0 (#9050) (a667296e3a) by @schiller-manuel\n- deps: bump seroval to ^1.8.3 and seroval-plugins to ^1.8.0 (#9120) (00406620b2) by @schiller-manuel\n\n\n## Packages\n\n- @tanstack/react-router@1.172.0\n- @tanstack/react-router-devtools@1.167.6\n- @tanstack/react-start@1.170.2\n- @tanstack/react-start-client@1.168.47\n- @tanstack/react-start-rsc@0.1.71\n- @tanstack/react-start-server@1.167.54\n- @tanstack/router-cli@1.168.3\n- @tanstack/router-core@1.173.0\n- @tanstack/router-devtools@1.167.6\n- @tanstack/router-devtools-core@1.168.6\n- @tanstack/router-generator@1.169.2\n- @tanstack/router-plugin@1.170.2\n- @tanstack/router-vite-plugin@1.167.52\n- @tanstack/solid-router@1.171.0\n- @tanstack/solid-router-devtools@1.167.6\n- @tanstack/solid-start@1.170.2\n- @tanstack/solid-start-client@1.168.44\n- @tanstack/solid-start-server@1.167.52\n- @tanstack/start-client-core@1.170.41\n- @tanstack/start-plugin-core@1.173.2\n- @tanstack/start-server-core@1.170.0\n- @tanstack/start-static-server-functions@1.167.46\n- @tanstack/start-storage-context@1.167.43\n- @tanstack/vue-router@1.171.0\n- @tanstack/vue-router-devtools@1.167.6\n- @tanstack/vue-start@1.170.2\n- @tanstack/vue-start-client@1.167.47\n- @tanstack/vue-start-server@1.167.52\n",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "TanStack/router#494699922",
+    "library": "TanStack Router",
+    "repository": "TanStack/router",
+    "version": "@tanstack/start-storage-context@1.167.43",
+    "publishedAt": "2026-12-23T14:17:44Z",
+    "url": "https://github.com/TanStack/router/releases/tag/%40tanstack/start-storage-context%401.167.43",
+    "releaseNotes": "### Patch Changes\n\n-   Updated dependencies \\[[`942ccc4`](https://github.com/TanStack/router/commit/942ccc45d5d47ecf383b39fc55904af72eab3056), [`b470189`](https://github.com/TanStack/router/commit/b470189e214885a800f01460f0593b0cbf9b025e), [`0040662`](https://github.com/TanStack/router/commit/00406620b20b0cbce778da6bedda6bf2421d6bb3), [`4bfe764`](https://github.com/TanStack/router/commit/4bfe764d73f402bb4600ce11d662a203159a1428), [`303725d`](https://github.com/TanStack/router/commit/303725d541469e606d594668fa664c202c43ca55), [`cf22d3f`](https://github.com/TanStack/router/commit/cf22d3f18ca52f967a08e1823cdf0612bcf38cf0), [`f6fff0a`](https://github.com/TanStack/router/commit/f6fff0ae3b1ad3a673d707631118da9022810bc2), [`5f653de`](https://github.com/TanStack/router/commit/5f653de7251d27e31737b36735ea93a15af89f85), [`1d19681`](https://github.com/TanStack/router/commit/1d19681b89bbbcfcf21d58e32051f9e0ee523faa), [`1739ee6`](https://github.com/TanStack/router/commit/1739ee61df3194adccca4d48a66b0dfcb45291ed), [`94e806f`](https://github.com/TanStack/router/commit/94e806f27baf390ccce70662980f2119a8fc418b), [`0bd6ca6`](https://github.com/TanStack/router/commit/0bd6ca632bc1b200024c89adc645d24e56d94178), [`3135a49`](https://github.com/TanStack/router/commit/3135a4989a26f8d8bb00d0638ff17f0fbc05f2b6), [`9e73876`](https://github.com/TanStack/router/commit/9e738761fb5c23dd9423ceb4ca5b61fde68e36b2), [`284823d`](https://github.com/TanStack/router/commit/284823d65a419a86b49c8ed8b380c7e91be07c9b), [`c184cce`](https://github.com/TanStack/router/commit/c184cceb2eba3fdecc6e12fccc419c3e4de065e4), [`546da23`](https://github.com/TanStack/router/commit/546da23625b306888d915f49835b4c8cb5f0084b), [`cf64f1f`](https://github.com/TanStack/router/commit/cf64f1f379040f538526fc582363ac52db935076), [`ede75be`](https://github.com/TanStack/router/commit/ede75be002a6fdf18a056845b77500d45d35d802), [`e7fc948`](https://github.com/TanStack/router/commit/e7fc948baeb90ee4e1769cb42694ab4e16d6175b), [`dcfb187`](https://github.com/TanStack/router/commit/dcfb187c5ba841fd3404fa56dfb3cfd5b0bb15e6), [`0e69851`](https://github.com/TanStack/router/commit/0e6985197296b7a6a0a66ff5b52e78bff5643be0), [`50f9be6`](https://github.com/TanStack/router/commit/50f9be67b882cf4922cec9e9f0bef099dd237920), [`46f038e`](https://github.com/TanStack/router/commit/46f038ee1c5e6f77e405ab988379bd10e172ef7e), [`3b01780`](https://github.com/TanStack/router/commit/3b01780f2ac1def011fdcc57a46355d5f887b9e3), [`037c31f`](https://github.com/TanStack/router/commit/037c31fe5bc6ac4b353dbd362c72ed03755f40a5), [`68ea0b6`](https://github.com/TanStack/router/commit/68ea0b6e3a8463d1f51433a7529f5f95ee296dd4), [`7c9765c`](https://github.com/TanStack/router/commit/7c9765c3c1f987869afc703b1ccbf5d0cbc7c726), [`f116a07`](https://github.com/TanStack/router/commit/f116a075d0904327097b9cd2d32f8038f5292069), [`592d53f`](https://github.com/TanStack/router/commit/592d53fe1797443fc259e065e520eb6598b1d692), [`4bfb1c1`](https://github.com/TanStack/router/commit/4bfb1c1b6d292ddd9964dcf817f16bb83bcac914), [`aa1564a`](https://github.com/TanStack/router/commit/aa1564ae045938f5796bb3e25ea4b7ee0bf3b93d), [`bb4ea03`](https://github.com/TanStack/router/commit/bb4ea031b7a35eb2b518bdcc4244d05d16f04f0c), [`8ebfa6c`](https://github.com/TanStack/router/commit/8ebfa6cda65e23440933fe59cd405d8eed6d266b), [`55735fc`](https://github.com/TanStack/router/commit/55735fceb7932fb8c5687ac109e701ec965d8630), [`74e7c4d`](https://github.com/TanStack/router/commit/74e7c4d868eac78bdef92142694e01c8daa4e0cf), [`0637827`](https://github.com/TanStack/router/commit/06378277c90a3df9fa68e01c3c28289a9a792a8a), [`de1c093`](https://github.com/TanStack/router/commit/de1c093ce4a078fdbfcc5b749c42b60c6c7c849d), [`af05206`](https://github.com/TanStack/router/commit/af05206649cff91d3aaa41819c6a0884cb1b9347)]:\n    -   @tanstack/router-core@1.173.0\n",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "TanStack/router#494699798",
+    "library": "TanStack Router",
+    "repository": "TanStack/router",
+    "version": "@tanstack/start-server-core@1.170.0",
+    "publishedAt": "2026-12-23T14:17:38Z",
+    "url": "https://github.com/TanStack/router/releases/tag/%40tanstack/start-server-core%401.170.0",
+    "releaseNotes": "### Minor Changes\n\n-   [#7714](https://github.com/TanStack/router/pull/7714) [`1739ee6`](https://github.com/TanStack/router/commit/1739ee61df3194adccca4d48a66b0dfcb45291ed) - Add an experimental `ssr.streaming` policy to TanStack Router and TanStack Start. Choose whether to send an early page shell or wait for the framework to finish rendering, using the request and loaded route matches. Requests without an explicit choice keep the bot-aware default.\n\n    The Vue streaming handler now sends completed HTML without waiting for unrelated deferred hydration data, including for bots. If serialization fails after the response starts, the response body reports the error.\n\n### Patch Changes\n\n-   [#9210](https://github.com/TanStack/router/pull/9210) [`59b7e47`](https://github.com/TanStack/router/commit/59b7e473607ec03597d8cd48c5c7dc069e49f4ba) - Avoid copying inline CSS that a request opts out of and transform CSS URLs directly in the request's cloned manifest.\n\n-   [#9120](https://github.com/TanStack/router/pull/9120) [`0040662`](https://github.com/TanStack/router/commit/00406620b20b0cbce778da6bedda6bf2421d6bb3) - Update `seroval` to `^1.8.3` and `seroval-plugins` to `^1.8.0`.\n\n-   [#9219](https://github.com/TanStack/router/pull/9219) [`3dccbbc`](https://github.com/TanStack/router/commit/3dccbbc9df612fda7d26756f5d55ae8ac7253c37) - Reduce per-request work when TanStack Start collects static Early Hints for scripts and stylesheets.\n\n-   [#9209](https://github.com/TanStack/router/pull/9209) [`8d51c04`](https://github.com/TanStack/router/commit/8d51c04e2fe750edd1ea3ea15fe3485ad44145f9) - Reduce per-request allocations when TanStack Start appends unfiltered response Link headers without an Early Hints callback.\n\n-   [#9261](https://github.com/TanStack/router/pull/9261) [`ede75be`](https://github.com/TanStack/router/commit/ede75be002a6fdf18a056845b77500d45d35d802) - Reduce temporary allocations when combining route headers for server-rendered responses.\n\n-   [#9215](https://github.com/TanStack/router/pull/9215) [`5fea98e`](https://github.com/TanStack/router/commit/5fea98e09e286d053f341d6d7b09ada22ea4ec83) - Avoid unnecessary promises when TanStack Start transforms asset URLs synchronously during SSR.\n\n-   [#9221](https://github.com/TanStack/router/pull/9221) [`b78139e`](https://github.com/TanStack/router/commit/b78139e28f16b8cc257ef9e102b49e9007015e3e) - Skip an unnecessary promise and wait when TanStack Start creates a router synchronously for server routes, document rendering, or redirects.\n\n-   Updated dependencies \\[[`942ccc4`](https://github.com/TanStack/router/commit/942ccc45d5d47ecf383b39fc55904af72eab3056), [`b470189`](https://github.com/TanStack/router/commit/b470189e214885a800f01460f0593b0cbf9b025e), [`0040662`](https://github.com/TanStack/router/commit/00406620b20b0cbce778da6bedda6bf2421d6bb3), [`4bfe764`](https://github.com/TanStack/router/commit/4bfe764d73f402bb4600ce11d662a203159a1428), [`303725d`](https://github.com/TanStack/router/commit/303725d541469e606d594668fa664c202c43ca55), [`cf22d3f`](https://github.com/TanStack/router/commit/cf22d3f18ca52f967a08e1823cdf0612bcf38cf0), [`f6fff0a`](https://github.com/TanStack/router/commit/f6fff0ae3b1ad3a673d707631118da9022810bc2), [`5f653de`](https://github.com/TanStack/router/commit/5f653de7251d27e31737b36735ea93a15af89f85), [`1d19681`](https://github.com/TanStack/router/commit/1d19681b89bbbcfcf21d58e32051f9e0ee523faa), [`1739ee6`](https://github.com/TanStack/router/commit/1739ee61df3194adccca4d48a66b0dfcb45291ed), [`94e806f`](https://github.com/TanStack/router/commit/94e806f27baf390ccce70662980f2119a8fc418b), [`0bd6ca6`](https://github.com/TanStack/router/commit/0bd6ca632bc1b200024c89adc645d24e56d94178), [`3135a49`](https://github.com/TanStack/router/commit/3135a4989a26f8d8bb00d0638ff17f0fbc05f2b6), [`9e73876`](https://github.com/TanStack/router/commit/9e738761fb5c23dd9423ceb4ca5b61fde68e36b2), [`284823d`](https://github.com/TanStack/router/commit/284823d65a419a86b49c8ed8b380c7e91be07c9b), [`c184cce`](https://github.com/TanStack/router/commit/c184cceb2eba3fdecc6e12fccc419c3e4de065e4), [`546da23`](https://github.com/TanStack/router/commit/546da23625b306888d915f49835b4c8cb5f0084b), [`cf64f1f`](https://github.com/TanStack/router/commit/cf64f1f379040f538526fc582363ac52db935076), [`ede75be`](https://github.com/TanStack/router/commit/ede75be002a6fdf18a056845b77500d45d35d802), [`e7fc948`](https://github.com/TanStack/router/commit/e7fc948baeb90ee4e1769cb42694ab4e16d6175b), [`dcfb187`](https://github.com/TanStack/router/commit/dcfb187c5ba841fd3404fa56dfb3cfd5b0bb15e6), [`0e69851`](https://github.com/TanStack/router/commit/0e6985197296b7a6a0a66ff5b52e78bff5643be0), [`50f9be6`](https://github.com/TanStack/router/commit/50f9be67b882cf4922cec9e9f0bef099dd237920), [`46f038e`](https://github.com/TanStack/router/commit/46f038ee1c5e6f77e405ab988379bd10e172ef7e), [`3b01780`](https://github.com/TanStack/router/commit/3b01780f2ac1def011fdcc57a46355d5f887b9e3), [`037c31f`](https://github.com/TanStack/router/commit/037c31fe5bc6ac4b353dbd362c72ed03755f40a5), [`68ea0b6`](https://github.com/TanStack/router/commit/68ea0b6e3a8463d1f51433a7529f5f95ee296dd4), [`7c9765c`](https://github.com/TanStack/router/commit/7c9765c3c1f987869afc703b1ccbf5d0cbc7c726), [`f116a07`](https://github.com/TanStack/router/commit/f116a075d0904327097b9cd2d32f8038f5292069), [`592d53f`](https://github.com/TanStack/router/commit/592d53fe1797443fc259e065e520eb6598b1d692), [`4bfb1c1`](https://github.com/TanStack/router/commit/4bfb1c1b6d292ddd9964dcf817f16bb83bcac914), [`aa1564a`](https://github.com/TanStack/router/commit/aa1564ae045938f5796bb3e25ea4b7ee0bf3b93d), [`bb4ea03`](https://github.com/TanStack/router/commit/bb4ea031b7a35eb2b518bdcc4244d05d16f04f0c), [`8ebfa6c`](https://github.com/TanStack/router/commit/8ebfa6cda65e23440933fe59cd405d8eed6d266b), [`ec04b1f`](https://github.com/TanStack/router/commit/ec04b1f65bb3b28ae033d6d8232ec4de90d26eb1), [`55735fc`](https://github.com/TanStack/router/commit/55735fceb7932fb8c5687ac109e701ec965d8630), [`74e7c4d`](https://github.com/TanStack/router/commit/74e7c4d868eac78bdef92142694e01c8daa4e0cf), [`0637827`](https://github.com/TanStack/router/commit/06378277c90a3df9fa68e01c3c28289a9a792a8a), [`de1c093`](https://github.com/TanStack/router/commit/de1c093ce4a078fdbfcc5b749c42b60c6c7c849d), [`af05206`](https://github.com/TanStack/router/commit/af05206649cff91d3aaa41819c6a0884cb1b9347)]:\n    -   @tanstack/router-core@1.173.0\n    -   @tanstack/start-client-core@1.170.41\n    -   @tanstack/start-storage-context@1.167.43\n",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "TanStack/router#494699258",
+    "library": "TanStack Router",
+    "repository": "TanStack/router",
+    "version": "@tanstack/start-static-server-functions@1.167.46",
+    "publishedAt": "2026-12-23T14:17:14Z",
+    "url": "https://github.com/TanStack/router/releases/tag/%40tanstack/start-static-server-functions%401.167.46",
+    "releaseNotes": "### Patch Changes\n\n-   [#9120](https://github.com/TanStack/router/pull/9120) [`0040662`](https://github.com/TanStack/router/commit/00406620b20b0cbce778da6bedda6bf2421d6bb3) - Update `seroval` to `^1.8.3` and `seroval-plugins` to `^1.8.0`.\n\n-   Updated dependencies \\[[`0040662`](https://github.com/TanStack/router/commit/00406620b20b0cbce778da6bedda6bf2421d6bb3), [`83f36f0`](https://github.com/TanStack/router/commit/83f36f03f68014aa4ef48eea64fb38354fd29c17), [`ec04b1f`](https://github.com/TanStack/router/commit/ec04b1f65bb3b28ae033d6d8232ec4de90d26eb1)]:\n    -   @tanstack/start-client-core@1.170.41\n    -   @tanstack/react-start@1.170.2\n    -   @tanstack/solid-start@1.170.2\n",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "TanStack/router#494699185",
+    "library": "TanStack Router",
+    "repository": "TanStack/router",
+    "version": "@tanstack/start-client-core@1.170.41",
+    "publishedAt": "2026-12-23T14:17:11Z",
+    "url": "https://github.com/TanStack/router/releases/tag/%40tanstack/start-client-core%401.170.41",
+    "releaseNotes": "### Patch Changes\n\n-   [#9120](https://github.com/TanStack/router/pull/9120) [`0040662`](https://github.com/TanStack/router/commit/00406620b20b0cbce778da6bedda6bf2421d6bb3) - Update `seroval` to `^1.8.3` and `seroval-plugins` to `^1.8.0`.\n\n-   [#9147](https://github.com/TanStack/router/pull/9147) [`ec04b1f`](https://github.com/TanStack/router/commit/ec04b1f65bb3b28ae033d6d8232ec4de90d26eb1) - Keep calling `use()` after lazy route components and TanStack Start `<Hydrate>` gates resolve, and keep `<Hydrate>` gates resolvable when React reconnects their effects.\n\n-   Updated dependencies \\[[`942ccc4`](https://github.com/TanStack/router/commit/942ccc45d5d47ecf383b39fc55904af72eab3056), [`b470189`](https://github.com/TanStack/router/commit/b470189e214885a800f01460f0593b0cbf9b025e), [`0040662`](https://github.com/TanStack/router/commit/00406620b20b0cbce778da6bedda6bf2421d6bb3), [`4bfe764`](https://github.com/TanStack/router/commit/4bfe764d73f402bb4600ce11d662a203159a1428), [`303725d`](https://github.com/TanStack/router/commit/303725d541469e606d594668fa664c202c43ca55), [`cf22d3f`](https://github.com/TanStack/router/commit/cf22d3f18ca52f967a08e1823cdf0612bcf38cf0), [`f6fff0a`](https://github.com/TanStack/router/commit/f6fff0ae3b1ad3a673d707631118da9022810bc2), [`5f653de`](https://github.com/TanStack/router/commit/5f653de7251d27e31737b36735ea93a15af89f85), [`1d19681`](https://github.com/TanStack/router/commit/1d19681b89bbbcfcf21d58e32051f9e0ee523faa), [`1739ee6`](https://github.com/TanStack/router/commit/1739ee61df3194adccca4d48a66b0dfcb45291ed), [`94e806f`](https://github.com/TanStack/router/commit/94e806f27baf390ccce70662980f2119a8fc418b), [`0bd6ca6`](https://github.com/TanStack/router/commit/0bd6ca632bc1b200024c89adc645d24e56d94178), [`3135a49`](https://github.com/TanStack/router/commit/3135a4989a26f8d8bb00d0638ff17f0fbc05f2b6), [`9e73876`](https://github.com/TanStack/router/commit/9e738761fb5c23dd9423ceb4ca5b61fde68e36b2), [`284823d`](https://github.com/TanStack/router/commit/284823d65a419a86b49c8ed8b380c7e91be07c9b), [`c184cce`](https://github.com/TanStack/router/commit/c184cceb2eba3fdecc6e12fccc419c3e4de065e4), [`546da23`](https://github.com/TanStack/router/commit/546da23625b306888d915f49835b4c8cb5f0084b), [`cf64f1f`](https://github.com/TanStack/router/commit/cf64f1f379040f538526fc582363ac52db935076), [`ede75be`](https://github.com/TanStack/router/commit/ede75be002a6fdf18a056845b77500d45d35d802), [`e7fc948`](https://github.com/TanStack/router/commit/e7fc948baeb90ee4e1769cb42694ab4e16d6175b), [`dcfb187`](https://github.com/TanStack/router/commit/dcfb187c5ba841fd3404fa56dfb3cfd5b0bb15e6), [`0e69851`](https://github.com/TanStack/router/commit/0e6985197296b7a6a0a66ff5b52e78bff5643be0), [`50f9be6`](https://github.com/TanStack/router/commit/50f9be67b882cf4922cec9e9f0bef099dd237920), [`46f038e`](https://github.com/TanStack/router/commit/46f038ee1c5e6f77e405ab988379bd10e172ef7e), [`3b01780`](https://github.com/TanStack/router/commit/3b01780f2ac1def011fdcc57a46355d5f887b9e3), [`037c31f`](https://github.com/TanStack/router/commit/037c31fe5bc6ac4b353dbd362c72ed03755f40a5), [`68ea0b6`](https://github.com/TanStack/router/commit/68ea0b6e3a8463d1f51433a7529f5f95ee296dd4), [`7c9765c`](https://github.com/TanStack/router/commit/7c9765c3c1f987869afc703b1ccbf5d0cbc7c726), [`f116a07`](https://github.com/TanStack/router/commit/f116a075d0904327097b9cd2d32f8038f5292069), [`592d53f`](https://github.com/TanStack/router/commit/592d53fe1797443fc259e065e520eb6598b1d692), [`4bfb1c1`](https://github.com/TanStack/router/commit/4bfb1c1b6d292ddd9964dcf817f16bb83bcac914), [`aa1564a`](https://github.com/TanStack/router/commit/aa1564ae045938f5796bb3e25ea4b7ee0bf3b93d), [`bb4ea03`](https://github.com/TanStack/router/commit/bb4ea031b7a35eb2b518bdcc4244d05d16f04f0c), [`8ebfa6c`](https://github.com/TanStack/router/commit/8ebfa6cda65e23440933fe59cd405d8eed6d266b), [`55735fc`](https://github.com/TanStack/router/commit/55735fceb7932fb8c5687ac109e701ec965d8630), [`74e7c4d`](https://github.com/TanStack/router/commit/74e7c4d868eac78bdef92142694e01c8daa4e0cf), [`0637827`](https://github.com/TanStack/router/commit/06378277c90a3df9fa68e01c3c28289a9a792a8a), [`de1c093`](https://github.com/TanStack/router/commit/de1c093ce4a078fdbfcc5b749c42b60c6c7c849d), [`af05206`](https://github.com/TanStack/router/commit/af05206649cff91d3aaa41819c6a0884cb1b9347)]:\n    -   @tanstack/router-core@1.173.0\n    -   @tanstack/start-storage-context@1.167.43\n",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "TanStack/router#494698931",
+    "library": "TanStack Router",
+    "repository": "TanStack/router",
+    "version": "@tanstack/start-plugin-core@1.173.2",
+    "publishedAt": "2026-12-23T14:16:59Z",
+    "url": "https://github.com/TanStack/router/releases/tag/%40tanstack/start-plugin-core%401.173.2",
+    "releaseNotes": "### Patch Changes\n\n-   [#9120](https://github.com/TanStack/router/pull/9120) [`0040662`](https://github.com/TanStack/router/commit/00406620b20b0cbce778da6bedda6bf2421d6bb3) - Update `seroval` to `^1.8.3` and `seroval-plugins` to `^1.8.0`.\n\n-   [#9362](https://github.com/TanStack/router/pull/9362) [`037c31f`](https://github.com/TanStack/router/commit/037c31fe5bc6ac4b353dbd362c72ed03755f40a5) - Fix the published types of the `virtualRouteConfig` plugin option. They referred to `@tanstack/virtual-file-routes`, which `@tanstack/router-plugin` and `@tanstack/start-plugin-core` do not depend on, so the option became `any`, or an error without `skipLibCheck`, in installs that do not hoist that package.\n\n-   Updated dependencies \\[[`942ccc4`](https://github.com/TanStack/router/commit/942ccc45d5d47ecf383b39fc55904af72eab3056), [`b470189`](https://github.com/TanStack/router/commit/b470189e214885a800f01460f0593b0cbf9b025e), [`59b7e47`](https://github.com/TanStack/router/commit/59b7e473607ec03597d8cd48c5c7dc069e49f4ba), [`0040662`](https://github.com/TanStack/router/commit/00406620b20b0cbce778da6bedda6bf2421d6bb3), [`4bfe764`](https://github.com/TanStack/router/commit/4bfe764d73f402bb4600ce11d662a203159a1428), [`303725d`](https://github.com/TanStack/router/commit/303725d541469e606d594668fa664c202c43ca55), [`cf22d3f`](https://github.com/TanStack/router/commit/cf22d3f18ca52f967a08e1823cdf0612bcf38cf0), [`f6fff0a`](https://github.com/TanStack/router/commit/f6fff0ae3b1ad3a673d707631118da9022810bc2), [`5f653de`](https://github.com/TanStack/router/commit/5f653de7251d27e31737b36735ea93a15af89f85), [`1d19681`](https://github.com/TanStack/router/commit/1d19681b89bbbcfcf21d58e32051f9e0ee523faa), [`1739ee6`](https://github.com/TanStack/router/commit/1739ee61df3194adccca4d48a66b0dfcb45291ed), [`3dccbbc`](https://github.com/TanStack/router/commit/3dccbbc9df612fda7d26756f5d55ae8ac7253c37), [`94e806f`](https://github.com/TanStack/router/commit/94e806f27baf390ccce70662980f2119a8fc418b), [`0bd6ca6`](https://github.com/TanStack/router/commit/0bd6ca632bc1b200024c89adc645d24e56d94178), [`3135a49`](https://github.com/TanStack/router/commit/3135a4989a26f8d8bb00d0638ff17f0fbc05f2b6), [`9e73876`](https://github.com/TanStack/router/commit/9e738761fb5c23dd9423ceb4ca5b61fde68e36b2), [`284823d`](https://github.com/TanStack/router/commit/284823d65a419a86b49c8ed8b380c7e91be07c9b), [`c184cce`](https://github.com/TanStack/router/commit/c184cceb2eba3fdecc6e12fccc419c3e4de065e4), [`546da23`](https://github.com/TanStack/router/commit/546da23625b306888d915f49835b4c8cb5f0084b), [`8d51c04`](https://github.com/TanStack/router/commit/8d51c04e2fe750edd1ea3ea15fe3485ad44145f9), [`cf64f1f`](https://github.com/TanStack/router/commit/cf64f1f379040f538526fc582363ac52db935076), [`ede75be`](https://github.com/TanStack/router/commit/ede75be002a6fdf18a056845b77500d45d35d802), [`5fea98e`](https://github.com/TanStack/router/commit/5fea98e09e286d053f341d6d7b09ada22ea4ec83), [`e7fc948`](https://github.com/TanStack/router/commit/e7fc948baeb90ee4e1769cb42694ab4e16d6175b), [`dcfb187`](https://github.com/TanStack/router/commit/dcfb187c5ba841fd3404fa56dfb3cfd5b0bb15e6), [`0e69851`](https://github.com/TanStack/router/commit/0e6985197296b7a6a0a66ff5b52e78bff5643be0), [`50f9be6`](https://github.com/TanStack/router/commit/50f9be67b882cf4922cec9e9f0bef099dd237920), [`46f038e`](https://github.com/TanStack/router/commit/46f038ee1c5e6f77e405ab988379bd10e172ef7e), [`3b01780`](https://github.com/TanStack/router/commit/3b01780f2ac1def011fdcc57a46355d5f887b9e3), [`c9e7b4c`](https://github.com/TanStack/router/commit/c9e7b4c52dd0b889d92378cf6db7e34bdcb0edb0), [`037c31f`](https://github.com/TanStack/router/commit/037c31fe5bc6ac4b353dbd362c72ed03755f40a5), [`68ea0b6`](https://github.com/TanStack/router/commit/68ea0b6e3a8463d1f51433a7529f5f95ee296dd4), [`7c9765c`](https://github.com/TanStack/router/commit/7c9765c3c1f987869afc703b1ccbf5d0cbc7c726), [`f116a07`](https://github.com/TanStack/router/commit/f116a075d0904327097b9cd2d32f8038f5292069), [`592d53f`](https://github.com/TanStack/router/commit/592d53fe1797443fc259e065e520eb6598b1d692), [`4bfb1c1`](https://github.com/TanStack/router/commit/4bfb1c1b6d292ddd9964dcf817f16bb83bcac914), [`aa1564a`](https://github.com/TanStack/router/commit/aa1564ae045938f5796bb3e25ea4b7ee0bf3b93d), [`bb4ea03`](https://github.com/TanStack/router/commit/bb4ea031b7a35eb2b518bdcc4244d05d16f04f0c), [`8ebfa6c`](https://github.com/TanStack/router/commit/8ebfa6cda65e23440933fe59cd405d8eed6d266b), [`55735fc`](https://github.com/TanStack/router/commit/55735fceb7932fb8c5687ac109e701ec965d8630), [`b78139e`](https://github.com/TanStack/router/commit/b78139e28f16b8cc257ef9e102b49e9007015e3e), [`74e7c4d`](https://github.com/TanStack/router/commit/74e7c4d868eac78bdef92142694e01c8daa4e0cf), [`037c31f`](https://github.com/TanStack/router/commit/037c31fe5bc6ac4b353dbd362c72ed03755f40a5), [`0637827`](https://github.com/TanStack/router/commit/06378277c90a3df9fa68e01c3c28289a9a792a8a), [`de1c093`](https://github.com/TanStack/router/commit/de1c093ce4a078fdbfcc5b749c42b60c6c7c849d), [`af05206`](https://github.com/TanStack/router/commit/af05206649cff91d3aaa41819c6a0884cb1b9347)]:\n    -   @tanstack/router-core@1.173.0\n    -   @tanstack/start-server-core@1.170.0\n    -   @tanstack/router-plugin@1.170.2\n    -   @tanstack/router-generator@1.169.2\n",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
     "id": "TanStack/table#493523924",
     "library": "TanStack Table",
     "repository": "TanStack/table",
