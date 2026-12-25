@@ -1,5 +1,235 @@
 [
   {
+    "id": "vitejs/vite#495998852",
+    "library": "Vite",
+    "repository": "vitejs/vite",
+    "version": "v8.5.0-beta.0",
+    "publishedAt": "2026-12-24T11:07:08Z",
+    "url": "https://github.com/vitejs/vite/releases/tag/v8.5.0-beta.0",
+    "releaseNotes": "### Features\n\n* add `experimental.importAttributes` ([#24466](https://github.com/vitejs/vite/issues/24466)) ([bc4e364](https://github.com/vitejs/vite/commit/bc4e364204405dba647256d709f79010c4708e8c))\n* add `renderBundle` hook support ([#24461](https://github.com/vitejs/vite/issues/24461)) ([0554df9](https://github.com/vitejs/vite/commit/0554df9e4b702796e17ced5a6218c59524aa54ff))\n* add import attributes support in build and optimize deps ([#24467](https://github.com/vitejs/vite/issues/24467)) ([3197086](https://github.com/vitejs/vite/commit/3197086f129c9a4220704010dcf256fc81e8c58b))\n* **build:** implement `renderBuiltUrl` hook ([#24443](https://github.com/vitejs/vite/issues/24443)) ([59c950e](https://github.com/vitejs/vite/commit/59c950eda6208a157e054b9df2838661e081b5e4))\n* **client:** add copy error button to overlay ([#22980](https://github.com/vitejs/vite/issues/22980)) ([#22981](https://github.com/vitejs/vite/issues/22981)) ([1bfb74f](https://github.com/vitejs/vite/commit/1bfb74f93b5c48ae44e5eddb4c6d5e91529ba028))\n* **css:** emit named exports for JS keyword class names in CSS modules ([#22393](https://github.com/vitejs/vite/issues/22393)) ([1adaf58](https://github.com/vitejs/vite/commit/1adaf58864d409e424698bc4d3b8ac622be6b56f))\n* **deps:** support sass v2 ([#24491](https://github.com/vitejs/vite/issues/24491)) ([df0641d](https://github.com/vitejs/vite/commit/df0641d1bc39c5d510719596d33c49130a04e226))\n* **dev:** introduce `rawId` / `attributes` to unbundled-dev ([#24468](https://github.com/vitejs/vite/issues/24468)) ([75fd97c](https://github.com/vitejs/vite/commit/75fd97c9369847c43fc9d621bcd1ee99ed78f6e8))\n* **dev:** route static import attributes through the dev server ([#24469](https://github.com/vitejs/vite/issues/24469)) ([b5bf94b](https://github.com/vitejs/vite/commit/b5bf94b4075766d231ec480c44a2e6f4fa2cbc11))\n* **dev:** support built-in import attribute loaders ([#24470](https://github.com/vitejs/vite/issues/24470)) ([c8a32be](https://github.com/vitejs/vite/commit/c8a32be972153599a8fecef7db15b0bd4ecde007))\n* **dev:** support dynamic import attributes in unbundled dev ([#24471](https://github.com/vitejs/vite/issues/24471)) ([42ad324](https://github.com/vitejs/vite/commit/42ad3246ea08eba17ead61d0cd038fdb58ff2d2a))\n* **dynamicImportVars:** support import attributes ([#24473](https://github.com/vitejs/vite/issues/24473)) ([8f1fd91](https://github.com/vitejs/vite/commit/8f1fd916efba827799b40b3b4e5bf0267d03eac4))\n* **glob:** add `with` option for import attributes ([#24472](https://github.com/vitejs/vite/issues/24472)) ([7cdc5ec](https://github.com/vitejs/vite/commit/7cdc5ece07adb2c9a25315db878a1d359f5b4375))\n* **optimizer:** tag cache dir with `CACHEDIR.TAG` ([#23932](https://github.com/vitejs/vite/issues/23932)) ([5cda9ec](https://github.com/vitejs/vite/commit/5cda9eca141c08d60e039bd022621e1b13306a58))\n* strip `defer` from `import defer` until browsers support them ([#24380](https://github.com/vitejs/vite/issues/24380)) ([fa4884d](https://github.com/vitejs/vite/commit/fa4884de4fdc7eb3b3e72c8e5b7a120f980051c0))\n* **wasm:** recommend source phase imports and deprecate `.wasm?init` ([#24224](https://github.com/vitejs/vite/issues/24224)) ([2431bec](https://github.com/vitejs/vite/commit/2431bec4189b3d5fa62db7aad32158d1d6e9484f))\n\n### Bug Fixes\n\n* **build:** render dynamic import preloads before chunk hashing ([#24462](https://github.com/vitejs/vite/issues/24462)) ([fff0efb](https://github.com/vitejs/vite/commit/fff0efbe30d667aa3ee799b1166078365b27eb99))\n* **bundled-dev:** respect `server.hmr` config ([#23784](https://github.com/vitejs/vite/issues/23784)) ([690cb74](https://github.com/vitejs/vite/commit/690cb74d7eb0e8fef467e9064998681091e39a45))\n* **manifest:** key virtual entries by their id instead of resolving them against the cwd ([#24233](https://github.com/vitejs/vite/issues/24233)) ([2475ec6](https://github.com/vitejs/vite/commit/2475ec6d0395afc5b5ae6e2b334f7bdec1cf52a2))\n\n### Performance Improvements\n\n* **build:** skip JS the importer already loads in preload lists ([#24212](https://github.com/vitejs/vite/issues/24212)) ([8dc913a](https://github.com/vitejs/vite/commit/8dc913a50b70e5464efd7dc7ed6a1331e88277dd))\n* **ssr:** pre-transform static imports by default ([#24094](https://github.com/vitejs/vite/issues/24094)) ([c8c84b2](https://github.com/vitejs/vite/commit/c8c84b27c2a0c4fbedc6f376aac24da41815b1b3))\n\n### Miscellaneous Chores\n\n* **deps:** update dependency launch-editor-middleware to v3 ([#24591](https://github.com/vitejs/vite/issues/24591)) ([c3b829a](https://github.com/vitejs/vite/commit/c3b829a00a81dae5e3bdaf76ac55692b25c22492))\n* **deps:** update dependency open to v11 ([#21492](https://github.com/vitejs/vite/issues/21492)) ([3186fb2](https://github.com/vitejs/vite/commit/3186fb27a91103929aed3c8cd8a504a5996cc705))\n\n### Tests\n\n* fix merge conflict error ([#24596](https://github.com/vitejs/vite/issues/24596)) ([b96439a](https://github.com/vitejs/vite/commit/b96439aacc84011b01de174a98930dd298886f89))\n* remove unsupported `filter` option from `renderBundle` test ([#24599](https://github.com/vitejs/vite/issues/24599)) ([17d82fb](https://github.com/vitejs/vite/commit/17d82fb24ce125e67ef358fc81afe89096503274))\n",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "このバージョンへの更新において必須となる移行作業はありません。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "feat-import-attributes",
+        "category": "feature",
+        "title": "Import Attributesのサポート追加",
+        "summary": "experimental.importAttributes設定の追加やビルド、依存関係の最適化、開発サーバー、動的インポートにおけるImport Attributesのサポートを実施しました。",
+        "impact": "medium",
+        "breaking": false
+      },
+      {
+        "id": "feat-render-bundle-hook",
+        "category": "feature",
+        "title": "renderBundleフックのサポート追加",
+        "summary": "プラグインで利用可能なrenderBundleフックのサポートを追加しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "feat-render-built-url-hook",
+        "category": "feature",
+        "title": "renderBuiltUrlフックの実装",
+        "summary": "ビルド時にアセットのURLをカスタマイズするためのrenderBuiltUrlフックを実装しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "feat-client-overlay-copy-error",
+        "category": "feature",
+        "title": "エラーオーバーレイへのエラーコピーボタン追加",
+        "summary": "開発時のエラーオーバーレイ画面にエラー内容をコピーするボタンを追加しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "feat-css-modules-js-keywords",
+        "category": "feature",
+        "title": "CSS ModuleでのJS予約語クラス名の名前付きエクスポート出力",
+        "summary": "CSS Moduleにおいて、JSの予約語となっているクラス名に対しても名前付きエクスポートを出力するように変更しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "feat-deps-sass-v2",
+        "category": "feature",
+        "title": "Sass v2のサポート",
+        "summary": "Sass v2のサポートを追加しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "feat-wasm-deprecate-wasm-init",
+        "category": "feature",
+        "title": ".wasm?initの非推奨化とソースフェーズインポートの推奨",
+        "summary": ".wasm?initによるWASM読み込みを非推奨とし、ソースフェーズインポートの利用を推奨します。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "fix-build-dynamic-import-preloads",
+        "category": "bugfix",
+        "title": "チャンクハッシュ計算前の動的インポートプリロードレンダリング",
+        "summary": "動的インポートのプリロード処理をチャンクハッシュの計算前に行うよう修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "fix-bundled-dev-hmr-config",
+        "category": "bugfix",
+        "title": "server.hmr設定の尊重",
+        "summary": "バンドル開発環境においてserver.hmr設定が正しく反映されるよう修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "fix-manifest-virtual-entries",
+        "category": "bugfix",
+        "title": "マニフェストにおける仮想エントリのIDキー化",
+        "summary": "仮想エントリをcwdに対して解決するのではなく、エントリIDをキーとして扱うよう修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "perf-build-skip-preloaded-js",
+        "category": "performance",
+        "title": "プリロードリスト内の重複JS読み込みスキップ",
+        "summary": "インポーターによって既に読み込まれているJSをプリロードリストからスキップする改善を行いました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "perf-ssr-pre-transform-static-imports",
+        "category": "performance",
+        "title": "SSR時の静的インポートのデフォルト事前変換",
+        "summary": "SSR処理において静的インポートをデフォルトで事前変換するように変更しパフォーマンスを改善しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "vitejs/vite#495653496",
+    "library": "Vite",
+    "repository": "vitejs/vite",
+    "version": "v8.4.6",
+    "publishedAt": "2026-12-24T05:12:18Z",
+    "url": "https://github.com/vitejs/vite/releases/tag/v8.4.6",
+    "releaseNotes": "### Bug Fixes\n\n* **asset:** cache built URLs by inlining policy ([#24384](https://github.com/vitejs/vite/issues/24384)) ([e2abf05](https://github.com/vitejs/vite/commit/e2abf053df53b730d45fc763ce84a24589a34a6f))\n* **asset:** check the loaded module when deciding whether to inline an entry asset ([#24278](https://github.com/vitejs/vite/issues/24278)) ([46e06b1](https://github.com/vitejs/vite/commit/46e06b19a2c4052e51b7a40f60644c0a1e2eccda))\n* **bundled-dev:** don't lose an update when a page connects after it ([#24560](https://github.com/vitejs/vite/issues/24560)) ([d36ac00](https://github.com/vitejs/vite/commit/d36ac00297d4a52420d3e6c19b62656422ff0529))\n* **config:** preserve `true` when merging `preview.allowedHosts` ([#24589](https://github.com/vitejs/vite/issues/24589)) ([4ad9d18](https://github.com/vitejs/vite/commit/4ad9d1814565a4238e6d4096c097e224074b86a1))\n* **css:** hit the same-dir fast path in rebaseUrls on Windows ([#24510](https://github.com/vitejs/vite/issues/24510)) ([3a69deb](https://github.com/vitejs/vite/commit/3a69deb7a5901cf89840f162af8829bdc556e839))\n* **deps:** update rolldown-related dependencies ([#24590](https://github.com/vitejs/vite/issues/24590)) ([e4ab1de](https://github.com/vitejs/vite/commit/e4ab1de14b3ebcdf5c8de68c64635295c165b9a1))\n* **dev:** don't inject `require()` into files without import or export ([#24555](https://github.com/vitejs/vite/issues/24555)) ([e911e79](https://github.com/vitejs/vite/commit/e911e790d353f6849e5861cdea657f1ced694362))\n* **dev:** lower standard decorators by default ([#24557](https://github.com/vitejs/vite/issues/24557)) ([f123b1d](https://github.com/vitejs/vite/commit/f123b1dcfd4c7a2c18c0e3a317f330989190c4ea))\n* **wasm:** handle reserved export names ([#24549](https://github.com/vitejs/vite/issues/24549)) ([52ae00d](https://github.com/vitejs/vite/commit/52ae00d49dfed4435783c44792503f85e5b84f6a))\n\n### Code Refactoring\n\n* **bundled-dev:** remove client IDs from HMR ([#24579](https://github.com/vitejs/vite/issues/24579)) ([290ee08](https://github.com/vitejs/vite/commit/290ee08d0669e6f06d74998b7c5676d4c24e5a86))\n\n### Tests\n\n* **build:** fix flaky watch mode `closeBundle` test ([#24574](https://github.com/vitejs/vite/issues/24574)) ([073b941](https://github.com/vitejs/vite/commit/073b941dd08ccbc0c4211bd43e5b3f6c2c47de76))\n* **resolve:** cover link targets with 8.3 short names ([#24256](https://github.com/vitejs/vite/issues/24256)) ([615bd3b](https://github.com/vitejs/vite/commit/615bd3b3586c1f5fe4d7f32cda7837577e1735af))\n",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "このバージョンへの更新に伴う特別な移行作業は不要です。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "24384",
+        "category": "bugfix",
+        "title": "アセット: インライン化ポリシーによるビルド済みURLのキャッシュ",
+        "summary": "インライン化ポリシーに従ってビルド済みアセットURLをキャッシュするように修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "24278",
+        "category": "bugfix",
+        "title": "アセット: エントリアセットのインライン化判定におけるモジュール確認",
+        "summary": "エントリアセットをインライン化するか判定する際、読み込み済みモジュールを確認するように修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "24560",
+        "category": "bugfix",
+        "title": "bundled-dev: ページ接続時の更新消失の修正",
+        "summary": "ページの接続タイミングが遅れた場合にHMR更新が消失しないように修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "24589",
+        "category": "bugfix",
+        "title": "設定: preview.allowedHosts のマージ時の値保持",
+        "summary": "設定マージ時に `preview.allowedHosts` の `true` 値が正しく保持されるように修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "24510",
+        "category": "bugfix",
+        "title": "CSS: Windowsでの rebaseUrls 高速パスの最適化",
+        "summary": "Windows環境での rebaseUrls 処理において、同一ディレクトリに対する高速パスが正しく適用されるように修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "24590",
+        "category": "bugfix",
+        "title": "依存関係: Rolldown関連ライブラリの更新",
+        "summary": "Rolldownに関連する依存パッケージを更新しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "24555",
+        "category": "bugfix",
+        "title": "dev: 不要な require() の注入防止",
+        "summary": "import や export を持たないファイルに対して `require()` を注入しないように修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "24557",
+        "category": "bugfix",
+        "title": "dev: デフォルトでの標準デコレータのトランスパイル",
+        "summary": "標準デコレータがデフォルトでダウンレベル変換（トランスパイル）されるように修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "24549",
+        "category": "bugfix",
+        "title": "wasm: 予約済みエクスポート名の対応",
+        "summary": "WASMモジュールで予約済みのエクスポート名が正しく処理されるよう修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "24579",
+        "category": "other",
+        "title": "bundled-dev: HMRからのクライアントID削除",
+        "summary": "HMR処理からクライアントIDを削除するリファクタリングを実施しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "24574",
+        "category": "other",
+        "title": "テスト: closeBundle のウォッチモードテストの修正",
+        "summary": "ウォッチモードにおける不安定な closeBundle テストを修復しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "24256",
+        "category": "other",
+        "title": "テスト: 8.3形式ショートネームのパス解決カバー",
+        "summary": "Windowsの8.3形式ショートネームのリンクターゲットに対するテスト範囲を追加しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
     "id": "TanStack/router#495030795",
     "library": "TanStack Router",
     "repository": "TanStack/router",
@@ -305,10 +535,76 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "このリリースには破壊的変更は含まれておらず、特別な移行作業は不要です。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "router-core-search-middleware-types",
+        "category": "bugfix",
+        "title": "継承された検索パラメータを持つルートの search middlewares 型定義を修正",
+        "summary": "検索パラメータを継承するルートにおいて、search middleware が正しく型付けされるように修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "router-core-prevent-proto-hijacking",
+        "category": "bugfix",
+        "title": "検索バリデーションにおける __proto__ プロトタイプ乗っ取りの防止",
+        "summary": "検索パラメータのバリデーション処理で __proto__ によるプロトタイプ汚染・乗っ取りを防ぐセキュリティ対策を実施しました。",
+        "impact": "medium",
+        "breaking": false
+      },
+      {
+        "id": "react-start-client-never-boundaries",
+        "category": "bugfix",
+        "title": "新規クライアントマウント時の never() バウンダリ描画を修正",
+        "summary": "新規クライアントマウント時における never() バウンダリのレンダリング挙動を修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "router-core-scroll-restoration-keys",
+        "category": "bugfix",
+        "title": "スクロール復元キャッシュキーの分離",
+        "summary": "スクロール復元のキャッシュキーを独立・分離させ、スクロール位置の復元精度を向上させました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "router-plugin-vite-dev-new-routes",
+        "category": "bugfix",
+        "title": "Vite 開発環境での新規ルートファイルの検知改善",
+        "summary": "Vite バンドル開発サーバー実行時に新規作成されたルートファイルを適切にピックアップできるように修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "ssr-and-rendering-performance-optimizations",
+        "category": "performance",
+        "title": "SSR およびレンダリング処理の包括的なパフォーマンス向上",
+        "summary": "React 19 SSR ストリームの処理、SSR 時の不要なコンテキスト読み込みやオブジェクトコピーの削減、Link コンポーネントの描画最適化など、パフォーマンスの最適化を多数実施しました。",
+        "impact": "medium",
+        "breaking": false
+      },
+      {
+        "id": "benchmarks-improvements",
+        "category": "feature",
+        "title": "ベンチマークツールの拡張と高精度化",
+        "summary": "CPU ワークロードの比較、SSR 負荷の計測、バンドルサイズの差異測定など、ベンチマーク環境の改善が行われました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "deps-and-tooling-update",
+        "category": "other",
+        "title": "開発環境・依存ライブラリのアップデート",
+        "summary": "TypeScript 7.1 への対応、Node.js 26.15.1 への更新、および依存パッケージのアップデートを実施しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/router#494699922",
@@ -322,10 +618,20 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "移行作業は不要です。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "deps-update-router-core-1-173-0",
+        "category": "other",
+        "title": "依存関係の更新",
+        "summary": "@tanstack/router-core を 1.173.0 に更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/router#494699798",
@@ -339,10 +645,76 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "このバージョンには破壊的変更が含まれていないため、特別な移行作業は不要です。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "7714",
+        "category": "feature",
+        "title": "実験的な ssr.streaming ポリシーの追加",
+        "summary": "TanStack RouterおよびTanStack Startに実験的な ssr.streaming ポリシーが追加され、早期ページシェルの送信か全レンダリング完了待機かをリクエストやルートマッチに基づいて選択できるようになりました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "9210",
+        "category": "bugfix",
+        "title": "オプトアウトされたインラインCSSコピーの回避とURL変換の最適化",
+        "summary": "リクエストがオプトアウトしたインラインCSSのコピーを回避し、マニフェスト内で直接CSS URLを変換するようにしました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "9120",
+        "category": "other",
+        "title": "seroval および seroval-plugins の更新",
+        "summary": "seroval を ^1.8.3 に、seroval-plugins を ^1.8.0 に更新しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "9219",
+        "category": "performance",
+        "title": "静的 Early Hints 収集時におけるリクエストごとの処理削減",
+        "summary": "スクリプトおよびスタイルシートの静的 Early Hints を収集する際のリクエストごとの処理を削減しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "9209",
+        "category": "performance",
+        "title": "Link ヘッダー追加時のメモリ割り当て削減",
+        "summary": "Early Hints コールバックなしでフィルタリングされていないレスポンス Link ヘッダーを追加する際のリクエストごとメモリ割り当てを削減しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "9261",
+        "category": "performance",
+        "title": "ルートヘッダー結合時の一時メモリ割り当て削減",
+        "summary": "サーバーレンダリング応答のルートヘッダーを結合する際の一時的なメモリ割り当てを削減しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "9215",
+        "category": "performance",
+        "title": "アセットURL同期変換時の不要なPromise回避",
+        "summary": "SSR中にアセットURLを同期的に変換する際、不要なPromiseの生成を回避しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "9221",
+        "category": "performance",
+        "title": "同期ルーター作成時の不要なPromiseおよび待機処理のスキップ",
+        "summary": "サーバールート、ドキュメントレンダリング、リダイレクト用にルーターを同期作成する際の不要なPromiseと待機をスキップしました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/router#494699258",
@@ -359,7 +731,25 @@
       "summary": "",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "9120",
+        "category": "other",
+        "title": "seroval および seroval-plugins の更新",
+        "summary": "seroval を ^1.8.3 に、seroval-plugins を ^1.8.0 に更新しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "deps-update",
+        "category": "other",
+        "title": "依存ライブラリの更新",
+        "summary": "@tanstack/start-client-core、@tanstack/react-start、@tanstack/solid-start などの関連パッケージの依存関係を更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/router#494699185",
@@ -390,10 +780,36 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "特別な移行作業は不要です。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "9120",
+        "category": "other",
+        "title": "seroval の依存関係の更新",
+        "summary": "seroval を ^1.8.3 に、seroval-plugins を ^1.8.0 に更新しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "9362",
+        "category": "bugfix",
+        "title": "virtualRouteConfig プラグインオプションの型定義の修正",
+        "summary": "@tanstack/virtual-file-routes を直接参照していたことで、パッケージがホイスティングされない環境で virtualRouteConfig オプションが any になる、または型エラーが発生していた問題を修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "updated-dependencies",
+        "category": "other",
+        "title": "依存パッケージの更新",
+        "summary": "@tanstack/router-core、@tanstack/start-server-core、@tanstack/router-plugin、@tanstack/router-generator などの依存パッケージを最新バージョンに更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/table#493523924",
@@ -542,10 +958,20 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "移行手順は不要です。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "pr-6717",
+        "category": "performance",
+        "title": "行モデル処理および行選択の高速化とメモリ使用量の削減",
+        "summary": "コア、フィルター、ファセット、ソート、展開、ページネーションの各行モデルおよび行選択の処理速度が向上し、1行あたりのメモリ使用量が削減されました。また、constructSortFnで生成された関数によるソート処理において、resolveDataValueの重複呼び出しが回避されるよう最適化されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/table#492932305",
@@ -667,10 +1093,20 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "移行作業は不要です。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "ember-table-9-3-6-dep-update",
+        "category": "other",
+        "title": "依存関係の更新",
+        "summary": "@tanstack/table-core がバージョン 9.3.6 に更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/table#492931571",
