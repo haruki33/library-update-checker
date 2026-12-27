@@ -1,5 +1,22 @@
 [
   {
+    "id": "petyosi/react-virtuoso#498561585",
+    "library": "React Virtuoso",
+    "repository": "petyosi/react-virtuoso",
+    "version": "react-virtuoso@4.18.28",
+    "publishedAt": "2026-12-26T15:30:34Z",
+    "url": "https://github.com/petyosi/react-virtuoso/releases/tag/react-virtuoso%404.18.28",
+    "releaseNotes": "### Patch Changes\n\n- [#1625](https://github.com/petyosi/react-virtuoso/pull/1625) [`e8dedb9`](https://github.com/petyosi/react-virtuoso/commit/e8dedb9b05fc2bc597bc399efec20a17baace2d5) Thanks [@inj-src](https://github.com/inj-src)! - Keep the list `gap` above the first item below the top items when the items have the same size. With `topItemCount`, that item used to slide under the last top item, and in `GroupedVirtuoso` the first item touched the sticky group header until the list scrolled a little.",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
     "id": "TanStack/query#497627541",
     "library": "TanStack Query",
     "repository": "TanStack/query",
@@ -415,10 +432,20 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "移行作業は不要です。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "dep-update-9-3-8",
+        "category": "other",
+        "title": "依存ライブラリの更新",
+        "summary": "依存ライブラリである @tanstack/table-core がバージョン 9.3.8 に更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/table#496905065",
@@ -432,10 +459,20 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "移行作業は不要です。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "dep-update-table-core-9.3.8",
+        "category": "other",
+        "title": "依存関係の更新",
+        "summary": "@tanstack/table-coreがバージョン9.3.8に更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/table#496905037",
