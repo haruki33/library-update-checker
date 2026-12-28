@@ -1,5 +1,495 @@
 [
   {
+    "id": "TanStack/query#499976540",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "release-2026-12-27-2030",
+    "publishedAt": "2026-12-27T20:30:23Z",
+    "url": "https://github.com/TanStack/query/releases/tag/release-2026-12-27-2030",
+    "releaseNotes": "Release 2026-12-27 20:30\n\n## Changes\n\n### Features\n\n- eslint-plugin-query: add no-unfiltered-cache-subscribe rule (#12759) (311844711) by @schiller-manuel\n\n### Fix\n\n- vue-query: keep QueryClient assignable to query-core (#12849) (c2163f24f) by @aa71200\n- broadcast-client: avoid duplicate requests when another tab adds the same query (#12840) (9d54a1af8) by @solssak\n- query-persist-client-core: keep newer cache data when restoring queries (#12835) (b3b0bd37c) by @JohanesPeterV\n- query-persist-client-core: handle rejections in createPersister (#12793) (23767d440) by @Tessstarkbankai\n- eslint-plugin-query: resolve QueryClient aliases in stable-query-client (#12922) (ece0b548e) by @TkDodo\n- eslint-plugin-query: recognize query client methods (#11513) (7e8f207e0) by @DogPawHat\n- query-persist-client-core: keep persisting after a failed restore (#12493) (227d97631) by @oyobbeb\n- eslint-plugin-query: handle optional computed member in exhaustive-deps (#11756) (173af92f2) by @sarmah-rup\n- query-{sync,async}-storage-persister: drop a pending throttled save when 'removeClient' is called (#12818) (f2510fb27) by @sukvvon\n\n### Refactor\n\n- eslint-plugin-query: remove the 'eslint < 8.37.0' fallbacks for 'sourceCode' and 'getScope' since the peer range starts at 8.57.0 (#12325) (6a13ebbe0) by @sukvvon\n\n### Chore\n\n- use Node 26.15.1 in .nvmrc (#12920) (c77e51b86) by @TkDodo\n- oxlint.config: replace the local 'no-restricted-syntax' plugin with 'oxlint-plugin-eslint' (#12605) (e924be5fb) by @sukvvon\n- {svelte-query,svelte-query-devtools,svelte-query-persist-client}/oxlint.config: enable 'import/no-duplicates' for '.svelte' files (#12842) (e18b703dd) by @solssak\n\n\n## Packages\n\n- @tanstack/angular-query@5.109.0\n- @tanstack/angular-query-devtools@5.109.0\n- @tanstack/angular-query-persist-client@5.109.0\n- @tanstack/eslint-plugin-query@5.109.0\n- @tanstack/lit-query@0.3.4\n- @tanstack/preact-query@5.109.0\n- @tanstack/preact-query-devtools@5.109.0\n- @tanstack/preact-query-persist-client@5.109.0\n- @tanstack/query-async-storage-persister@5.109.0\n- @tanstack/query-broadcast-client-experimental@5.109.0\n- @tanstack/query-core@5.109.0\n- @tanstack/query-devtools@5.109.0\n- @tanstack/query-persist-client-core@5.109.0\n- @tanstack/query-sync-storage-persister@5.109.0\n- @tanstack/react-query@5.109.0\n- @tanstack/react-query-devtools@5.109.0\n- @tanstack/react-query-next-experimental@5.109.0\n- @tanstack/react-query-persist-client@5.109.0\n- @tanstack/solid-query@5.109.0\n- @tanstack/solid-query-devtools@5.109.0\n- @tanstack/solid-query-persist-client@5.109.0\n- @tanstack/svelte-query@6.4.15\n- @tanstack/svelte-query-devtools@6.4.15\n- @tanstack/svelte-query-persist-client@6.4.15\n- @tanstack/vue-query@5.109.0\n- @tanstack/vue-query-devtools@6.4.15\n",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "移行作業は不要です。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "12759",
+        "category": "feature",
+        "title": "eslint-plugin-query: no-unfiltered-cache-subscribeルールの追加",
+        "summary": "フィルタリングされていないキャッシュ購読を検知するESLintルール「no-unfiltered-cache-subscribe」を追加しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "12849",
+        "category": "bugfix",
+        "title": "vue-query: QueryClientの型互換性の修正",
+        "summary": "vue-queryのQueryClientがquery-core型に正しく代入可能な状態を維持するよう修復しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "12840",
+        "category": "bugfix",
+        "title": "broadcast-client: 他タブでの同一クエリ追加時の重複リクエスト防止",
+        "summary": "別タブで同じクエリが追加された際に重複リクエストが発生する問題を修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "12835",
+        "category": "bugfix",
+        "title": "query-persist-client-core: クエリ復元時の最新キャッシュデータの保持",
+        "summary": "クエリの復元処理実行時に、より新しいキャッシュデータを保持するように修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "12793",
+        "category": "bugfix",
+        "title": "query-persist-client-core: createPersisterでの拒絶処理",
+        "summary": "createPersister内で発生するPromiseの拒絶（rejection）を適切に処理するようにしました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "12922",
+        "category": "bugfix",
+        "title": "eslint-plugin-query: stable-query-clientでのエイリアス解決",
+        "summary": "stable-query-clientルールでQueryClientのエイリアスを正しく解決できるように修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "11513",
+        "category": "bugfix",
+        "title": "eslint-plugin-query: QueryClientメソッドの認識",
+        "summary": "QueryClientの各種メソッドを正しく認識できるようにeslint-plugin-queryを修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "12493",
+        "category": "bugfix",
+        "title": "query-persist-client-core: 復元失敗後の永続化継続",
+        "summary": "復元処理が失敗した場合でもキャッシュの永続化処理を継続するように修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "11756",
+        "category": "bugfix",
+        "title": "eslint-plugin-query: exhaustive-depsでのオプショナル計算プロパティ対応",
+        "summary": "exhaustive-depsルールにおいてオプショナルな計算プロパティメンバーを正常に処理できるよう修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "12818",
+        "category": "bugfix",
+        "title": "query-storage-persister: removeClient呼び出し時の保存処理破棄",
+        "summary": "removeClient呼び出し時に、保留中だったスロットル保存処理を破棄するように修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "12325",
+        "category": "other",
+        "title": "eslint-plugin-query: 古いESLintバージョン向けフォールバックの削除",
+        "summary": "ESLint 8.57.0以上のピア依存関係に合わせて、eslint 8.37.0未満用のフォールバックコードを削除しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/query#499976169",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/react-query-persist-client@5.109.0",
+    "publishedAt": "2026-12-27T20:30:00Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/react-query-persist-client%405.109.0",
+    "releaseNotes": "### Patch Changes\n\n- Updated dependencies [[`23767d4`](https://github.com/TanStack/query/commit/23767d4409405e7c648434aae88f9a686b0f4ef6), [`b3b0bd3`](https://github.com/TanStack/query/commit/b3b0bd37cc1e4c82a98b918e48f599f042a5a151), [`227d976`](https://github.com/TanStack/query/commit/227d97631abefcf48f7f1df575e10e4d3fc36ca4)]:\n  - @tanstack/query-persist-client-core@5.109.0\n  - @tanstack/react-query@5.109.0",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "移行作業は不要です。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "patch-update-deps-5-109-0",
+        "category": "other",
+        "title": "依存パッケージの更新",
+        "summary": "@tanstack/query-persist-client-core および @tanstack/react-query を 5.109.0 に更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/query#499976117",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/react-query-next-experimental@5.109.0",
+    "publishedAt": "2026-12-27T20:29:57Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/react-query-next-experimental%405.109.0",
+    "releaseNotes": "### Patch Changes\n\n- Updated dependencies []:\n  - @tanstack/react-query@5.109.0",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "移行作業は不要です。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "dep-update-react-query-5.109.0",
+        "category": "other",
+        "title": "@tanstack/react-query の依存関係の更新",
+        "summary": "@tanstack/react-query への依存関係が 5.109.0 に更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/query#499976068",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/react-query-devtools@5.109.0",
+    "publishedAt": "2026-12-27T20:29:54Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/react-query-devtools%405.109.0",
+    "releaseNotes": "### Patch Changes\n\n- Updated dependencies []:\n  - @tanstack/react-query@5.109.0\n  - @tanstack/query-devtools@5.109.0",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "移行作業は不要です。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "dep-update-5-109-0",
+        "category": "other",
+        "title": "依存パッケージの更新",
+        "summary": "@tanstack/react-query および @tanstack/query-devtools をバージョン 5.109.0 に更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/query#499976019",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/query-sync-storage-persister@5.109.0",
+    "publishedAt": "2026-12-27T20:29:51Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/query-sync-storage-persister%405.109.0",
+    "releaseNotes": "### Patch Changes\n\n- [#12818](https://github.com/TanStack/query/pull/12818) [`f2510fb`](https://github.com/TanStack/query/commit/f2510fb27c9725329ee553c362af143fc068c30c) - Drop a save that has not written to the storage yet when `removeClient` is called, so the removed client is not written back to the storage.\n- Updated dependencies [[`23767d4`](https://github.com/TanStack/query/commit/23767d4409405e7c648434aae88f9a686b0f4ef6), [`b3b0bd3`](https://github.com/TanStack/query/commit/b3b0bd37cc1e4c82a98b918e48f599f042a5a151), [`227d976`](https://github.com/TanStack/query/commit/227d97631abefcf48f7f1df575e10e4d3fc36ca4)]:\n  - @tanstack/query-persist-client-core@5.109.0\n  - @tanstack/query-core@5.109.0",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "このリリースによる移行作業は不要です。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "12818",
+        "category": "bugfix",
+        "title": "removeClient呼び出し時に未書き込みの保存を破棄する修正",
+        "summary": "removeClientが呼び出された際、まだストレージに書き込まれていない保存処理をキャンセルし、削除されたクライアントがストレージに再保存されないように修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "deps-5.109.0",
+        "category": "other",
+        "title": "依存パッケージの更新",
+        "summary": "@tanstack/query-persist-client-core および @tanstack/query-core を 5.109.0 に更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/query#499975611",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/react-query@5.109.0",
+    "publishedAt": "2026-12-27T20:29:24Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/react-query%405.109.0",
+    "releaseNotes": "### Patch Changes\n\n- Updated dependencies []:\n  - @tanstack/query-core@5.109.0",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "特別な移行作業は必要ありません。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "dep-update-query-core-5-109-0",
+        "category": "other",
+        "title": "@tanstack/query-coreの依存関係更新",
+        "summary": "依存パッケージの@tanstack/query-coreが5.109.0に更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/query#499975574",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/query-persist-client-core@5.109.0",
+    "publishedAt": "2026-12-27T20:29:21Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/query-persist-client-core%405.109.0",
+    "releaseNotes": "### Patch Changes\n\n- [#12793](https://github.com/TanStack/query/pull/12793) [`23767d4`](https://github.com/TanStack/query/commit/23767d4409405e7c648434aae88f9a686b0f4ef6) - Handle failed background refetches and saves in `experimental_createQueryPersister`. If storage cleanup fails during a restore, the persister can still fetch fresh data or restore the remaining queries.\n\n- [#12835](https://github.com/TanStack/query/pull/12835) [`b3b0bd3`](https://github.com/TanStack/query/commit/b3b0bd37cc1e4c82a98b918e48f599f042a5a151) - Keep cached data when `restoreQueries` reads a stored entry with an older or equal timestamp.\n\n- [#12493](https://github.com/TanStack/query/pull/12493) [`227d976`](https://github.com/TanStack/query/commit/227d97631abefcf48f7f1df575e10e4d3fc36ca4) - Subscribe to cache changes in `persistQueryClient` even when restoring fails, so a failed restore (e.g. a corrupted persisted cache) no longer stops the cache from being persisted for the rest of the session.\n- Updated dependencies []:\n  - @tanstack/query-core@5.109.0",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "このバージョンへのアップデートに伴う特別な移行作業は必要ありません。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "12793",
+        "category": "bugfix",
+        "title": "experimental_createQueryPersisterにおけるエラーハンドリングの改善",
+        "summary": "リストア中にストレージのクリーンアップに失敗した場合でも、新しいデータの取得や残りのクエリの復元を継続できるように改善しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "12835",
+        "category": "bugfix",
+        "title": "restoreQueriesにおける既存キャッシュ保持の修正",
+        "summary": "restoreQueriesが古いまたは同じタイムスタンプの保存エントリを読み込んだ場合でも、既存のキャッシュデータを保持するように変更しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "12493",
+        "category": "bugfix",
+        "title": "リストア失敗時におけるpersistQueryClientのキャッシュ監視継続",
+        "summary": "キャッシュのリストアが失敗した場合（破損した永続化キャッシュなど）でも、キャッシュの変更監視を継続し、以降の変更が正常に永続化されるように修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "dep-query-core",
+        "category": "other",
+        "title": "依存ライブラリの更新",
+        "summary": "@tanstack/query-coreをバージョン5.109.0に更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/query#499303980",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "release-2026-12-27-0749",
+    "publishedAt": "2026-12-27T07:49:29Z",
+    "url": "https://github.com/TanStack/query/releases/tag/release-2026-12-27-0749",
+    "releaseNotes": "Release 2026-12-27 07:49\n\n## Changes\n\n### Fix\n\n- query-persist-client-core: persist the fetched state after manual cache updates (#12907) (0de167349) by @TkDodo\n- query-persist-client-core: skip obsolete saves and refetches after removal (#12906) (93928f33f) by @TkDodo\n- react-query, preact-query: throw initial select errors to error boundary (#12833) (1265af9d9) by @greglum\n- query-core: clear stored select error when select option is removed (#12881) (0e6b6246e) by @nawazish2\n- query-core: preserve the garbage collection deadline on query reset (#12900) (afb2305b6) by @TkDodo\n\n### Chore\n\n- oxlint.config: add 'reactConfig' to share the native 'react' and '@eslint-react' rules across react packages (#12917) (6034dc934) by @sukvvon\n- oxlint: use native react/no-clone-element (#12914) (b44719a61) by @manudeli\n- oxlint: use native react/no-react-children (#12915) (b04aae5c9) by @manudeli\n- oxlint: use native react/no-render-return-value in JSX and TSX (#12913) (69f894841) by @manudeli\n- oxlint: use native react/no-direct-mutation-state in JSX and TSX (#12912) (2102389b6) by @manudeli\n- oxlint: use native react/no-namespace (#12911) (9618ffdbe) by @manudeli\n- oxlint: use native react/jsx-no-comment-textnodes (#12910) (f69b9ad25) by @manudeli\n\n\n## Packages\n\n- @tanstack/angular-query@5.108.11\n- @tanstack/angular-query-devtools@5.108.11\n- @tanstack/angular-query-persist-client@5.108.11\n- @tanstack/eslint-plugin-query@5.108.11\n- @tanstack/lit-query@0.3.3\n- @tanstack/preact-query@5.108.11\n- @tanstack/preact-query-devtools@5.108.11\n- @tanstack/preact-query-persist-client@5.108.11\n- @tanstack/query-async-storage-persister@5.108.11\n- @tanstack/query-broadcast-client-experimental@5.108.11\n- @tanstack/query-core@5.108.11\n- @tanstack/query-devtools@5.108.11\n- @tanstack/query-persist-client-core@5.108.11\n- @tanstack/query-sync-storage-persister@5.108.11\n- @tanstack/react-query@5.108.11\n- @tanstack/react-query-devtools@5.108.11\n- @tanstack/react-query-next-experimental@5.108.11\n- @tanstack/react-query-persist-client@5.108.11\n- @tanstack/solid-query@5.108.11\n- @tanstack/solid-query-devtools@5.108.11\n- @tanstack/solid-query-persist-client@5.108.11\n- @tanstack/svelte-query@6.4.14\n- @tanstack/svelte-query-devtools@6.4.14\n- @tanstack/svelte-query-persist-client@6.4.14\n- @tanstack/vue-query@5.108.11\n- @tanstack/vue-query-devtools@6.4.14\n",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "移行作業は不要です。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "fix-12907",
+        "category": "bugfix",
+        "title": "手動キャッシュ更新後の取得状態の永続化",
+        "summary": "query-persist-client-coreにおいて、手動でキャッシュを更新した後にフェッチ済みの状態が正しく永続化されるように修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "fix-12906",
+        "category": "bugfix",
+        "title": "削除後の不要な保存と再フェッチのスキップ",
+        "summary": "query-persist-client-coreにおいて、クエリ削除後に発生していた不必要な保存および再フェッチ処理をスキップするように修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "fix-12833",
+        "category": "bugfix",
+        "title": "初回selectエラーのエラーバウンダリへの伝播",
+        "summary": "react-queryおよびpreact-queryにおいて、初回のselect実行時に発生したエラーがエラーバウンダリにスローされるように修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "fix-12881",
+        "category": "bugfix",
+        "title": "selectオプション削除時のエラーのクリア",
+        "summary": "query-coreにおいて、selectオプションが削除された際に保存されていたselectエラーをクリアするように修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "fix-12900",
+        "category": "bugfix",
+        "title": "クエリリセット時のガベージコレクション期限の維持",
+        "summary": "query-coreにおいて、クエリリセット時にもガベージコレクションの期限が維持されるように修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "chore-oxlint",
+        "category": "other",
+        "title": "oxlint設定およびReactルールの更新",
+        "summary": "oxlintの設定にreactConfigを追加し、ネイティブなReact lintルールを使用するように更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/query#499303759",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/react-query-persist-client@5.108.11",
+    "publishedAt": "2026-12-27T07:49:07Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/react-query-persist-client%405.108.11",
+    "releaseNotes": "### Patch Changes\n\n- Updated dependencies [[`0de1673`](https://github.com/TanStack/query/commit/0de1673499a2cfa7e58b3c18a426cb768432dce0), [`93928f3`](https://github.com/TanStack/query/commit/93928f33f3047c897f295c2e27b0354ed6aeec9f), [`1265af9`](https://github.com/TanStack/query/commit/1265af9d9d14de2b93be35893e84ebfb57259e7a)]:\n  - @tanstack/query-persist-client-core@5.108.11\n  - @tanstack/react-query@5.108.11",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "移行作業は不要です。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "dep-update-5-108-11",
+        "category": "other",
+        "title": "依存パッケージの更新",
+        "summary": "@tanstack/query-persist-client-core および @tanstack/react-query のバージョンが 5.108.11 に更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/query#499303716",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/react-query-next-experimental@5.108.11",
+    "publishedAt": "2026-12-27T07:49:04Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/react-query-next-experimental%405.108.11",
+    "releaseNotes": "### Patch Changes\n\n- Updated dependencies [[`1265af9`](https://github.com/TanStack/query/commit/1265af9d9d14de2b93be35893e84ebfb57259e7a)]:\n  - @tanstack/react-query@5.108.11",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "dep-update-react-query-5-108-11",
+        "category": "other",
+        "title": "依存関係の更新: @tanstack/react-query",
+        "summary": "@tanstack/react-query のバージョンが 5.108.11 に更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "TanStack/query#499303675",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/react-query-devtools@5.108.11",
+    "publishedAt": "2026-12-27T07:49:01Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/react-query-devtools%405.108.11",
+    "releaseNotes": "### Patch Changes\n\n- Updated dependencies [[`1265af9`](https://github.com/TanStack/query/commit/1265af9d9d14de2b93be35893e84ebfb57259e7a)]:\n  - @tanstack/react-query@5.108.11\n  - @tanstack/query-devtools@5.108.11",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "TanStack/query#499303640",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/query-sync-storage-persister@5.108.11",
+    "publishedAt": "2026-12-27T07:48:58Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/query-sync-storage-persister%405.108.11",
+    "releaseNotes": "### Patch Changes\n\n- Updated dependencies [[`0e6b624`](https://github.com/TanStack/query/commit/0e6b6246e72db1f9e5dad11f49234c5c85bb103a), [`afb2305`](https://github.com/TanStack/query/commit/afb2305b6c06855f89e4affd9fc30579e4d2369a), [`0de1673`](https://github.com/TanStack/query/commit/0de1673499a2cfa7e58b3c18a426cb768432dce0), [`93928f3`](https://github.com/TanStack/query/commit/93928f33f3047c897f295c2e27b0354ed6aeec9f)]:\n  - @tanstack/query-core@5.108.11\n  - @tanstack/query-persist-client-core@5.108.11",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "TanStack/query#499303339",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/react-query@5.108.11",
+    "publishedAt": "2026-12-27T07:48:31Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/react-query%405.108.11",
+    "releaseNotes": "### Patch Changes\n\n- [#12833](https://github.com/TanStack/query/pull/12833) [`1265af9`](https://github.com/TanStack/query/commit/1265af9d9d14de2b93be35893e84ebfb57259e7a) - Throw `select` errors on initial render to the error boundary when `initialData` or `placeholderData` is provided and no fetch is in flight.\n- Updated dependencies [[`0e6b624`](https://github.com/TanStack/query/commit/0e6b6246e72db1f9e5dad11f49234c5c85bb103a), [`afb2305`](https://github.com/TanStack/query/commit/afb2305b6c06855f89e4affd9fc30579e4d2369a), [`0de1673`](https://github.com/TanStack/query/commit/0de1673499a2cfa7e58b3c18a426cb768432dce0)]:\n  - @tanstack/query-core@5.108.11",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
+    "id": "TanStack/query#499303299",
+    "library": "TanStack Query",
+    "repository": "TanStack/query",
+    "version": "@tanstack/query-persist-client-core@5.108.11",
+    "publishedAt": "2026-12-27T07:48:28Z",
+    "url": "https://github.com/TanStack/query/releases/tag/%40tanstack/query-persist-client-core%405.108.11",
+    "releaseNotes": "### Patch Changes\n\n- [#12907](https://github.com/TanStack/query/pull/12907) [`0de1673`](https://github.com/TanStack/query/commit/0de1673499a2cfa7e58b3c18a426cb768432dce0) - Keep the fetched data and its timestamp in storage when `setQueryData()` updates the cache before a scheduled save. Call `persistQueryByKey()` to save the manual update instead.\n\n- [#12906](https://github.com/TanStack/query/pull/12906) [`93928f3`](https://github.com/TanStack/query/commit/93928f33f3047c897f295c2e27b0354ed6aeec9f) - Cancel scheduled saves when `persister.removeQueries()` removes matching queries. Skip the timestamp update and refetch after a restore if the application has removed the query from memory or updated its data.\n- Updated dependencies [[`0e6b624`](https://github.com/TanStack/query/commit/0e6b6246e72db1f9e5dad11f49234c5c85bb103a), [`afb2305`](https://github.com/TanStack/query/commit/afb2305b6c06855f89e4affd9fc30579e4d2369a), [`0de1673`](https://github.com/TanStack/query/commit/0de1673499a2cfa7e58b3c18a426cb768432dce0)]:\n  - @tanstack/query-core@5.108.11",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": []
+  },
+  {
     "id": "petyosi/react-virtuoso#498561585",
     "library": "React Virtuoso",
     "repository": "petyosi/react-virtuoso",
