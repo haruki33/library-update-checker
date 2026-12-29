@@ -453,7 +453,17 @@
       "summary": "",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "update-dependencies-5-108-11",
+        "category": "other",
+        "title": "依存関係の更新",
+        "summary": "@tanstack/query-core および @tanstack/query-persist-client-core をバージョン 5.108.11 に更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/query#499303339",
@@ -470,7 +480,25 @@
       "summary": "",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "PR-12833",
+        "category": "bugfix",
+        "title": "initialData/placeholderData使用時のselectエラー処理の修正",
+        "summary": "initialDataまたはplaceholderDataが提供され、進行中のフェッチが存在しない初期レンダリング時に、select関数で発生したエラーがエラーバウンダリに正常にスローされるよう修正されました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "dep-query-core-5.108.11",
+        "category": "other",
+        "title": "依存ライブラリの更新",
+        "summary": "@tanstack/query-coreが5.108.11に更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/query#499303299",
@@ -487,7 +515,33 @@
       "summary": "",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "12907",
+        "category": "bugfix",
+        "title": "setQueryData()実行時のキャッシュ保持と保存処理の修正",
+        "summary": "予定された保存の前にsetQueryData()でキャッシュが更新された場合でも、取得したデータとタイムスタンプをストレージに保持するようになりました。手動更新の保存にはpersistQueryByKey()が使用されます。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "12906",
+        "category": "bugfix",
+        "title": "persister.removeQueries()における保存キャンセルおよび復元処理の調整",
+        "summary": "persister.removeQueries()が一致するクエリを削除した際に、予定されていた保存をキャンセルするようになりました。また、復元後にメモリからクエリが削除された場合やデータが更新された場合、タイムスタンプ更新と再取得をスキップします。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "dep-update-query-core",
+        "category": "other",
+        "title": "依存ライブラリの更新",
+        "summary": "@tanstack/query-coreが5.108.11に更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "petyosi/react-virtuoso#498561585",
@@ -504,7 +558,17 @@
       "summary": "",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "1625",
+        "category": "bugfix",
+        "title": "topItemCountおよびGroupedVirtuosoにおけるgap表示の不具合修正",
+        "summary": "アイテムが同一サイズの場合に、topItemCountやGroupedVirtuosoの固定ヘッダー直下に配置される最初のアイテム上部のgapが正しく維持されない不具合を修正しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/query#497627541",
@@ -823,7 +887,25 @@
       "summary": "",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "12885",
+        "category": "bugfix",
+        "title": "solid-js の依存関係範囲の引き上げ",
+        "summary": "pnpm の trustPolicy: no-downgrade 使用時に rejected されたバージョンが解決される問題を回避するため、solid-js の依存範囲を npm provenance 付与済みの ^1.9.21 に引き上げました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "dep-query-core-5.108.10",
+        "category": "other",
+        "title": "@tanstack/query-core の更新",
+        "summary": "内部依存ライブラリの @tanstack/query-core を 5.108.10 に更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/query#497626728",
@@ -837,10 +919,20 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "移行作業は不要です。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "dep-update-query-core-5-108-10",
+        "category": "other",
+        "title": "依存関係の更新 (@tanstack/query-core)",
+        "summary": "@tanstack/query-coreがバージョン5.108.10に更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/query#497626686",
@@ -871,10 +963,20 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "移行作業は不要です。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "update-dep-query-core-5-108-10",
+        "category": "other",
+        "title": "@tanstack/query-coreの依存関係の更新",
+        "summary": "依存パッケージ @tanstack/query-core が 5.108.10 に更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/query#497626583",
@@ -888,10 +990,28 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "移行作業は不要です。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "12894",
+        "category": "bugfix",
+        "title": "QueriesObserverのcombine関数の初期適用およびVueにおけるrefetchの挙動修正",
+        "summary": "QueriesObserverコンストラクタに渡されたcombine関数が即座に適用されるよう変更され、結果が変わらない場合の無駄な通知を防止しました。またVueにおいてquery key変更直後にuseQueriesのrefetchを呼んだ際に以前のクエリが実行される問題を修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "12896",
+        "category": "bugfix",
+        "title": "useQueriesが完了後もローディング状態のままになる不具合の修正",
+        "summary": "全リクエスト完了後にcombine処理内でクエリのisFetchingフラグが参照された際、useQueriesがローディング状態のまま停止してしまう不具合を修正しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/query#497626549",
