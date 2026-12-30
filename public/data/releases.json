@@ -436,7 +436,17 @@
       "summary": "",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "dep-update-5-108-11",
+        "category": "other",
+        "title": "依存関係の更新",
+        "summary": "@tanstack/react-query および @tanstack/query-devtools を 5.108.11 に更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/query#499303640",
@@ -949,7 +959,17 @@
       "summary": "",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "dep-update-query-core-5-108-10",
+        "category": "other",
+        "title": "依存関係の更新 (@tanstack/query-core)",
+        "summary": "@tanstack/query-core が 5.108.10 に更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/query#497626652",
@@ -1025,10 +1045,11 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "このリリースには変更が含まれていないため、移行作業は不要です。",
       "steps": []
     },
-    "changes": []
+    "changes": [],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/table#496905102",
@@ -1099,7 +1120,17 @@
       "summary": "",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "dep-update-table-core-9-3-8",
+        "category": "other",
+        "title": "依存関係の更新",
+        "summary": "@tanstack/table-coreが9.3.8に更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/table#496905008",
@@ -1113,10 +1144,20 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "移行作業は不要です。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "dep-update-table-core-9.3.8",
+        "category": "other",
+        "title": "@tanstack/table-core の依存関係更新",
+        "summary": "@tanstack/table-core が 9.3.8 に更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/table#496904973",
@@ -1133,7 +1174,17 @@
       "summary": "",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "dep-update-9-3-8",
+        "category": "other",
+        "title": "依存関係の更新",
+        "summary": "@tanstack/table-coreがバージョン9.3.8に更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/table#496904872",
@@ -1147,10 +1198,28 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "移行作業は不要です。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "6739",
+        "category": "performance",
+        "title": "テーブル描画と更新の高速化およびメモリ削減",
+        "summary": "テーブルのレンダリングおよび更新処理を高速化し、各描画セルのメモリ使用量を削減しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "deps-update",
+        "category": "other",
+        "title": "依存ライブラリの更新",
+        "summary": "依存関係である @tanstack/table-core を 9.3.8 に更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/table#496904825",
@@ -1933,10 +2002,28 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "特別な移行手順は不要です。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "9120",
+        "category": "other",
+        "title": "seroval 関連ライブラリの更新",
+        "summary": "seroval を ^1.8.3 に、seroval-plugins を ^1.8.0 に更新しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "9147",
+        "category": "bugfix",
+        "title": "LazyルートコンポーネントとHydrateゲートの動作修正",
+        "summary": "LazyルートコンポーネントおよびTanStack Startの<Hydrate>ゲートが解決した後もuse()を呼び出し続け、Reactがエフェクトを再接続した際にも<Hydrate>ゲートが解決可能な状態を維持するように修正しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/router#494698931",
@@ -2293,7 +2380,73 @@
       "summary": "",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "6715-auto-aggregation-nullish",
+        "category": "bugfix",
+        "title": "自動集計関数の判定におけるnullish値のスキップ",
+        "summary": "aggregationFn: 'auto' の判定時に最初の行だけでなく最初のnon-nullish値を参照するように修正し、先頭行がnullやundefinedの場合でも自動集計が無効化されないように修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "6715-basic-sort-nan",
+        "category": "bugfix",
+        "title": "basicソート関数におけるNaNのソート位置修正",
+        "summary": "basicソート関数にてNaNを末尾にソートするように修正し、列内にNaNが含まれていても他の行の並び順が崩れないようにしました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "6715-filter-equal-values-comparison",
+        "category": "bugfix",
+        "title": "フィルタ関数における同等値比較の統一",
+        "summary": "greaterThanOrEqualTo、lessThan、between、betweenInclusiveにおいて、数値と文字列の比較（30と'30'）、同刻のDate比較、大文字小文字を区別しない文字列比較をgreaterThanと同様に扱うよう修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "6715-filter-range-array-guard",
+        "category": "bugfix",
+        "title": "範囲フィルタ関数での非配列値に対するガード追加",
+        "summary": "between、betweenInclusive、inNumberRange、inDateRangeフィルタ関数に非配列値が渡された場合のガードを追加し、開発モードでの警告出力と範囲未指定としての扱いを行うようにしました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "6715-datetime-sort-invalid-date",
+        "category": "bugfix",
+        "title": "datetimeソート関数における無効な日付の修正",
+        "summary": "datetimeソート関数にて無効な日付（Invalid Date）を末尾にソートするようにし、有効な日付の並び順が崩れないように修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "6715-alphanumeric-sort-long-digits",
+        "category": "bugfix",
+        "title": "アルファベット・数値ソートにおける長大数値列の比較精度向上",
+        "summary": "15桁を超える数値列（Snowflake IDなど）をparseIntの精度落ちの影響を受けずに値で正確にソートできるようsortFn_alphanumericおよびsortFn_alphanumericCaseSensitiveを修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "6715-median-aggregation-skip-nan",
+        "category": "bugfix",
+        "title": "median集計におけるNaNのスキップ",
+        "summary": "median集計関数においてNaNを無視するように修正し、行の並び順によって集計結果が変わる問題を修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "6715-min-max-extent-skip-nan",
+        "category": "bugfix",
+        "title": "min, max, extent集計におけるNaNのスキップ",
+        "summary": "min、max、extentの各集計関数においてNaNを無視するようにし、先頭値がNaNのグループがNaNに集計される問題を修正しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "vitejs/vite#492646095",
