@@ -1233,10 +1233,36 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "特別な移行作業は必要ありません。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "6739-rendering-performance",
+        "category": "performance",
+        "title": "テーブルの描画・更新の高速化とメモリ消費削減",
+        "summary": "テーブルの描画および更新速度が向上し、描画された各セルのメモリ消費量が削減されました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "6738-expanded-rows-performance",
+        "category": "performance",
+        "title": "行展開の判定処理の高速化とメモリ消費削減",
+        "summary": "多くの行が展開されたテーブルでのgetIsSomeRowsExpandedおよびgetIsAllRowsExpandedの実行速度が向上し、テーブルあたりのメモリ消費量が削減されました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "6738-row-selection-performance",
+        "category": "performance",
+        "title": "行選択処理全般の高速化",
+        "summary": "選択状態の確認、モデルの構築、チェックボックス付き親行の描画、一括選択・解除処理が高速化され、描画行のメモリ使用量が削減されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "vitejs/vite#495998852",
@@ -2460,10 +2486,11 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "移行作業は不要です。",
       "steps": []
     },
-    "changes": []
+    "changes": [],
+    "aiAnalyzed": true
   },
   {
     "id": "vitejs/vite#492643715",
@@ -2480,7 +2507,17 @@
       "summary": "",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "plugin-legacy-8-2-7-avoid-dom-clobbering",
+        "category": "bugfix",
+        "title": "DOM clobberingの回避",
+        "summary": "legacyプラグインにおけるDOM clobbering問題が修正されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "vitejs/vite#492641497",
@@ -2494,10 +2531,11 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "詳細な変更内容がリリースノートに記載されていないため、移行手順はありません。",
       "steps": []
     },
-    "changes": []
+    "changes": [],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/table#492271413",
@@ -2511,10 +2549,20 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "特別な移行手順はありません。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "a946de1-dep-update",
+        "category": "other",
+        "title": "依存パッケージの更新",
+        "summary": "@tanstack/table-coreが9.3.5に更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/table#492271374",
@@ -2531,7 +2579,17 @@
       "summary": "",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "dep-update-table-core-9-3-5",
+        "category": "other",
+        "title": "@tanstack/table-core の依存関係更新",
+        "summary": "@tanstack/table-core がバージョン 9.3.5 に更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/table#492271339",
@@ -2548,7 +2606,17 @@
       "summary": "",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "patch-update-deps-9-3-5",
+        "category": "other",
+        "title": "依存ライブラリの更新",
+        "summary": "@tanstack/table-coreがバージョン9.3.5に更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/table#492271297",
@@ -2565,7 +2633,17 @@
       "summary": "",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "a946de1b3d3af7e569d321fcb5127ca089193302",
+        "category": "other",
+        "title": "依存パッケージの更新",
+        "summary": "@tanstack/table-core が 9.3.5 に更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/table#492271251",
@@ -2579,10 +2657,20 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "このリリースにおける移行作業は不要です。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "dep-update-table-core-9.3.5",
+        "category": "other",
+        "title": "依存関係の更新 (@tanstack/table-core@9.3.5)",
+        "summary": "@tanstack/table-core がバージョン 9.3.5 に更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/table#492271074",
@@ -2596,10 +2684,20 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "このリリースには破壊的変更や影響の大きい変更はなく、特別な移行手順は不要です。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "6713",
+        "category": "performance",
+        "title": "カラムおよびグローバルフィルタリングの高速化とメモリ使用量の削減",
+        "summary": "フィルターフラグをコンパクトに保持し、row.columnFiltersおよびrow.columnFiltersMetaの生成を初回参照時まで遅延させることで、フィルタリング処理の高速化と1行あたりのメモリ使用量の削減を実現しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "pmndrs/zustand#492218850",
