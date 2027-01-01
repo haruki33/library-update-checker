@@ -1,5 +1,295 @@
 [
   {
+    "id": "react-hook-form/react-hook-form#505919754",
+    "library": "React Hook Form",
+    "repository": "react-hook-form/react-hook-form",
+    "version": "v8.0.0-beta.7",
+    "publishedAt": "2026-12-31T23:07:15Z",
+    "url": "https://github.com/react-hook-form/react-hook-form/releases/tag/v8.0.0-beta.7",
+    "releaseNotes": "## ⚠️ Breaking Changes\r\n\r\n### New `useFieldArray` Structure\r\n\r\nField array rows now follow a consistent `{ key, value }` structure, separating the generated React key from your form data. (#14156)\r\n\r\nThis eliminates naming conflicts with your own `id` and `key` properties and provides a consistent API for both primitive and object arrays.\r\n\r\n```tsx\r\n// ❌ Before\r\nfields.map((field, index) => (\r\n  <div key={field.id}>\r\n    {field.name}\r\n    <input {...register(`users.${index}.name`)} />\r\n  </div>\r\n));\r\n\r\n// ✅ After\r\nfields.map((field, index) => (\r\n  <div key={field.key}>\r\n    {field.value.name}\r\n    <input {...register(`users.${index}.name`)} />\r\n  </div>\r\n));\r\n```\r\n\r\n### Primitive Field Arrays\r\n\r\nThe new structure also works seamlessly with primitive arrays.\r\n\r\n```tsx\r\nconst { control, register } = useForm({\r\n  defaultValues: {\r\n    tags: ['React', 'TypeScript', 'React Hook Form'],\r\n  },\r\n});\r\n\r\nconst { fields, append } = useFieldArray({\r\n  control,\r\n  name: 'tags',\r\n});\r\n\r\nfields.map((field, index) => (\r\n  <input\r\n    key={field.key}\r\n    {...register(`tags.${index}`)}\r\n  />\r\n));\r\n\r\nappend('JavaScript');\r\n```\r\n\r\n- Remove the `keyName` prop\r\n- Rename `FieldArrayWithId` to `FieldArrayWithKey`\r\n- Remove the `TKeyName` generic from field array types\r\n- Preserve user-defined `id` and `key` properties\r\n- Keep existing registration paths unchanged\r\n\r\n> `field.value` represents the row at the time of the last field array action. Use `useWatch` or `getValues` to access live values.\r\n\r\n### TypeScript\r\n\r\n- Remove internal `Control` properties from published types (#14158)\r\n- Remove deprecated `FormStateSubscribe` and `FormStateSubscribeProps` aliases (#14157)\r\n- Use `FormState` and `FormStateProps` instead\r\n- Improve `getValues` return types when filtering by `dirtyFields` or `touchedFields`\r\n- Return `DeepPartial` values for filtered form values and support `undefined` for individual fields\r\n\r\n```tsx\r\n// ❌ Before\r\ncontrol._formState;\r\ncontrol._subjects;\r\n\r\n// ✅ After\r\nconst { isDirty, errors } = useFormState({ control });\r\n```\r\n\r\n## ✨ New Features\r\n\r\n### `select` API\r\n\r\nIntroducing `select`, a new API that lets you scope your form to a nested path or reshape a selection of fields. (#13840)\r\n\r\n```tsx\r\ntype FormValues = {\r\n  user: {\r\n    firstName: string;\r\n    address: {\r\n      city: string;\r\n    };\r\n  };\r\n};\r\n\r\nconst { select } = useForm<FormValues>();\r\n\r\nconst user = select('user');\r\n\r\nuser.register('firstName');\r\nuser.register('address.city');\r\n```\r\n\r\nYou can also reshape your form fields.\r\n\r\n```tsx\r\nconst person = select({\r\n  name: 'user.firstName',\r\n  town: 'user.address.city',\r\n});\r\n\r\nperson.getValues();\r\n// { name, town }\r\n```\r\n\r\n### Cancellable Validation with `AbortSignal`\r\n\r\nIntroducing `ResolverOptions.signal` to support cancellation of background `isValid` validation. (#14153)\r\n\r\nA pending background validity check can now be cancelled when a newer check starts or the form resets.\r\n\r\n```tsx\r\nconst resolver: Resolver<FormValues> = async (\r\n  values,\r\n  context,\r\n  { signal },\r\n) => {\r\n  const response = await fetch('/api/validate', {\r\n    method: 'POST',\r\n    body: JSON.stringify(values),\r\n    signal,\r\n  });\r\n\r\n  return response.json();\r\n};\r\n```\r\n\r\nThis allows resolvers to cancel unnecessary asynchronous work and network requests.\r\n\r\n### Simplified `FormProvider`\r\n\r\nYou can now pass your form methods directly through the `form` prop.\r\n\r\n```tsx\r\nconst methods = useForm();\r\n\r\n// Existing API\r\n<FormProvider {...methods}>\r\n  <MyForm />\r\n</FormProvider>\r\n\r\n// New API\r\n<FormProvider form={methods}>\r\n  <MyForm />\r\n</FormProvider>\r\n```\r\n\r\nBoth approaches are supported. 🎉\r\n\r\n## ⚡ Performance Improvements\r\n\r\n- Improve `onChange` event handling\r\n- Improve dirty-state comparisons\r\n- Cancel outdated background validation checks (#14153)\r\n- Stop older `isValid` checks when newer validation starts (#14350)\r\n- Avoid repeated field name scans during resolver validation (#14213)\r\n- Optimise `setValue` for checkbox groups (#14172)\r\n- Optimise `setValue` for multiple selects (#14169)\r\n- Initialise field array row IDs only on mount (#14343)\r\n- Avoid unnecessary subscription callbacks for unrelated fields (#14195)\r\n- Reuse transformed values when updating field state (#14345)\r\n\r\n## 🐞 Fixes\r\n\r\n### Registration & Submission\r\n\r\n- Fix `handleSubmit` including unmounted fields when `shouldUnregister` is enabled\r\n- Fix `register` skipping validation when replacing a `Controller` with the same name\r\n- Fix `isSubmitting` becoming `false` before concurrent submissions settle (#14283)\r\n- Fix `handleSubmit` reporting success when `onInvalid` clears errors (#14303)\r\n- Fix `isSubmitting` being reset when the `values` prop changes during submission (#14185)\r\n- Fix disabled state synchronisation for fields that do not re-render (#14266)\r\n\r\n### Reset & Default Values\r\n\r\n- Fix asynchronous `defaultValues` overwriting reset values (#14168)\r\n- Fix `resetDefaultValues` losing user edits when asynchronous defaults arrive late (#14305)\r\n- Fix `reset` restoring removed rows with `keepDirtyValues` (#14224)\r\n- Fix `reset` losing newly added rows with `keepDirtyValues` (#14311)\r\n- Fix `reset` restoring cleared field arrays (#14291)\r\n- Fix `reset` losing `isDirty` with `keepDirtyValues` (#14272)\r\n- Fix removed rows appearing in submitted data with `keepDefaultValues` (#14309)\r\n- Fix `resetField` failing to reset empty field arrays (#14204)\r\n- Fix `resetField` failing to notify subscribers of updated default values (#14293)\r\n\r\n### Field Arrays\r\n\r\n- Fix stale errors, touched and dirty state after updating rows (#14286)\r\n- Fix stale row errors when only an array-level error remains (#14341)\r\n- Fix stale rows when a parent value removes the field array (#14207)\r\n- Fix nested values being lost when replacing parent rows (#14215)\r\n- Fix radio inputs losing their checked state when rows change position (#14250)\r\n- Fix incorrect row state when moving items with negative indexes (#14290)\r\n- Fix edited row values being lost when swapping with negative indexes (#14292)\r\n- Fix incorrect insertion indexes (#14247)\r\n- Fix disabled fields affecting submitted values after removing a row (#14315)\r\n- Fix focusing disabled `Controller` inputs when appending rows (#14246)\r\n- Fix resolver errors appearing on untouched rows in `onTouched` mode (#14174)\r\n\r\n### Validation\r\n\r\n- Fix asynchronous validation results being applied after disabling a field (#14325)\r\n- Fix pending `delayError` messages appearing after disabling a field (#14321)\r\n- Fix `validatingFields` remaining populated when disabling a form (#14233)\r\n- Fix `trigger` using outdated field rules after asynchronous validation (#14239)\r\n- Fix `trigger` restoring previously cleared touched state (#14314)\r\n- Fix nested resolver errors for object values (#14187)\r\n- Fix arrays of validation messages being flattened in `error.types` (#14155)\r\n- Fix native validation preventing subsequent submissions (#14300)\r\n- Fix native validation messages persisting after `unregister` (#14232)\r\n- Fix focusing hidden and disabled `Controller` inputs (#14258, #14308)\r\n\r\n### Watch & Form State\r\n\r\n- Fix `useWatch` returning outdated values when changing `disabled` and `name` together (#14288)\r\n- Fix `useWatch` failing to distinguish arrays from objects in computed values (#14330)\r\n- Fix `isDirty` becoming outdated during asynchronous validation (#14277)\r\n- Fix `dirtyFields` becoming outdated after asynchronous validation (#14302)\r\n- Fix scoped `isDirty` subscriptions when the parent form remains dirty (#14344)\r\n- Fix asynchronous `isValidating` tracking within selections (#14193)\r\n- Fix `setValue` retaining dirty state when restoring `null` or `undefined` defaults (#14256)\r\n\r\n## 🛠️ DevTools\r\n\r\n- Display selected file names (#14241)\r\n- Display field array root errors (#14231)\r\n- Support `Scroll into view` for radio and checkbox inputs (#14235)\r\n- Prevent the field filter from submitting the surrounding form (#14240)\r\n- Prevent restored panels from stealing focus (#14192)\r\n- Isolate panel settings when changing the DevTool ID (#14243)\r\n- Keep the draggable toggle visible when resizing the viewport (#14273)\r\n- Fix the toggle following the pointer after a right-click (#14289)\r\n\r\n```tsx\r\nimport { DevTool } from 'react-hook-form/devtools';\r\n\r\n<DevTool control={control} />\r\n```\r\n\r\n## ⌨️ TypeScript\r\n\r\n- Improve field array type inference with the new `{ key, value }` structure (#14156)\r\n- Hide internal `Control` properties from published declarations (#14158)\r\n- Remove deprecated form state type aliases (#14157)\r\n- Improve filtered `getValues` return types\r\n- Preserve `undefined` in the computed return type of `Watch` (#14351)\r\n- Support transformed values in `FieldArray` and `ErrorMessage` (#14248, #14271)\r\n- Support field array root error paths (#14206, #14276)\r\n\r\n## 🧪 Tests\r\n\r\n- Expand regression coverage for the new field array structure\r\n- Improve asynchronous validation and cancellation coverage\r\n- Expand coverage for `select`, nested form values and subscriptions\r\n- Improve React Strict Mode coverage\r\n- Expand coverage for reset behaviour, dirty state and concurrent submissions\r\n\r\n## 📦 Installation\r\n\r\n```bash\r\nnpm install react-hook-form@8.0.0-beta.7\r\n```\r\n\r\n## 📖 Migration Guide\r\n\r\nPlease review the migration guide before upgrading from v7.\r\n\r\nhttps://react-hook-form.com/migrate-v7-to-v8\r\n\r\nWe're continuing to refine v8 ahead of the stable release. Your feedback, bug reports and real-world testing are incredibly valuable to us.\r\n\r\nPlease share your feedback in #12333. 🙏",
+    "breaking": true,
+    "impact": "high",
+    "migration": {
+      "required": true,
+      "summary": "v8.0.0-beta.7では useFieldArray のデータ構造変更や非推奨型エイリアスの削除などの破壊的変更が含まれているため、コードの移行が必要です。",
+      "steps": [
+        "useFieldArray の要素へのアクセスを `field.id` や `field.name` から `field.key` および `field.value.name` へ更新します。",
+        "useFieldArray の `keyName` プロパティを削除し、型 `FieldArrayWithId` を `FieldArrayWithKey` へ変更します。",
+        "`control._formState` や `control._subjects` などの内部プロパティへの直接アクセスを削除し、`useFormState` などの公式 API を使用します。",
+        "削除された型エイリアス `FormStateSubscribe` / `FormStateSubscribeProps` を `FormState` / `FormStateProps` に置換します。"
+      ]
+    },
+    "changes": [
+      {
+        "id": "use-field-array-structure",
+        "category": "breaking",
+        "title": "useFieldArray のデータ構造の変更 ({ key, value })",
+        "summary": "フィールド配列の要素が { key, value } 構造に変更され、React の key とフォームデータが分離されました。`keyName` プロパティの廃止や `FieldArrayWithKey` への型名変更が含まれます。",
+        "impact": "high",
+        "breaking": true
+      },
+      {
+        "id": "typescript-internal-and-deprecated-cleanup",
+        "category": "breaking",
+        "title": "Control 内部プロパティおよび非推奨型の削除",
+        "summary": "Control の内部プロパティ (_formState, _subjects) が型定義から削除され、非推奨の FormStateSubscribe 型エイリアスが削除されました。",
+        "impact": "medium",
+        "breaking": true
+      },
+      {
+        "id": "select-api",
+        "category": "feature",
+        "title": "select API の導入",
+        "summary": "フォームをネストされたパスにスコープしたり、フィールドの選択結果を新しいオブジェクト構造に再構成できる select API が追加されました。",
+        "impact": "medium",
+        "breaking": false
+      },
+      {
+        "id": "cancellable-validation-abortsignal",
+        "category": "feature",
+        "title": "AbortSignal による非同期検証のキャンセル対応",
+        "summary": "ResolverOptions.signal が追加され、フォームのリセットや新しい検証の開始時にバックグラウンドの検証処理やネットワークリクエストをキャンセルできるようになりました。",
+        "impact": "medium",
+        "breaking": false
+      },
+      {
+        "id": "simplified-form-provider",
+        "category": "feature",
+        "title": "FormProvider の form プロパティ対応",
+        "summary": "FormProvider にスプレッド構文を使わず、`form={methods}` の形式で直接 form メソッドを渡せるようになりました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "performance-optimizations",
+        "category": "performance",
+        "title": "各種パフォーマンスの最適化",
+        "summary": "onChange イベント処理、dirty 状態の比較、setValue の処理、field array の初期化処理、不要なサブスクリプション呼び出しの削減など、パフォーマンスが大幅に向上しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "bug-fixes-general",
+        "category": "bugfix",
+        "title": "登録・リセット・検証・フィールド配列・状態管理における各種バグ修正",
+        "summary": "handleSubmit、reset、useFieldArray、Validation、useWatch などの動作に関する多数の不具合が修正されました。",
+        "impact": "medium",
+        "breaking": false
+      },
+      {
+        "id": "devtools-improvements",
+        "category": "other",
+        "title": "DevTools の改善",
+        "summary": "選択ファイル名やルートエラーの表示、ラジオ/チェックボックスへのスクロール対応、フォーカスやUIの各種不具合修正が行われました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "react-hook-form/react-hook-form#505899142",
+    "library": "React Hook Form",
+    "repository": "react-hook-form/react-hook-form",
+    "version": "v7.95.0",
+    "publishedAt": "2026-12-31T22:35:06Z",
+    "url": "https://github.com/react-hook-form/react-hook-form/releases/tag/v7.95.0",
+    "releaseNotes": "Happy New Year! 🎊\r\n\r\nWe're kicking off 2027 with a massive React Hook Form release, featuring 122 commits, a brand-new `select` API, performance improvements, DevTools enhancements, TypeScript improvements and a huge number of bug fixes.\r\n\r\nA massive thank you to everyone who contributed to this release! ❤️\r\n\r\n## 🚀 New Feature: `select` API\r\n\r\nIntroducing `select`, a new API that lets you scope your form to a nested path or reshape a selection of fields. (#13840)\r\n\r\nThis makes it easier to build reusable form components, work with deeply nested structures and share sections of a form without manually managing field paths.\r\n\r\n### Select a nested object\r\n\r\n```tsx\r\ntype FormValues = {\r\n  user: {\r\n    firstName: string;\r\n    address: {\r\n      city: string;\r\n    };\r\n  };\r\n};\r\n\r\nconst { select } = useForm<FormValues>();\r\n\r\nconst user = select('user');\r\n\r\nuser.register('firstName');\r\nuser.register('address.city');\r\n\r\nuser.setValue('firstName', 'Bill');\r\n```\r\n\r\n### Reshape your form fields\r\n\r\n```tsx\r\nconst person = select({\r\n  name: 'user.firstName',\r\n  town: 'user.address.city',\r\n});\r\n\r\nperson.getValues();\r\n// { name, town }\r\n```\r\n\r\nWork with the shape your component needs while keeping your original form structure intact. 🎉\r\n\r\n## ✨ Improvements\r\n\r\n- Support field array root error paths in `setError`, `clearErrors`, `getErrors` and `ErrorMessage` (#14206, #14276)\r\n- Support transformed values in the `FieldArray` component's `control` prop (#14271)\r\n- Support transformed values in `ErrorMessage` (#14248)\r\n- Improve error messages when `control` is missing (#14159)\r\n- Support negative indexes in `useFieldArray` `move` and `insert` (#14247, #14290)\r\n- Ignore out-of-range indexes in `move` and `swap` to prevent empty rows (#14292)\r\n- Support all selected options in native multiple selects with `Controller` (#14249)\r\n- Ensure form-level `disabled` takes precedence over individual field configuration\r\n\r\n## ⚡ Performance Improvements\r\n\r\n- Stop outdated `isValid` checks when a newer validation starts (#14350)\r\n- Avoid repeated field name scans during resolver validation with `trigger` (#14213)\r\n- Optimise `setValue` for checkbox groups (#14172)\r\n- Optimise `setValue` for multiple select inputs (#14169)\r\n- Initialise `useFieldArray` row IDs only on mount (#14343)\r\n- Avoid unnecessary subscription callbacks for unrelated fields sharing a prefix (#14195)\r\n- Reuse transformed values when updating field state with `setValue` (#14345)\r\n\r\n## 🐞 Fixes\r\n\r\n### Form State & Submission\r\n\r\n- Fix `isSubmitting` becoming `false` before all concurrent submissions settle (#14283)\r\n- Fix `handleSubmit` reporting success when `onInvalid` clears errors (#14303)\r\n- Fix `isSubmitting` being reset when the `values` prop changes during submission (#14185)\r\n- Fix `isDirty` becoming outdated during asynchronous validation (#14277)\r\n- Fix `dirtyFields` becoming outdated after asynchronous validation (#14302)\r\n- Fix `useForm` failing to reset when the `values` prop is reintroduced (#14166)\r\n- Fix unnecessary asynchronous `defaultValues` loading when `values` remains unchanged (#14280)\r\n- Fix `useForm` ignoring default options when explicitly passed as `undefined` (#14304)\r\n- Fix disabled state synchronisation for fields that do not re-render (#14266)\r\n- Fix `useForm` incorrectly treating arrays and objects with matching numeric keys as equal (#14328)\r\n\r\n### Reset & Default Values\r\n\r\n- Fix late asynchronous `defaultValues` overwriting reset values (#14168)\r\n- Fix `resetDefaultValues` losing user edits when asynchronous defaults arrive late (#14305)\r\n- Fix `reset` restoring removed field array rows with `keepDirtyValues` (#14224)\r\n- Fix `reset` losing newly added rows with `keepDirtyValues` (#14311)\r\n- Fix `reset` restoring cleared field arrays with `keepDirtyValues` (#14291)\r\n- Fix `reset` losing `isDirty` in `useFormState` with `keepDirtyValues` (#14272)\r\n- Fix removed rows appearing in submitted data with `keepDefaultValues` (#14309)\r\n- Fix `reset` deriving incorrect dirty fields with `keepValues` (#14178)\r\n- Fix nested field arrays rendering outdated values after `reset` (#14237)\r\n- Fix `reset` dropping empty field arrays with `shouldUnregister` (#14216, #14225)\r\n- Fix `reset` restoring removed rows with `shouldUnregister` (#14188)\r\n- Fix `reset` failing to update `isValid` when retaining registered fields (#14222)\r\n- Fix `resetField` failing to reset empty field arrays (#14204)\r\n- Fix `resetField` failing to notify `useFormState` of updated default values (#14293)\r\n\r\n### Field Arrays\r\n\r\n- Fix stale errors, touched and dirty state after updating field array items (#14286)\r\n- Fix stale row errors when only an array-level error remains (#14341)\r\n- Fix stale rows when a parent value removes the field array (#14207)\r\n- Fix nested values being lost when replacing parent rows with `shouldUnregister` (#14215)\r\n- Fix removed rows retaining errors and touched state after `setValue` (#14218)\r\n- Fix radio inputs losing their checked state when rows change position (#14250)\r\n- Fix incorrect row state when moving items with negative indexes (#14290)\r\n- Fix edited row values being lost when swapping with a negative index (#14292)\r\n- Fix incorrect insertion indexes when field array values change (#14247)\r\n- Fix disabled fields affecting submitted values after removing a row (#14315)\r\n- Fix focusing fields that share a prefix with `focusName` (#14179)\r\n- Fix focusing disabled `Controller` inputs when appending rows (#14246)\r\n- Fix resolver errors appearing on untouched rows in `onTouched` mode (#14174)\r\n- Fix field array values being lost or duplicated in React Strict Mode with `Controller` and `shouldUnregister`\r\n\r\n### Validation & Error Handling\r\n\r\n- Fix asynchronous validation results being applied after a field is disabled (#14325)\r\n- Fix pending `delayError` messages appearing after disabling a field (#14321)\r\n- Fix `validatingFields` remaining populated when disabling a form during validation (#14233)\r\n- Fix `trigger` using outdated field rules after asynchronous form validation (#14239)\r\n- Fix `trigger` restoring previously cleared touched state (#14314)\r\n- Fix nested resolver errors for object values during change validation and `trigger` (#14187)\r\n- Fix arrays of validation messages being flattened in `error.types` (#14155)\r\n- Fix native validation preventing subsequent submissions after correcting an invalid field (#14300)\r\n- Fix native validation messages persisting after `unregister` (#14232)\r\n- Fix required multiple selects failing when the first selected option has an empty value (#14347)\r\n- Fix focusing hidden and disabled `Controller` inputs on submission errors (#14258, #14308)\r\n- Fix focusing detached radio and checkbox inputs (#14312)\r\n\r\n### Register, Controller & Input Values\r\n\r\n- Fix `register` changing untouched input values on blur (#14255)\r\n- Fix string value conversion on blur with `valueAsNumber` and `valueAsDate` (#14262)\r\n- Fix `setValue` updates inside `onChange` and `onBlur` being ignored by validation and dirty state (#14182)\r\n- Fix checkbox groups becoming boolean values when only one option remains (#14313)\r\n- Fix removed checkbox options remaining in registered groups (#14352)\r\n- Fix removed radio options being submitted after selecting another option (#14294)\r\n- Fix `register` triggering state updates during render when remounting fields with `shouldUnregister` (#14160)\r\n- Fix `useController` adding new field array rows to default values (#14217)\r\n- Fix `useController` losing field array values with `shouldUnregister` (#14211)\r\n- Fix `useController` losing reset defaults when using `shouldUnregister` and `values` (#14339)\r\n- Fix `setValue` retaining dirty state when restoring `null` or `undefined` defaults (#14256)\r\n- Fix nested dirty-state updates when sibling fields remain unchanged (#14238)\r\n- Fix `setValue` incorrectly comparing arrays and objects with numeric keys (#14299)\r\n- Fix `setValues` exposing internal form values to subscribers (#14180)\r\n\r\n### Watch & Subscriptions\r\n\r\n- Fix `useWatch` returning an outdated value when `disabled` and `name` change together (#14288)\r\n- Fix `useWatch` failing to detect computed changes between arrays and objects (#14330)\r\n- Fix `useWatch` default values in reshaped selections (#14251)\r\n- Fix scoped `isDirty` subscriptions when the parent form remains dirty (#14344)\r\n- Fix asynchronous `isValidating` tracking within selections (#14193)\r\n- Fix omitted fields being updated by mapped `setValues` calls (#14177)\r\n- Fix field array root errors in reshaped selections (#14194)\r\n- Fix default value mapping for reshaped array selections (#14198)\r\n- Fix reshaped array controller default values being stored in the incorrect form shape (#14176)\r\n\r\n### ErrorMessage\r\n\r\n- Fix `ErrorMessage` failing to display field array root errors (#14190)\r\n- Fix `ErrorMessage` rendering when only child fields contain errors (#14208)\r\n- Fix `ErrorMessage` failing to display errors for leaf selections (#14197)\r\n\r\n## 🛠️ DevTools\r\n\r\nOur built-in DevTools continue to improve with better field inspection, error visibility and panel interactions.\r\n\r\n- Display selected file names (#14241)\r\n- Display field array root errors (#14231)\r\n- Support `Scroll into view` for radio and checkbox inputs (#14235)\r\n- Prevent the field filter from submitting the surrounding form (#14240)\r\n- Prevent restored panels from stealing focus (#14192)\r\n- Isolate panel settings when changing the DevTool ID (#14243)\r\n- Keep the draggable toggle visible when resizing the viewport (#14273)\r\n- Fix the toggle following the pointer after a right-click (#14289)\r\n\r\n```tsx\r\nimport { DevTool } from 'react-hook-form/devtools';\r\n\r\n<DevTool control={control} />\r\n```\r\n\r\n## ⌨️ TypeScript\r\n\r\n- Restore `Control` compatibility with `Control<any>` (#14257)\r\n- Preserve `undefined` in the computed return type of `Watch` (#14351)\r\n- Improve support for transformed form values in `FieldArray` and `ErrorMessage` (#14248, #14271)\r\n- Support form-level and field array error paths in `ErrorMessage` (#14276)\r\n- Improve field array root error path inference (#14206)\r\n\r\n## 🧹 Refactors\r\n\r\n- Improve `deepEqual` consistency when comparing arrays and objects (#14338)\r\n- Address regressions involving `Controller`, `unregister` and `Control` types (#14261)\r\n- Resolve additional edge cases involving submission state, dirty fields and unmounted field validation (#14287)\r\n- Address regression issues ahead of release (#14203, #14219, #14220, #14353)\r\n\r\n## 🧪 Tests\r\n\r\n- Expand regression coverage for `select`, field arrays and nested form values\r\n- Improve asynchronous validation and concurrent submission coverage\r\n- Expand coverage for `reset`, `keepDirtyValues` and `shouldUnregister`\r\n- Improve React Strict Mode coverage for asynchronous `setValue` updates (#14306)\r\n- Improve end-to-end testing for `Controller` in blur validation mode (#14331)\r\n\r\n## 📖 Documentation\r\n\r\n- Add design principles to the contribution guide\r\n- Update the `getValues` password comparison example (#14275)\r\n\r\n## ❤️ Thank You\r\n\r\nWhat an incredible way to start 2027! 🎊\r\n\r\nA massive thank you to all 63 contributors who helped make this release possible.\r\n\r\n@1520671637, @acolasso, @ajth-in, @AleVersace, @amirhsi, @Anik-tB, @ankit-creates, @arisuntorch, @arnavsharma93, @asjad3, @BackendCat, @baggelisp, @bamin0422, @beiweixiaobai720-prog, @Bembaby, @berktugates, @bluebill1049, @bytewhisker, @DaniilPak, @debojitsaha, @desty, @dfedoryshchev, @dielenol, @dotex26, @FabianHaxhiaj22, @Fancazista, @fernandocamargo, @fireheartjerry, @GabeSilvaDev, @garvit-pandia, @gentil93, @GharsallahDev, @iamnotokaysinceuleft, @inj-src, @iosayin, @iskhakovzak, @jerome-queck, @jlfzzz, @loaff123, @lucasarano, @margsoftbf, @mbaizhakyp, @Md-Nrahman, @Mike-Animal-Counseling, @mohitkale, @NNFall, @nusaardi, @nzanco, @orxanmammadov, @PohTeyToe, @poki-cpu, @qiushi-dev, @ramizwebti, @Raysance, @shihabulminhaz, @shubhanshu2006, @stordkled, @Talha089, @waw666waw666, @WongTsunhei, @wyy233desuwa, @xianjianlf2 and @yorhagengyue! 🎉\r\n\r\nThank you to everyone who submitted pull requests, reported issues, created reproductions, reviewed code and helped others in our community.\r\n\r\nEvery contribution makes React Hook Form better for everyone. 🙏\r\n\r\n## 💖 Special Thanks to Our Sponsors\r\n\r\nReact Hook Form is an open-source project made possible by the generosity of our sponsors and community.\r\n\r\nYour continued support helps us dedicate time to maintaining the library, improving performance, fixing bugs, creating documentation and building new features for developers around the world.\r\n\r\n### 🏆 Major Sponsors\r\n\r\n- [ElevenLabs](https://elevenlabs.io)\r\n- [Follower24](https://www.follower24.de)\r\n\r\n### 🌟 Supporting Sponsors\r\n\r\n- [Hygraph](https://hygraph.com)\r\n- [Principal](https://principal.com)\r\n- [Defined Networking](https://www.defined.net)\r\n- [Kinsta](https://kinsta.com)\r\n- [PlanTrail](https://www.plantrail.com)\r\n- [Torutek](https://torutek.com)\r\n- [Pennylane](https://www.pennylane.com)\r\n- [MyGroove](https://mygroove.io)\r\n- [Camino](https://joincamino.com)\r\n- Limetec Biotechnologies\r\n- [Acquisity](https://www.acquisity.ai)\r\n- [Syntax](https://syntax.fm)\r\n- [Thanks.dev](https://thanks.dev)\r\n- [Niche](https://niche.com)\r\n\r\n### 🙏 Individual Sponsors\r\n\r\n- Miyamae Yuya\r\n- Chris Cheney\r\n\r\nA heartfelt thank you to all our past and present sponsors. Your generosity helps keep React Hook Form free, independent and accessible to everyone. ❤️",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "非破壊的な機能追加およびバグ修正のため、既存のコードに対する移行作業は不要です。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "select-api",
+        "category": "feature",
+        "title": "スコープ設定およびデータ整形を行う select API の導入",
+        "summary": "ネストされたフィールドパスへのスコープ定義や、コンポーネントの用途に合わせたフィールド構造の再構築を容易にする select API が追加されました。",
+        "impact": "medium",
+        "breaking": false
+      },
+      {
+        "id": "performance-improvements",
+        "category": "performance",
+        "title": "フォーム操作およびバリデーションのパフォーマンス最適化",
+        "summary": "不要な isValid チェックのキャンセル、チェックボックスや複数選択における setValue の最適化、不要なサブスクリプション通知の回避など、多数のパフォーマンス向上を実施しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "form-state-and-reset-fixes",
+        "category": "bugfix",
+        "title": "フォーム状態管理および reset 処理の不具合修正",
+        "summary": "isSubmitting や isDirty が不適切なタイミングで更新される問題、非同期 defaultValues が reset 後の値を上書きする問題など、状態管理に関する多数のバグを修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "field-array-and-validation-fixes",
+        "category": "bugfix",
+        "title": "Field Array およびバリデーション関連の不具合修正",
+        "summary": "負のインデックス操作時の不具合、非活性（disabled）フィールドへの遅延バリデーション結果の誤適用、Controller や ErrorMessage の各種表示・動作バグを修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "devtools-enhancements",
+        "category": "other",
+        "title": "DevTools の機能強化と不具合修正",
+        "summary": "選択中のファイル名表示、フィールド配列ルートエラーの表示対応、パネル操作時やフォーカス制御の不具合修正を行いました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "typescript-improvements",
+        "category": "other",
+        "title": "TypeScript 型定義の改善",
+        "summary": "Control<any> との型互換性の復元、Watch の戻り値型における undefined の保持、変換値（transformed values）に関する型サポートを強化しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "petyosi/react-virtuoso#505197462",
+    "library": "React Virtuoso",
+    "repository": "petyosi/react-virtuoso",
+    "version": "@virtuoso.dev/data-table@0.6.9",
+    "publishedAt": "2026-12-31T10:09:10Z",
+    "url": "https://github.com/petyosi/react-virtuoso/releases/tag/%40virtuoso.dev/data-table%400.6.9",
+    "releaseNotes": "### Patch Changes\n\n- [#1644](https://github.com/petyosi/react-virtuoso/pull/1644) [`4ae7415`](https://github.com/petyosi/react-virtuoso/commit/4ae741579f5aba097b6f0cfefd896c9577fd1226) Thanks [@petyosi](https://github.com/petyosi)! - Keep group headers mounted after initial measurement and when they switch between inline and sticky positioning while still rendered.",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "このリリースには破壊的変更は含まれておらず、移行作業は不要です。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "1644",
+        "category": "bugfix",
+        "title": "グループヘッダーのマウント状態維持",
+        "summary": "初回計測後およびレンダリング中にインライン位置とスティッキー位置を切り替える際、グループヘッダーがマウントされた状態を維持するように修正されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "petyosi/react-virtuoso#505064444",
+    "library": "React Virtuoso",
+    "repository": "petyosi/react-virtuoso",
+    "version": "@virtuoso.dev/masonry@1.4.5",
+    "publishedAt": "2026-12-31T07:48:51Z",
+    "url": "https://github.com/petyosi/react-virtuoso/releases/tag/%40virtuoso.dev/masonry%401.4.5",
+    "releaseNotes": "### Patch Changes\n\n- Updated dependencies [[`6cd0182`](https://github.com/petyosi/react-virtuoso/commit/6cd018232edc47bfda3039f455b7a7f2e122a236)]:\n  - @virtuoso.dev/gurx@1.2.4",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "特別な移行手順は不要です。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "dep-update-gurx-1.2.4",
+        "category": "other",
+        "title": "依存関係の更新 (@virtuoso.dev/gurx@1.2.4)",
+        "summary": "内部依存関係である @virtuoso.dev/gurx を 1.2.4 に更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "petyosi/react-virtuoso#505064410",
+    "library": "React Virtuoso",
+    "repository": "petyosi/react-virtuoso",
+    "version": "@virtuoso.dev/data-table@0.6.8",
+    "publishedAt": "2026-12-31T07:48:48Z",
+    "url": "https://github.com/petyosi/react-virtuoso/releases/tag/%40virtuoso.dev/data-table%400.6.8",
+    "releaseNotes": "### Patch Changes\n\n- Updated dependencies [[`650589e`](https://github.com/petyosi/react-virtuoso/commit/650589ef1ca837453dfebb32d6a95680c4233d0d)]:\n  - @virtuoso.dev/reactive-engine-core@0.3.1\n  - @virtuoso.dev/reactive-engine-react@1.0.0",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "移行作業は必要ありません。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "dep-update-0-6-8",
+        "category": "other",
+        "title": "依存関係の更新",
+        "summary": "@virtuoso.dev/reactive-engine-core (0.3.1) および @virtuoso.dev/reactive-engine-react (1.0.0) への依存関係を更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "petyosi/react-virtuoso#505064372",
+    "library": "React Virtuoso",
+    "repository": "petyosi/react-virtuoso",
+    "version": "@virtuoso.dev/reactive-engine-core@0.3.1",
+    "publishedAt": "2026-12-31T07:48:45Z",
+    "url": "https://github.com/petyosi/react-virtuoso/releases/tag/%40virtuoso.dev/reactive-engine-core%400.3.1",
+    "releaseNotes": "### Patch Changes\n\n- [#1641](https://github.com/petyosi/react-virtuoso/pull/1641) [`650589e`](https://github.com/petyosi/react-virtuoso/commit/650589ef1ca837453dfebb32d6a95680c4233d0d) Thanks [@petyosi](https://github.com/petyosi)! - Fix a lost value when a subscriber published to a stream that was already emitting. The nested publication replaced the value in the outer cycle, so nodes downstream of the stream processed the nested value twice and never received the outer one. A stream that you publish directly, or that is computed from such a stream, now keeps its own value in each cycle. Cells, and streams computed only from cells, still use the nested value. Child engines receive each value once.",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "このリリースには破壊的変更は含まれておらず、移行手順は不要です。",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "1641",
+        "category": "bugfix",
+        "title": "ネストされたストリーム発行時の値の紛失問題を修正",
+        "summary": "ストリームがすでに発行中である際にサブスクライバが同じストリームに発行を行うと、外側のサイクルの値が失われる不具合を修正しました。これにより、各サイクルで値が正常に保持され、ダウンストリームノードに一度ずつ値が送信されるようになります。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
+    "id": "petyosi/react-virtuoso#505064337",
+    "library": "React Virtuoso",
+    "repository": "petyosi/react-virtuoso",
+    "version": "@virtuoso.dev/gurx@1.2.4",
+    "publishedAt": "2026-12-31T07:48:42Z",
+    "url": "https://github.com/petyosi/react-virtuoso/releases/tag/%40virtuoso.dev/gurx%401.2.4",
+    "releaseNotes": "### Patch Changes\n\n- [#1641](https://github.com/petyosi/react-virtuoso/pull/1641) [`6cd0182`](https://github.com/petyosi/react-virtuoso/commit/6cd018232edc47bfda3039f455b7a7f2e122a236) Thanks [@petyosi](https://github.com/petyosi)! - Fix derived nodes that kept a stale value after a subscriber published during a cycle. When the outer cycle later computed a `combine`, `combineCells`, or `withLatestFrom` node, it could read the value from before the nested publication and overwrite the correct result. A running cycle now uses the values that a nested cycle gives to cells, and to signals computed from cells. A signal that you publish directly, or that is computed from such a signal, keeps its own value in each cycle.",
+    "breaking": false,
+    "impact": "low",
+    "migration": {
+      "required": false,
+      "summary": "",
+      "steps": []
+    },
+    "changes": [
+      {
+        "id": "1641",
+        "category": "bugfix",
+        "title": "サイクル処理中のネストされた発行による派生ノードの古い値保持問題を修正",
+        "summary": "サブスクライバーがサイクル中に発行を行った際に派生ノードが古い値を保持してしまう不具合を修正しました。これにより、外側のサイクルで combine、combineCells、withLatestFrom ノードを計算する際に、ネストされた発行前の古い値によって正しい計算結果が上書きされる問題が解消されます。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
+  },
+  {
     "id": "TanStack/query#499976540",
     "library": "TanStack Query",
     "repository": "TanStack/query",
@@ -2714,7 +3004,17 @@
       "summary": "",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "PR-3615",
+        "category": "bugfix",
+        "title": "persistミドルウェアでのストレージターゲット変更時のハイドレーション無効化",
+        "summary": "ストレージのターゲットが変更された際に、古いデータでのハイドレーションが無効化されるように修正しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/query#491637654",
@@ -2839,7 +3139,17 @@
       "summary": "",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "dep-update-table-core-934",
+        "category": "other",
+        "title": "依存関係の更新: @tanstack/table-core@9.3.4",
+        "summary": "@tanstack/table-core がバージョン 9.3.4 に更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/table#491612401",
@@ -2856,7 +3166,17 @@
       "summary": "",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "update-deps-table-core-9-3-4",
+        "category": "other",
+        "title": "依存関係の更新 (@tanstack/table-core)",
+        "summary": "@tanstack/table-core のバージョンを 9.3.4 に更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/table#491612239",
