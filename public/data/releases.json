@@ -3190,10 +3190,20 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "特別な移行作業は必要ありません。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "update-dep-table-core-934",
+        "category": "other",
+        "title": "@tanstack/table-coreの依存関係更新",
+        "summary": "依存パッケージである @tanstack/table-core が 9.3.4 に更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/table#491612178",
@@ -3207,10 +3217,20 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "移行作業は不要です。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "6708",
+        "category": "performance",
+        "title": "グループ化集計および列合計のパフォーマンス改善",
+        "summary": "解決済み列の再利用と全値のソートを行わない中央値選択ロジックにより、グループ化集計および列合計の処理速度が向上しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "axios/axios#491494869",
@@ -3221,13 +3241,87 @@
     "url": "https://github.com/axios/axios/releases/tag/v1.23.0",
     "releaseNotes": "## v1.23.0 - December 21, 2026\r\n\r\nThis release adds an opt-in response snapshot to `AxiosError#toJSON()`, fixes several fetch, XHR and Node HTTP adapter issues (Blob and FormData content types, browser `User-Agent`, body-download timeouts, keep-alive socket leaks), bounds the size of error serialization, and includes documentation updates, CI changes and dependency bumps.\r\n\r\n## 🚀 New Features\r\n\r\n- **Error Response Snapshot:** Setting `serializeErrorResponse: true` on a request or instance makes `AxiosError#toJSON()` include a cycle-safe `response` snapshot with `status`, `statusText`, `headers` and `data`. By default nothing changes. `redact` applies at any depth of `headers` and `data`. Because the same `redact` list covers config and response, listing `data` or `headers` now hides those fields in the response too. String bodies are copied without being scanned, and stream, binary and nested axios error bodies are left out. Response headers such as `set-cookie` are included unless you add them to `redact`. Non-boolean values are rejected with `ERR_BAD_OPTION_VALUE`. Types are added to `index.d.ts` and `index.d.cts`. Closes **[#4836](https://github.com/axios/axios/issues/4836)**. (**[#11445](https://github.com/axios/axios/pull/11445)**)\r\n\r\n## 🐛 Bug Fixes\r\n\r\n- **Fetch Adapter, Browser `User-Agent`:** In browsers and web workers, the fetch adapter no longer sets `User-Agent: axios/<version>`. In Firefox and Safari that header caused a CORS preflight on every cross-origin request, and the request failed with `ERR_NETWORK` if the server didn't allow `user-agent`. This also hit service workers, where fetch is the default adapter. Non-browser runtimes still get the default header. Node processes that define global `window` and `document` before loading axios (jsdom, happy-dom, some SSR setups) are now treated as browsers. (**[#11524](https://github.com/axios/axios/pull/11524)**, closes **[#11523](https://github.com/axios/axios/issues/11523)**)\r\n- **Fetch Adapter, Native FormData Outside Browsers:** In Node.js, Bun and Deno, native `FormData` bodies now go out with a generated `multipart/form-data; boundary=...` header that matches the body. Before, they kept the `application/x-www-form-urlencoded` default, so servers couldn't parse them. An empty `boundary=` now counts as no boundary in every environment, so axios generates one instead of rejecting. (**[#11351](https://github.com/axios/axios/pull/11351)**)\r\n- **Blob and File Request Bodies:** In the fetch and XHR adapters, a POST, PUT or PATCH with a `Blob` or `File` body and no `Content-Type` now uses the Blob's `type`, or `application/octet-stream` when the type is empty, instead of `application/x-www-form-urlencoded`. A cross-origin POST whose resulting type isn't CORS-safelisted now triggers a preflight, as PUT and PATCH already did. A `Content-Type` that the request sets still takes precedence. (**[#11532](https://github.com/axios/axios/pull/11532)**)\r\n- **Node HTTP Adapter, Body Download Timeouts:** With the default follow-redirects transport, a `timeout` that fires after the headers arrive but before the body finishes now rejects with `ECONNABORTED` (or `ETIMEDOUT` with `clarifyTimeoutError`). Before, it surfaced as `ERR_BAD_RESPONSE` or `ECONNRESET`. Streamed responses emit the same `AxiosError`. Timeout errors don't carry `error.response`, so code that checked the old codes for a stalled body should check the timeout codes instead. (**[#11534](https://github.com/axios/axios/pull/11534)**, closes **[#11533](https://github.com/axios/axios/issues/11533)**)\r\n- **Node HTTP Adapter, Keep-Alive Sockets:** Requests through follow-redirects no longer leave a `timeout` listener that destroys pooled keep-alive sockets. That listener made later requests from other clients on the same agent fail with `socket hang up`. Sockets returned to the pool also no longer hold the finished request and its adapter state in memory. (**[#11442](https://github.com/axios/axios/pull/11442)**, **[#11542](https://github.com/axios/axios/pull/11542)**, closes **[#11440](https://github.com/axios/axios/issues/11440)**)\r\n- **AxiosError Serialization:** `error.toJSON()` and `JSON.stringify(error)` now show a Node agent in the config snapshot as a label such as `[Agent]` instead of serializing its socket pool. Serializing the pool could produce megabytes per error or exhaust the heap. Values under `redact` keys are no longer read. `utils.toJSONObject` accepts an optional replacer function and ignores a second argument that isn't a function, so it still works as a `map` callback. (**[#11362](https://github.com/axios/axios/pull/11362)**, **[#11587](https://github.com/axios/axios/pull/11587)**, closes **[#11145](https://github.com/axios/axios/issues/11145)**)\r\n- **`axios(url, config)` Shorthand:** The url-first form no longer writes `url` onto the caller's config object. Before, a reused config kept the last url, and a frozen config made the call throw. Code that read `config.url` back after the call won't find it there anymore. (**[#11470](https://github.com/axios/axios/pull/11470)**)\r\n\r\n## 🔧 Maintenance & Chores\r\n\r\n- **Request Preparation Performance:** `mergeConfig` no longer copies the defaults to collect keys, and `utils.merge` iterates sources directly. This cuts per-request CPU time by about 10–15% for `axios.create()` instances. Results for plain-data configs are unchanged. Only configs built from getters or Proxies can see a difference in evaluation order. (**[#11329](https://github.com/axios/axios/pull/11329)**)\r\n- **CI:** Unit tests now run in a separate job on Node 22, 24 and 26. Node 20 stays covered by the smoke and module jobs. (**[#11539](https://github.com/axios/axios/pull/11539)**)\r\n- **Documentation:**\r\n\r\n  - The README has a runnable interceptor-order example and explains FIFO ordering with `transitional.legacyInterceptorReqResOrdering: false`.\r\n  - The README shows how to opt in to HTTP/2.\r\n  - The README and docs site clarify what `validateStatus` returns.\r\n  - Removed a broken CI badge, fixed the AngularJS link, and removed dead links from the migration and upgrade guides.\r\n  - Applied the v1.21.1 and v1.22.0 release notes and docs.\r\n\r\n  (**[#11560](https://github.com/axios/axios/pull/11560)**, **[#11552](https://github.com/axios/axios/pull/11552)**, **[#11551](https://github.com/axios/axios/pull/11551)**, **[#11553](https://github.com/axios/axios/pull/11553)**, **[#11546](https://github.com/axios/axios/pull/11546)**, **[#11458](https://github.com/axios/axios/pull/11458)**, **[#11547](https://github.com/axios/axios/pull/11547)**)\r\n- **Dependencies:**\r\n\r\n  - Runtime: bumped `form-data` to 4.0.7.\r\n  - Development: updated `vitest`, `@vitest/browser`, `@vitest/browser-playwright`, `rollup`, `@rollup/plugin-*`, `@babel/core`, `@babel/preset-env`, `@commitlint/*`, `eslint`, `globals`, `lint-staged`, `playwright`, `prettier`, `terser`, `minimatch`, `vite` and `cross-spawn` (root, `/docs` and `/tests/smoke/cjs`).\r\n  - GitHub Actions: updated `actions/dependency-review-action`, `zizmorcore/zizmor-action` and `actions/setup-node`.\r\n\r\n  (**[#11521](https://github.com/axios/axios/pull/11521)**, **[#11522](https://github.com/axios/axios/pull/11522)**, **[#11525](https://github.com/axios/axios/pull/11525)**, **[#11526](https://github.com/axios/axios/pull/11526)**, **[#11527](https://github.com/axios/axios/pull/11527)**, **[#11529](https://github.com/axios/axios/pull/11529)**, **[#11535](https://github.com/axios/axios/pull/11535)**, **[#11561](https://github.com/axios/axios/pull/11561)**, **[#11562](https://github.com/axios/axios/pull/11562)**, **[#11563](https://github.com/axios/axios/pull/11563)**, **[#11567](https://github.com/axios/axios/pull/11567)**, **[#11568](https://github.com/axios/axios/pull/11568)**)\r\n- **Release Preparation:** Bumped the version metadata for 1.23.0. (**[#11589](https://github.com/axios/axios/pull/11589)**)\r\n\r\n## 🌟 New Contributors\r\n\r\nWe are thrilled to welcome our new contributors. Thank you for helping improve axios:\r\n\r\n- **@deadstrobe5** (**[#11329](https://github.com/axios/axios/pull/11329)**)\r\n- **@Batianxieshen1** (**[#11534](https://github.com/axios/axios/pull/11534)**)\r\n- **@imssurya** (**[#11532](https://github.com/axios/axios/pull/11532)**)\r\n- **@yagya23** (**[#11560](https://github.com/axios/axios/pull/11560)**)\r\n- **@shashwatraajsingh** (**[#11553](https://github.com/axios/axios/pull/11553)**, **[#11552](https://github.com/axios/axios/pull/11552)**)\r\n- **@PPC1245** (**[#11551](https://github.com/axios/axios/pull/11551)**)\r\n- **@mr-mohamad-mr** (**[#11546](https://github.com/axios/axios/pull/11546)**)\r\n- **@princejain756** (**[#11362](https://github.com/axios/axios/pull/11362)**)\r\n- **@divya0795** (**[#11470](https://github.com/axios/axios/pull/11470)**)\r\n- **@rodrigogaraujo** (**[#11524](https://github.com/axios/axios/pull/11524)**)\r\n- **@farisbasha** (**[#11458](https://github.com/axios/axios/pull/11458)**)\r\n- **@flesler** (**[#11445](https://github.com/axios/axios/pull/11445)**)\r\n- **@Ayush701-code-zm** (**[#11442](https://github.com/axios/axios/pull/11442)**)\r\n\r\n[Full Changelog](https://github.com/axios/axios/compare/v1.22.0...v1.23.0)",
     "breaking": false,
-    "impact": "low",
+    "impact": "medium",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "特別な移行作業は必要ありません。ただし、レスポンス途中のタイムアウトエラーコードの判定処理や、axios(url, config)呼び出し後にconfig.urlを参照しているコードがある場合は修正が必要な可能性があります。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "feat-error-response-snapshot",
+        "category": "feature",
+        "title": "エラーレスポンススナップショット機能の追加",
+        "summary": "serializeErrorResponse: true を設定することで、AxiosError#toJSON() にステータスコードやヘッダー、データを含むレスポンススナップショットを含められるようになります。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "fix-fetch-adapter-user-agent",
+        "category": "bugfix",
+        "title": "ブラウザ環境におけるUser-Agent自動設定の停止",
+        "summary": "ブラウザやWeb Worker環境でのCORSプレフライトエラーを防ぐため、FetchアダプターがUser-Agentヘッダーを自動付与しないよう修正しました。",
+        "impact": "medium",
+        "breaking": false
+      },
+      {
+        "id": "fix-fetch-adapter-form-data",
+        "category": "bugfix",
+        "title": "Node.js等の環境におけるネイティブFormDataの境界線ヘッダー修正",
+        "summary": "Node.js、Bun、DenoにおいてネイティブFormData送信時に適切な multipart/form-data boundary ヘッダーが付与されるよう修正しました。",
+        "impact": "medium",
+        "breaking": false
+      },
+      {
+        "id": "fix-blob-file-content-type",
+        "category": "bugfix",
+        "title": "BlobおよびFile送信時のContent-Type設定の修正",
+        "summary": "POST/PUT/PATCHでBlobまたはFileを送信する際、Content-Type未指定の場合はBlobのtypeまたはapplication/octet-streamが使用されるよう修正しました。",
+        "impact": "medium",
+        "breaking": false
+      },
+      {
+        "id": "fix-node-http-body-download-timeout",
+        "category": "bugfix",
+        "title": "ボディダウンロード時のタイムアウトエラーコードの変更",
+        "summary": "レスポンスヘッダー受信後のボディダウンロード中にタイムアウトした場合のエラーコードをECONNABORTED（またはETIMEDOUT）に統一しました。",
+        "impact": "medium",
+        "breaking": false
+      },
+      {
+        "id": "fix-node-http-keep-alive-sockets",
+        "category": "bugfix",
+        "title": "Node HTTPアダプターのKeep-Aliveソケットリーク修正",
+        "summary": "ソケットプール内のKeep-Aliveソケットに対するタイムアウトイベントリスナーの修正およびメモリ保持の改善を行いました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "fix-axios-error-serialization",
+        "category": "bugfix",
+        "title": "AxiosErrorシリアライズ時の過剰なメモリ消費の修正",
+        "summary": "error.toJSON()やJSON.stringify(error)実行時にNode Agentのソケットプールを誤って肥大化シリアライズしないよう修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "fix-axios-url-shorthand-config-mutation",
+        "category": "bugfix",
+        "title": "axios(url, config)呼び出し時のconfigオブジェクト変更の廃止",
+        "summary": "URLを第1引数に指定する省略呼び出し時に、呼び出し側のconfigオブジェクトにurlを直接書き込まないよう修正しました。",
+        "impact": "medium",
+        "breaking": false
+      },
+      {
+        "id": "perf-request-preparation",
+        "category": "performance",
+        "title": "リクエスト準備処理の高速化",
+        "summary": "mergeConfigおよびutils.mergeの処理見直しにより、axios.create()インスタンスにおけるリクエストごとのCPU時間を約10〜15%削減しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "vitejs/vite#490911023",
@@ -3241,10 +3335,44 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "このリリースによる移行作業は不要です。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "create-vite-update-ts-7-1",
+        "category": "feature",
+        "title": "TypeScript 7.1 への更新",
+        "summary": "create-vite で生成されるプロジェクトの TypeScript バージョンを 7.1 に更新しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "deps-update-non-major",
+        "category": "bugfix",
+        "title": "非メジャー依存関係の更新",
+        "summary": "メジャーバージョン以外のすべての依存パッケージを更新しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "deps-update-rolldown-24432",
+        "category": "bugfix",
+        "title": "Rolldown 関連依存関係の更新 (#24432)",
+        "summary": "Rolldown に関連する依存パッケージの修正と更新を行いました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "deps-update-rolldown-24528",
+        "category": "other",
+        "title": "Rolldown 関連依存関係の更新 (#24528)",
+        "summary": "Rolldown に関連する依存パッケージのメンテナンス更新を行いました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "vitejs/vite#490896908",
@@ -3258,10 +3386,52 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "このリリースには破壊的変更は含まれておらず、移行手順は不要です。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "build-escape-inline-chunk-import-maps",
+        "category": "bugfix",
+        "title": "インラインチャンクのインポートマップのエスケープ修正",
+        "summary": "ビルド処理においてインラインチャンクのインポートマップが適切にエスケープされるよう修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "deps-update-non-major-24431",
+        "category": "bugfix",
+        "title": "メジャー以外の依存関係の更新 (#24431)",
+        "summary": "メジャーバージョン以外の依存パッケージを更新しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "deps-update-non-major-24529",
+        "category": "bugfix",
+        "title": "メジャー以外の依存関係の更新 (#24529)",
+        "summary": "メジャーバージョン以外の依存パッケージを更新しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "deps-update-rolldown-24432",
+        "category": "bugfix",
+        "title": "Rolldown関連の依存関係の更新 (#24432)",
+        "summary": "Rolldownに関連する依存パッケージを更新しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "deps-update-rolldown-24528",
+        "category": "other",
+        "title": "Rolldown関連の依存関係の更新 (#24528)",
+        "summary": "Rolldownに関連する依存パッケージの定期更新を実施しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "vitejs/vite#490893940",
@@ -3275,10 +3445,148 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "このバージョンでは破壊的変更がないため、特別な移行作業は不要です。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "24533",
+        "category": "feature",
+        "title": "lightningcssでのes2026ビルドターゲットをサポート",
+        "summary": "lightningcss使用時にes2026ターゲットを指定できるようサポートを拡張しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "24226",
+        "category": "bugfix",
+        "title": "ウォッチエラー発生時に結果を適切にクローズ",
+        "summary": "ビルド監視中のエラー発生時に、リソースを適切に解放するように変更しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "24530",
+        "category": "bugfix",
+        "title": "ライセンスファイル検索時にディレクトリをスキップ",
+        "summary": "ライセンスファイルを探索する際、ディレクトリを誤って処理しないよう修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "24496",
+        "category": "bugfix",
+        "title": "スタイルシートのHMR中にクエリフラグを保持",
+        "summary": "CSSのHMR処理時にパラメータなしのクエリフラグが削除されないよう修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "24529",
+        "category": "bugfix",
+        "title": "メジャーバージョン以外の依存関係の更新",
+        "summary": "各種内部依存パッケージをアップデートしました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "24490",
+        "category": "bugfix",
+        "title": "rolldown関連依存パッケージの更新",
+        "summary": "rolldownに関連するパッケージを最新に更新しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "24538",
+        "category": "bugfix",
+        "title": "開発時のネイティブ動的インポート変数プラグインでソースマップを有効化",
+        "summary": "開発サーバー実行時、動的インポート変数を扱うプラグインでソースマップが生成されるようにしました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "24459",
+        "category": "bugfix",
+        "title": "this.load()からtransformフックにmoduleTypeを転送",
+        "summary": "プラグインコンテキストのthis.load()呼び出し時にmoduleTypeが転送されるよう修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "24367",
+        "category": "bugfix",
+        "title": "buildStart時に現在の環境のglobマッチャーのみをクリア",
+        "summary": "複数環境でのビルド開始時に他環境のglobマッチャーに影響を与えないよう修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "24522",
+        "category": "bugfix",
+        "title": "resolvePackageEntryにおけるbrowserフィールドのfalse除外対応",
+        "summary": "package.jsonのbrowserフィールドでfalseが指定された場合のパッケージエントリー解決動作を修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "24481",
+        "category": "bugfix",
+        "title": "Windows環境でエントリーファイルのスキャン重複を防止",
+        "summary": "Windowsでファイルがエントリーポイントでもある場合に複数回スキャンされる問題を修正しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "24414",
+        "category": "bugfix",
+        "title": "isFileReadableでディレクトリを無視するように修正",
+        "summary": "ファイル読取可能判定処理でディレクトリをスキップするよう調整しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "24512",
+        "category": "performance",
+        "title": "injectSsrFlagでのフックオプションのクローンを回避",
+        "summary": "SSRフラグ注入処理での不要なオブジェクトクローンを排除し、パフォーマンスを改善しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "24478",
+        "category": "performance",
+        "title": "vite:build-htmlでのエントリーチャック検索の2次計算量を回避",
+        "summary": "HTMLビルド処理におけるエントリーチャック探索のパフォーマンス効率を最適化しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "24528",
+        "category": "other",
+        "title": "rolldown依存関係の更新",
+        "summary": "rolldown関連の内部依存パッケージを更新しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "24537",
+        "category": "other",
+        "title": "未使用のリゾルバ関数・パラメータの削除",
+        "summary": "コードベース整理のため使用されていない内部関数や引数を削除しました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "24493",
+        "category": "other",
+        "title": "非推奨オプションからinlineChunksへの移行",
+        "summary": "非推奨のexperimentalInlineCommonChunksの代わりにinlineChunksを使用するように内部リファクタリングを行いました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "mswjs/msw#490573173",
@@ -3292,10 +3600,28 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "このバージョンへの更新に伴う特別の移行作業はありません。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "setupworker-handle-worker-update-failures",
+        "category": "bugfix",
+        "title": "setupWorkerにおけるワーカー更新失敗のハンドリング",
+        "summary": "setupWorkerにおいてService Workerの更新失敗を適切に処理するように改善されました。",
+        "impact": "low",
+        "breaking": false
+      },
+      {
+        "id": "setupworker-skip-hard-reload-outside-scope",
+        "category": "bugfix",
+        "title": "ワーカースコープ外ページでのハードリロードのスキップ",
+        "summary": "setupWorkerがService Workerのスコープ外にあるページに対して不要なハードリロードを行わないよう修正されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/table#490321705",
@@ -4123,7 +4449,17 @@
       "summary": "",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "deps-update-5-108-9",
+        "category": "other",
+        "title": "依存関係の更新",
+        "summary": "@tanstack/preact-query および @tanstack/query-persist-client-core をバージョン 5.108.9 に更新しました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/query#488330305",
@@ -4218,10 +4554,20 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "特別な移行手順は不要です。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "dep-update-query-core-5-108-9",
+        "category": "other",
+        "title": "@tanstack/query-coreの依存関係更新",
+        "summary": "依存ライブラリである@tanstack/query-coreが5.108.9に更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/query#488329837",
@@ -4235,10 +4581,20 @@
     "impact": "low",
     "migration": {
       "required": false,
-      "summary": "",
+      "summary": "移行作業は不要です。",
       "steps": []
     },
-    "changes": []
+    "changes": [
+      {
+        "id": "change-dep-update-query-core-5-108-9",
+        "category": "other",
+        "title": "@tanstack/query-core の依存関係更新",
+        "summary": "@tanstack/query-core がバージョン 5.108.9 に更新されました。",
+        "impact": "low",
+        "breaking": false
+      }
+    ],
+    "aiAnalyzed": true
   },
   {
     "id": "TanStack/query#488329783",
